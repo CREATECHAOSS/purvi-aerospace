@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Droplet, Pipette, SprayCan, PaintRoller, FlaskConical, Cable, ShieldCheck, Thermometer, FileText, Search, Timer, Siren } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Thermometer, FileText, Search, Timer, Siren } from "lucide-react";
 import { Globe } from "@/components/home/Globe";
 import { DepartureBoard } from "@/components/home/DepartureBoard";
 import { BatchPassport } from "@/components/home/BatchPassport";
@@ -7,14 +7,14 @@ import { DeskClock } from "@/components/home/DeskClock";
 import { AircraftExplorer } from "@/components/home/AircraftExplorer";
 import { InstrumentPanel } from "@/components/home/InstrumentPanel";
 import { AogRadar } from "@/components/home/AogRadar";
+import { PeriodicTable } from "@/components/home/PeriodicTable";
 import { HeroSearch } from "@/components/HeroSearch";
 import { Reveal } from "@/components/Reveal";
 import { Cta, SectionHead } from "@/components/ui";
 import { Pending } from "@/components/Pending";
-import { allSpecs, categories, products } from "@/lib/catalog";
+import { allSpecs } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
-const icons = { lubricants: Droplet, adhesives: Pipette, cleaning: SprayCan, paints: PaintRoller, general: FlaskConical, shop: Cable };
 
 export default function Home() {
   return (
@@ -85,49 +85,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── CATEGORIES ───────── */}
-      <section className="bg-cloud py-24 text-ink sm:py-32">
-        <div className="container-x">
+      {/* ───────── PERIODIC TABLE ───────── */}
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#081d38] py-24 sm:py-32">
+        <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" aria-hidden />
+        <div className="absolute -right-32 top-10 size-[34rem] rounded-full bg-azure/10 blur-[140px]" aria-hidden />
+        <div className="container-x relative">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHead
-              tone="light"
               eyebrow="The consumables desk"
-              title={<>Six product families. One accountable supplier.</>}
-              lead="We focus on what keeps aircraft flying between checks: the chemicals and consumables that run out, expire, or ground an aircraft when they're missing."
+              title={<>The periodic table of aviation consumables.</>}
+              lead="Six product families from the manufacturers your maintenance manuals already specify. Hover a brand to see what we source from it, or pick a family to light up its suppliers."
             />
-            <Link href="/consumables" className="group inline-flex items-center gap-2 font-semibold text-ink">
+            <Link href="/consumables" className="group inline-flex items-center gap-2 font-semibold text-cloud">
               Full catalogue <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>
-
-          <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c, i) => {
-              const Icon = icons[c.id];
-              const count = products.filter((p) => p.category === c.id).length;
-              return (
-                <Reveal key={c.id} delay={i * 70} className="bg-cloud">
-                  <Link href={`/consumables#${c.id}`} className="group relative flex h-full min-h-80 flex-col p-8 transition-colors duration-500 hover:bg-ink hover:text-cloud">
-                    <div className="flex items-start justify-between">
-                      <span className="grid size-14 place-items-center rounded-2xl bg-ink text-cloud transition-colors duration-500 group-hover:bg-azure group-hover:text-ink">
-                        <Icon className="size-6" strokeWidth={1.6} />
-                      </span>
-                      <span className="font-mono text-xs text-ink/40 transition group-hover:text-steel">{c.code}</span>
-                    </div>
-                    <h3 className="font-display mt-8 text-2xl font-bold leading-tight">{c.name}</h3>
-                    <p className="mt-3 text-ink/65 transition group-hover:text-steel">{c.blurb}</p>
-                    <ul className="mt-auto space-y-1 pt-6 font-mono text-xs text-ink/55 transition group-hover:text-cloud/80">
-                      {c.examples.map((e) => (
-                        <li key={e}>— {e}</li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4 text-sm transition group-hover:border-white/10">
-                      <span className="font-mono text-xs">{count} listed lines · more on request</span>
-                      <ArrowUpRight className="size-5 -translate-x-2 opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-azure" />
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
+          <div className="mt-14">
+            <PeriodicTable />
           </div>
         </div>
       </section>
