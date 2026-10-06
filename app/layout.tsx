@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RfqProvider } from "@/components/rfq/RfqProvider";
 import { RfqDrawer } from "@/components/rfq/RfqDrawer";
+import { Splash, splashHeadScript } from "@/components/Splash";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -61,8 +62,12 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${sora.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${sora.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: splashHeadScript }} />
+      </head>
       <body>
+        <Splash />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <a href="#main" className="sr-only z-[200] rounded bg-azure px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content

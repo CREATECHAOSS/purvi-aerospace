@@ -56,7 +56,7 @@ export default function Home() {
           <div className="relative -mx-4 aspect-square sm:mx-0 lg:col-span-5 lg:-mr-16 lg:aspect-auto lg:h-[44rem]">
             <Globe className="absolute inset-0 size-full" />
             <div className="pointer-events-none absolute bottom-[12%] left-[6%] hidden rounded-lg border border-white/10 bg-ink/70 px-3 py-2 font-mono text-[11px] text-steel backdrop-blur sm:block">
-              <span className="text-azure">●</span> UAE hub → 17 lanes · drag to rotate
+              <span className="text-azure">●</span> UAE hub · 36 cities · 6 continents · drag to rotate
             </div>
           </div>
         </div>

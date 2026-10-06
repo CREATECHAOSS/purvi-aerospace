@@ -165,3 +165,34 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* ── Brand loader & first-visit splash ── */
+.orbit-spin {
+  transform-origin: 60px 60px;
+  animation: orbit-spin 1.6s linear infinite;
+}
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+.splash {
+  animation: splash-out 0.6s cubic-bezier(0.16, 1, 0.3, 1) 2.5s forwards;
+}
+.splash-word,
+.splash-tag {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: splash-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.splash-word { animation-delay: 0.35s; }
+.splash-tag { animation-delay: 0.6s; }
+@keyframes splash-in {
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.03); }
+}
+.no-splash #splash { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .splash { animation-delay: 0.6s; }
+  .orbit-spin { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
+}
