@@ -51,7 +51,7 @@ export default function LetterheadPage() {
           <p className="mt-[8mm] font-bold">Subject: [Subject line]</p>
           <p className="mt-[5mm]">Dear [Name],</p>
           <p className="mt-[4mm]">
-            [Body text. Click here to start typing. Archivo is used on screen; in Word or Google Docs use Arial 10.5 pt with 1.5 line spacing.]
+            [Body text. Click here to start typing. Sora and Inter are used on screen; in Word or Google Docs use Arial 10.5 pt with 1.5 line spacing.]
           </p>
           <p className="mt-[4mm]">Yours sincerely,</p>
           <p className="mt-[16mm] font-bold">[Full Name]</p>

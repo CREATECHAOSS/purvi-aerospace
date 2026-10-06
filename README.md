@@ -53,7 +53,7 @@ node scripts/build-land-dots.mjs  # regenerate hero-globe land dots (rarely need
 - Email signatures (copy into Gmail/Outlook): `/brand#signatures`
 - Files: `public/brand/` (SVG), `public/brand/png/`, `public/brand/email/`
 
-Fonts: Sora (display), Inter (body) and JetBrains Mono (data), both SIL OFL via Google Fonts.
+Fonts: Sora (display), Inter (body) and JetBrains Mono (data), all SIL OFL via Google Fonts.
 
 ## Deploy (GitHub → Vercel)
 
