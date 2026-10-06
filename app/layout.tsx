@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { RfqProvider } from "@/components/rfq/RfqProvider";
 import { RfqDrawer } from "@/components/rfq/RfqDrawer";
 import { Splash, splashHeadScript } from "@/components/Splash";
+import { ContrailCursor } from "@/components/ContrailCursor";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           <RfqDrawer />
+          <ContrailCursor />
         </RfqProvider>
       </body>
     </html>

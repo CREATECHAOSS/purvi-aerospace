@@ -7,6 +7,7 @@ import { Logo } from "./Logo";
 import { nav } from "@/lib/site";
 import { useRfq } from "./rfq/RfqProvider";
 import { CommandSearch, useCommandSearch } from "./CommandSearch";
+import { RunwayProgress } from "./ContrailCursor";
 
 export function Header() {
   const pathname = usePathname();
@@ -30,9 +31,9 @@ export function Header() {
           scrolled || menu ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl" : "border-b border-transparent"
         }`}
       >
-        <div className="container-x flex h-[4.5rem] items-center gap-6">
+        <div className="container-x flex h-[4.5rem] items-center gap-3 sm:gap-6">
           <Link href="/" className="shrink-0" aria-label="Purvi Aerospace — home">
-            <Logo className="h-9 sm:h-10" />
+            <Logo className="h-7 sm:h-10" />
           </Link>
 
           <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -53,7 +54,7 @@ export function Header() {
             })}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/aog"
               className="group hidden items-center gap-2 rounded-full border border-aog/40 bg-aog/10 px-3.5 py-2 text-xs font-semibold tracking-wide text-[#ff8080] transition hover:bg-aog hover:text-white sm:flex"
@@ -92,6 +93,7 @@ export function Header() {
           </div>
         </div>
 
+        <RunwayProgress />
         {menu && (
           <nav className="container-x border-t border-white/10 pb-6 lg:hidden" aria-label="Mobile">
             {[...nav, { href: "/aog", label: "AOG Support 24/7" }].map((n, i) => (

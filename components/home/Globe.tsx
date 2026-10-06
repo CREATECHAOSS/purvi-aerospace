@@ -61,6 +61,20 @@ function buildRoute(a: City, b: City, hub: boolean): Route {
   return { a, b, pts, hub, len: om };
 }
 
+/** Sub-solar point (where the sun is overhead) for a given time. */
+function sunVector(d: Date) {
+  const start = Date.UTC(d.getUTCFullYear(), 0, 0);
+  const n = (d.getTime() - start) / 86400000;
+  const decl = -23.44 * Math.cos(((2 * Math.PI) / 365) * (n + 10));
+  const hours = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+  const lon = -15 * (hours - 12);
+  return { lat: decl, lon, v: toV({ lat: decl, lon }) };
+}
+const smooth = (e0: number, e1: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export function Globe({ className = "" }: { className?: string }) {
@@ -71,6 +85,14 @@ export function Globe({ className = "" }: { className?: string }) {
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dots = landDots as number[];
+    const dotV = new Float32Array((dots.length / 2) * 3);
+    const lit = new Uint8Array(dots.length / 2); // which dots glow as city lights at night
+    for (let i = 0, j = 0; i < dots.length; i += 2, j++) {
+      const v = toV({ lat: dots[i], lon: dots[i + 1] });
+      dotV[j * 3] = v[0]; dotV[j * 3 + 1] = v[1]; dotV[j * 3 + 2] = v[2];
+      lit[j] = Math.abs(Math.sin(dots[i] * 12.9898 + dots[i + 1] * 78.233) * 43758.5453) % 1 < 0.38 ? 1 : 0;
+    }
+    let sun = sunVector(new Date()), sunAt = 0;
     const routes: Route[] = [
       ...SPOKES.map((c) => buildRoute(C.DXB, C[c], true)),
       ...LINKS.map(([a, b]) => buildRoute(C[a], C[b], false)),
@@ -130,6 +152,7 @@ export function Globe({ className = "" }: { className?: string }) {
       const dt = Math.min(64, now - last);
       last = now;
       if (!visible) return;
+      if (now - sunAt > 1000) { sun = sunVector(new Date()); sunAt = now; }
 
       if (!dragging) {
         dragLon += vel * (dt / 16);
@@ -159,13 +182,41 @@ export function Globe({ className = "" }: { className?: string }) {
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = "rgba(157,180,204,0.2)"; ctx.lineWidth = 1; ctx.stroke();
 
+      // night side: shade centred on the anti-solar point
+      {
+        const a = project(-sun.lat, sun.lon + 180, 1);
+        const ax = (a.x - cx) / R, ay = (a.y - cy) / R;
+        const k = a.z >= 0 ? 1 : 1 / Math.max(0.35, Math.hypot(ax, ay));
+        const nx = cx + ax * R * k * 0.9, ny = cy + ay * R * k * 0.9;
+        const shade = ctx.createRadialGradient(nx, ny, 0, nx, ny, R * 1.55);
+        shade.addColorStop(0, "rgba(2,8,20,0.78)");
+        shade.addColorStop(0.55, "rgba(2,8,20,0.55)");
+        shade.addColorStop(1, "rgba(2,8,20,0)");
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = shade;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        ctx.restore();
+      }
+
       // land
-      for (let i = 0; i < dots.length; i += 2) {
+      const [sx, sy, sz] = sun.v;
+      for (let i = 0, j = 0; i < dots.length; i += 2, j++) {
         const p = project(dots[i], dots[i + 1], 1);
         if (p.z <= 0) continue;
-        ctx.fillStyle = `rgba(205,222,240,${0.14 + p.z * 0.62})`;
+        const day = smooth(-0.1, 0.12, dotV[j * 3] * sx + dotV[j * 3 + 1] * sy + dotV[j * 3 + 2] * sz);
         const s = 0.9 + p.z * 1.4;
-        ctx.beginPath(); ctx.arc(p.x, p.y, s / 2, 0, Math.PI * 2); ctx.fill();
+        if (day > 0.02) {
+          ctx.fillStyle = `rgba(205,222,240,${(0.14 + p.z * 0.62) * day})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, s / 2, 0, Math.PI * 2); ctx.fill();
+        }
+        if (day < 0.98) {
+          const n = 1 - day;
+          ctx.fillStyle = lit[j]
+            ? `rgba(255,200,120,${(0.25 + p.z * 0.65) * n})`
+            : `rgba(120,150,190,${(0.06 + p.z * 0.16) * n})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, (lit[j] ? s * 0.62 : s * 0.45), 0, Math.PI * 2); ctx.fill();
+        }
       }
 
       // faint permanent network

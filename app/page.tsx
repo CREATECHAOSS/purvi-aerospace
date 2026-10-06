@@ -4,6 +4,9 @@ import { Globe } from "@/components/home/Globe";
 import { DepartureBoard } from "@/components/home/DepartureBoard";
 import { BatchPassport } from "@/components/home/BatchPassport";
 import { DeskClock } from "@/components/home/DeskClock";
+import { AircraftExplorer } from "@/components/home/AircraftExplorer";
+import { InstrumentPanel } from "@/components/home/InstrumentPanel";
+import { AogRadar } from "@/components/home/AogRadar";
 import { HeroSearch } from "@/components/HeroSearch";
 import { Reveal } from "@/components/Reveal";
 import { Cta, SectionHead } from "@/components/ui";
@@ -56,7 +59,7 @@ export default function Home() {
           <div className="relative -mx-4 aspect-square sm:mx-0 lg:col-span-5 lg:-mr-16 lg:aspect-auto lg:h-[44rem]">
             <Globe className="absolute inset-0 size-full" />
             <div className="pointer-events-none absolute bottom-[12%] left-[6%] hidden rounded-lg border border-white/10 bg-ink/70 px-3 py-2 font-mono text-[11px] text-steel backdrop-blur sm:block">
-              <span className="text-azure">●</span> UAE hub · 36 cities · 6 continents · drag to rotate
+              <span className="text-azure">●</span> Live day / night · 36 cities · drag to rotate
             </div>
           </div>
         </div>
@@ -129,6 +132,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────── AIRCRAFT EXPLORER ───────── */}
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        <div className="absolute left-1/4 top-1/3 size-[36rem] rounded-full bg-azure/10 blur-[140px]" aria-hidden />
+        <div className="container-x relative">
+          <SectionHead
+            eyebrow="Nose to tail"
+            title={<>Every zone of the aircraft. Every consumable it runs on.</>}
+            lead="Pick a zone to see the oils, sealants, greases and coatings that keep it in service. Add any of them straight to your RFQ."
+          />
+          <div className="mt-16">
+            <AircraftExplorer />
+          </div>
+        </div>
+      </section>
+
       {/* ───────── BATCH PASSPORT ───────── */}
       <section className="relative overflow-hidden bg-cloud-2 py-24 text-ink sm:py-32">
         <div className="bg-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
@@ -170,18 +188,8 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["< 24h", "Quote turnaround target"],
-              ["100%", "Lots batch-traced"],
-              ["24/7", "AOG desk monitoring"],
-              [`${allSpecs.length}+`, "Specs supplied against"],
-            ].map(([n, l]) => (
-              <div key={l} className="bg-ink p-8">
-                <p className="font-display text-5xl font-bold text-cloud">{n}</p>
-                <p className="mt-2 font-mono text-xs uppercase tracking-widest text-steel-2">{l}</p>
-              </div>
-            ))}
+          <div className="mt-20">
+            <InstrumentPanel specs={allSpecs.length} />
           </div>
         </div>
       </section>
@@ -245,6 +253,7 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:col-span-5">
+            <AogRadar className="mx-auto mb-8 w-full max-w-sm" />
             <div className="rounded-2xl border border-aog/30 bg-black/30 p-7 backdrop-blur">
               <div className="flex items-center justify-between">
                 <p className="eyebrow text-[#ff8080]">Desk time</p>

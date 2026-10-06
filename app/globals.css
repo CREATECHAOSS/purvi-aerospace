@@ -196,3 +196,26 @@
   .splash { animation-delay: 0.6s; }
   .orbit-spin { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
 }
+
+/* ── Aircraft explorer ── */
+.zone-glow { animation: zone-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; filter: drop-shadow(0 0 1.2px rgba(59, 167, 245, 0.9)); }
+@keyframes zone-in { from { opacity: 0; } to { opacity: 1; } }
+.hotspot-ping { transform-box: fill-box; transform-origin: center; animation: hotspot-ping 1.6s ease-out infinite; }
+@keyframes hotspot-ping { from { transform: scale(1); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+.zone-panel { animation: panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ── AOG radar ── */
+.radar-sweep { animation: orbit-spin 4s linear infinite; transform-origin: center; }
+.radar-blip { opacity: 0.08; animation: radar-blip 4s linear infinite; }
+@keyframes radar-blip {
+  0% { opacity: 1; }
+  45% { opacity: 0.25; }
+  100% { opacity: 0.08; }
+}
+
+/* ── Runway-lights scroll progress ── */
+.runway-progress {
+  background-image: repeating-linear-gradient(90deg, var(--color-azure) 0 10px, transparent 10px 22px);
+  filter: drop-shadow(0 0 4px rgba(59, 167, 245, 0.8));
+}
