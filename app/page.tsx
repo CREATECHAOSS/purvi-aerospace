@@ -17,9 +17,9 @@ export default function Home() {
   return (
     <>
       {/* ───────── HERO ───────── */}
-      <section className="relative isolate overflow-hidden pt-28 sm:pt-32">
+      <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#081d38_0%,var(--color-ink)_60%)] pt-28 sm:pt-32">
         <div className="bg-grid-dark absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_70%)]" aria-hidden />
-        <div className="absolute left-1/2 top-0 -z-10 h-[40rem] w-[80rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(242,102,27,0.14),transparent)]" aria-hidden />
+        <div className="absolute left-1/2 top-0 -z-10 h-[40rem] w-[80rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,167,245,0.22),transparent)]" aria-hidden />
 
         <div className="container-x grid items-center gap-8 lg:grid-cols-12">
           <div className="relative z-10 min-w-0 pb-6 pt-10 lg:col-span-7 lg:pb-24">
@@ -29,21 +29,18 @@ export default function Home() {
               </span>
               Aviation consumables · UAE
             </p>
-            <h1 className="font-wide mt-7 text-[2.6rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl xl:text-[5.6rem]">
-              Chemistry
+            <h1 className="font-display mt-7 text-[2.6rem] font-bold leading-[1.02] tracking-tight sm:text-7xl xl:text-[5.4rem]">
+              Keeping fleets
               <br />
-              cleared for
-              <br />
-              <span className="relative inline-block text-saffron">
-                flight.
+              <span className="relative inline-block text-azure">
+                flying.
                 <svg viewBox="0 0 300 20" className="absolute -bottom-3 left-0 w-full" aria-hidden>
                   <path d="M2 14 C 80 4, 200 4, 298 10" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".5" />
                 </svg>
               </span>
             </h1>
             <p className="mt-9 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">
-              Lubricants, sealants, coatings and MRO chemicals, sourced through OEM channels, shelf-life verified and shipped with CoC and SDS
-              to hangars worldwide.
+              Aviation consumables, chemicals and spares from a UAE hub: sourced through OEM channels, shelf-life verified and shipped with CoC and SDS to hangars worldwide.
             </p>
             <div className="mt-9">
               <HeroSearch />
@@ -59,7 +56,7 @@ export default function Home() {
           <div className="relative -mx-4 aspect-square sm:mx-0 lg:col-span-5 lg:-mr-16 lg:aspect-auto lg:h-[44rem]">
             <Globe className="absolute inset-0 size-full" />
             <div className="pointer-events-none absolute bottom-[12%] left-[6%] hidden rounded-lg border border-white/10 bg-ink/70 px-3 py-2 font-mono text-[11px] text-steel backdrop-blur sm:block">
-              <span className="text-saffron">●</span> UAE hub → 17 lanes · drag to rotate
+              <span className="text-azure">●</span> UAE hub → 17 lanes · drag to rotate
             </div>
           </div>
         </div>
@@ -78,7 +75,7 @@ export default function Home() {
             {[...allSpecs, ...allSpecs].map((s, i) => (
               <span key={i} className="flex items-center gap-10 whitespace-nowrap">
                 {s}
-                <span className="text-saffron">✦</span>
+                <span className="text-azure">✦</span>
               </span>
             ))}
           </div>
@@ -86,7 +83,7 @@ export default function Home() {
       </section>
 
       {/* ───────── CATEGORIES ───────── */}
-      <section className="bg-paper py-24 text-ink sm:py-32">
+      <section className="bg-cloud py-24 text-ink sm:py-32">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHead
@@ -105,24 +102,24 @@ export default function Home() {
               const Icon = icons[c.id];
               const count = products.filter((p) => p.category === c.id).length;
               return (
-                <Reveal key={c.id} delay={i * 70} className="bg-paper">
-                  <Link href={`/consumables#${c.id}`} className="group relative flex h-full min-h-80 flex-col p-8 transition-colors duration-500 hover:bg-ink hover:text-paper">
+                <Reveal key={c.id} delay={i * 70} className="bg-cloud">
+                  <Link href={`/consumables#${c.id}`} className="group relative flex h-full min-h-80 flex-col p-8 transition-colors duration-500 hover:bg-ink hover:text-cloud">
                     <div className="flex items-start justify-between">
-                      <span className="grid size-14 place-items-center rounded-2xl bg-ink text-paper transition-colors duration-500 group-hover:bg-saffron group-hover:text-ink">
+                      <span className="grid size-14 place-items-center rounded-2xl bg-ink text-cloud transition-colors duration-500 group-hover:bg-azure group-hover:text-ink">
                         <Icon className="size-6" strokeWidth={1.6} />
                       </span>
                       <span className="font-mono text-xs text-ink/40 transition group-hover:text-steel">{c.code}</span>
                     </div>
-                    <h3 className="font-wide mt-8 text-2xl font-bold leading-tight">{c.name}</h3>
+                    <h3 className="font-display mt-8 text-2xl font-bold leading-tight">{c.name}</h3>
                     <p className="mt-3 text-ink/65 transition group-hover:text-steel">{c.blurb}</p>
-                    <ul className="mt-auto space-y-1 pt-6 font-mono text-xs text-ink/55 transition group-hover:text-paper/80">
+                    <ul className="mt-auto space-y-1 pt-6 font-mono text-xs text-ink/55 transition group-hover:text-cloud/80">
                       {c.examples.map((e) => (
                         <li key={e}>— {e}</li>
                       ))}
                     </ul>
                     <div className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4 text-sm transition group-hover:border-white/10">
                       <span className="font-mono text-xs">{count} listed lines · more on request</span>
-                      <ArrowUpRight className="size-5 -translate-x-2 opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-saffron" />
+                      <ArrowUpRight className="size-5 -translate-x-2 opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-azure" />
                     </div>
                   </Link>
                 </Reveal>
@@ -133,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* ───────── BATCH PASSPORT ───────── */}
-      <section className="relative overflow-hidden bg-paper-2 py-24 text-ink sm:py-32">
+      <section className="relative overflow-hidden bg-cloud-2 py-24 text-ink sm:py-32">
         <div className="bg-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
         <div className="container-x relative">
           <SectionHead
@@ -165,8 +162,8 @@ export default function Home() {
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 80}>
                 <div className="brackets h-full rounded-sm border border-white/10 bg-ink-2 p-7 text-steel">
-                  <x.icon className="size-7 text-saffron" strokeWidth={1.5} />
-                  <h3 className="font-wide mt-6 text-lg font-bold text-paper">{x.t}</h3>
+                  <x.icon className="size-7 text-azure" strokeWidth={1.5} />
+                  <h3 className="font-display mt-6 text-lg font-bold text-cloud">{x.t}</h3>
                   <p className="mt-3 text-sm leading-relaxed">{x.b}</p>
                 </div>
               </Reveal>
@@ -181,7 +178,7 @@ export default function Home() {
               [`${allSpecs.length}+`, "Specs supplied against"],
             ].map(([n, l]) => (
               <div key={l} className="bg-ink p-8">
-                <p className="font-wide text-5xl font-extrabold text-paper">{n}</p>
+                <p className="font-display text-5xl font-bold text-cloud">{n}</p>
                 <p className="mt-2 font-mono text-xs uppercase tracking-widest text-steel-2">{l}</p>
               </div>
             ))}
@@ -212,8 +209,8 @@ export default function Home() {
               ["Engines", "CFM56 · LEAP · V2500 · PW100"],
             ].map(([a, b], i) => (
               <Reveal key={a} delay={i * 80}>
-                <div className="group h-full rounded-2xl border border-white/10 bg-ink p-6 transition hover:border-saffron/50">
-                  <p className="font-wide text-xl font-bold">{a}</p>
+                <div className="group h-full rounded-2xl border border-white/10 bg-ink p-6 transition hover:border-azure/50">
+                  <p className="font-display text-xl font-bold">{a}</p>
                   <p className="mt-2 font-mono text-xs leading-relaxed text-steel">{b}</p>
                 </div>
               </Reveal>
@@ -231,7 +228,7 @@ export default function Home() {
             <p className="eyebrow flex items-center gap-3 text-[#ff8080]">
               <Siren className="size-4" /> Aircraft on ground
             </p>
-            <h2 className="font-wide mt-5 text-4xl font-extrabold leading-[0.98] sm:text-6xl">
+            <h2 className="font-display mt-5 text-4xl font-bold leading-[0.98] sm:text-6xl">
               Grounded? <br />
               <span className="text-aog">We move now.</span>
             </h2>
@@ -266,9 +263,9 @@ export default function Home() {
       </section>
 
       {/* ───────── FINAL CTA ───────── */}
-      <section className="relative overflow-hidden bg-saffron py-24 text-ink sm:py-32">
+      <section className="relative overflow-hidden bg-azure py-24 text-ink sm:py-32">
         <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:items-end">
-          <h2 className="font-wide text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl lg:col-span-8">
+          <h2 className="font-display text-4xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:col-span-8">
             Send us the list. <br />
             We&apos;ll send back answers.
           </h2>

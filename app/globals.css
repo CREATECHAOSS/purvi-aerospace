@@ -2,23 +2,27 @@
 
 /* ───────────────────────── Purvi Aerospace design tokens ───────────────────────── */
 @theme {
-  --color-ink: #0a1322;
-  --color-ink-2: #0f1b2e;
-  --color-ink-3: #172741;
-  --color-ink-4: #22365a;
-  --color-paper: #f5f2ec;
-  --color-paper-2: #ebe6dc;
-  --color-paper-3: #ddd6c9;
-  --color-saffron: #f2661b;
-  --color-saffron-2: #ff8a45;
-  --color-saffron-3: #c94d0e;
-  --color-steel: #8ea0b8;
-  --color-steel-2: #5d6f88;
+  /* Aviation navy */
+  --color-ink: #0b2545;
+  --color-ink-2: #0f2c52;
+  --color-ink-3: #153660;
+  --color-ink-4: #1f4677;
+  /* Cloud — light surfaces */
+  --color-cloud: #f5f8fc;
+  --color-cloud-2: #e9f0f8;
+  --color-cloud-3: #d5e2f0;
+  /* Sky accent */
+  --color-azure: #3ba7f5;
+  --color-azure-2: #6cbcf8;
+  --color-azure-3: #1570c0;
+  --color-steel: #9db4cc;
+  --color-steel-2: #6c87a5;
   --color-signal: #34d27b;
   --color-amber: #ffb020;
   --color-aog: #ff3b3b;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -49,17 +53,16 @@
   }
   body {
     background: var(--color-ink);
-    color: var(--color-paper);
+    color: var(--color-cloud);
     font-family: var(--font-sans);
-    font-variation-settings: "wdth" 100;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-saffron);
+    background: var(--color-azure);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-saffron);
+    outline: 2px solid var(--color-azure);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -73,14 +76,10 @@
   }
 }
 
-/* Expanded display type — Archivo width axis */
-@utility font-wide {
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
-}
-@utility font-semiwide {
-  font-stretch: 112%;
-  font-variation-settings: "wdth" 112;
+/* Display type — Sora */
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 @utility eyebrow {

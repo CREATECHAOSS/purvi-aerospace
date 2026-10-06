@@ -8,7 +8,7 @@ export const site = {
   legalName: "Purvi Aerospace LLC",
   domain: "purviaero.com",
   url: "https://purviaero.com",
-  tagline: "Chemistry cleared for flight.",
+  tagline: "Keeping fleets flying.",
   description:
     "Purvi Aerospace LLC supplies aviation consumables, chemicals, lubricants, sealants and coatings — batch-traced, shelf-life verified and shipped with full documentation from the UAE to operators and MROs worldwide.",
 

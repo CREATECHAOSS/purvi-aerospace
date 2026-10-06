@@ -18,19 +18,18 @@ export default function AboutPage() {
         eyebrow="Company"
         title={
           <>
-            Purvi means <span className="text-saffron">eastern.</span>
+            Keeping fleets <span className="text-azure">flying.</span>
           </>
         }
-        lead="In Sanskrit, Purvi (पूर्वी) means 'of the east': the direction of sunrise. We're a UAE company between Europe, Africa and Asia, set up to make buying aviation chemicals simpler and fully documented."
+        lead="Purvi Aerospace is a UAE-based supplier of aviation consumables, chemicals and spares, serving operators and MROs across the Gulf, Africa, South Asia and beyond. Our job is simple: the right material, in date, with the paperwork, when the work package opens."
         aside={
           <div className="relative mx-auto aspect-square w-full max-w-xs">
-            <div className="absolute inset-0 rounded-full bg-saffron/15 blur-3xl" aria-hidden />
+            <div className="absolute inset-0 rounded-full bg-azure/20 blur-3xl" aria-hidden />
             <div className="relative grid size-full place-items-center rounded-full border border-white/10">
               <div className="grid size-3/4 place-items-center rounded-full border border-white/10">
                 <Mark className="h-1/2 w-auto" />
               </div>
             </div>
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 font-mono text-xs text-saffron">E →</span>
           </div>
         }
       />
@@ -52,7 +51,7 @@ export default function AboutPage() {
                 ["Built for the region", "Operators, MROs and CAMOs across the GCC, Africa, South Asia and beyond, served from a Gulf hub."],
               ].map(([t, b]) => (
                 <div key={t} className="bg-ink-2 p-7">
-                  <h3 className="font-wide text-lg font-bold">{t}</h3>
+                  <h3 className="font-display text-lg font-bold">{t}</h3>
                   <p className="mt-2 text-steel">{b}</p>
                 </div>
               ))}
@@ -61,7 +60,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 text-ink">
+      <section className="bg-cloud py-24 text-ink">
         <div className="container-x">
           <SectionHead tone="light" eyebrow="Principles" title="Four commitments." />
           <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
@@ -72,8 +71,8 @@ export default function AboutPage() {
               ["04", "AOG means now", "Grounded aircraft get priority, around the clock."],
             ].map(([n, t, b]) => (
               <div key={n} className="border-t-2 border-ink pt-6">
-                <p className="font-mono text-sm text-saffron-3">{n}</p>
-                <h3 className="font-wide mt-3 text-xl font-bold">{t}</h3>
+                <p className="font-mono text-sm text-azure-3">{n}</p>
+                <h3 className="font-display mt-3 text-xl font-bold">{t}</h3>
                 <p className="mt-2 text-ink/65">{b}</p>
               </div>
             ))}
@@ -84,8 +83,8 @@ export default function AboutPage() {
       <section className="py-24">
         <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow text-saffron">{site.legalName}</p>
-            <h2 className="font-wide mt-4 text-3xl font-bold sm:text-5xl">Let&apos;s talk consumables.</h2>
+            <p className="eyebrow text-azure">{site.legalName}</p>
+            <h2 className="font-display mt-4 text-3xl font-bold sm:text-5xl">Let&apos;s talk consumables.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
             <Cta href="/contact">Request a quote</Cta>

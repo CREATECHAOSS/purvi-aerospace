@@ -42,12 +42,12 @@ export async function POST(req: Request) {
     )
     .join("");
 
-  const html = `<div style="font-family:Arial,sans-serif;color:#0a1322;max-width:760px">
+  const html = `<div style="font-family:Arial,sans-serif;color:#0b2545;max-width:760px">
   ${aog ? `<div style="background:#ff3b3b;color:#fff;padding:12px 16px;font-weight:bold;letter-spacing:.05em">AOG PRIORITY</div>` : ""}
   <h2 style="margin:16px 0 4px">RFQ ${esc(reference)}</h2>
   <p style="margin:0 0 16px;color:#556">${esc(contact.company)} · ${esc(contact.name)} · <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a> · ${esc(contact.phone)}</p>
   <p style="margin:0 0 16px"><b>Platform:</b> ${esc(contact.platform) || "—"} &nbsp; <b>Cert:</b> ${esc(contact.cert)} &nbsp; <b>Needed by:</b> ${esc(contact.date) || "—"}</p>
-  <table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr style="background:#f5f2ec;text-align:left"><th style="padding:8px">#</th><th style="padding:8px">P/N / product</th><th style="padding:8px">Alt</th><th style="padding:8px">Qty</th><th style="padding:8px">Cond.</th></tr></thead><tbody>${rows}</tbody></table>
+  <table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr style="background:#eef4fb;text-align:left"><th style="padding:8px">#</th><th style="padding:8px">P/N / product</th><th style="padding:8px">Alt</th><th style="padding:8px">Qty</th><th style="padding:8px">Cond.</th></tr></thead><tbody>${rows}</tbody></table>
   <p style="margin-top:16px"><b>Notes</b><br>${esc(contact.notes).replace(/\n/g, "<br>") || "—"}</p>
 </div>`;
 

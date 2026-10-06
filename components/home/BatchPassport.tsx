@@ -49,7 +49,7 @@ export function BatchPassport() {
   const lit = (f: string) => STAGES.findIndex((s) => s.field === f) <= stage;
   const row = (f: string) =>
     `transition-all duration-500 ${lit(f) ? "opacity-100" : "opacity-25 blur-[1px]"} ${
-      STAGES[stage].field === f ? "bg-saffron/10 -mx-3 px-3 rounded-md" : ""
+      STAGES[stage].field === f ? "bg-azure/10 -mx-3 px-3 rounded-md" : ""
     }`;
 
   return (
@@ -71,7 +71,7 @@ export function BatchPassport() {
               >
                 <span
                   className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-full border transition ${
-                    i <= stage ? "border-saffron bg-saffron text-ink" : "border-ink/15 bg-paper text-steel-2"
+                    i <= stage ? "border-azure bg-azure text-ink" : "border-ink/15 bg-cloud text-steel-2"
                   }`}
                 >
                   <Icon className="size-5" strokeWidth={1.75} />
@@ -89,7 +89,7 @@ export function BatchPassport() {
                 </span>
                 {active && auto && (
                   <span className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded bg-ink/5">
-                    <span key={stage} className="block h-full origin-left animate-[grow_3.6s_linear] bg-saffron" />
+                    <span key={stage} className="block h-full origin-left animate-[grow_3.6s_linear] bg-azure" />
                   </span>
                 )}
               </button>
@@ -99,11 +99,11 @@ export function BatchPassport() {
       </ol>
 
       {/* The passport */}
-      <div className="brackets relative self-start rounded-sm bg-ink p-6 text-paper shadow-2xl shadow-ink/30 sm:p-8">
+      <div className="brackets relative self-start rounded-sm bg-ink p-6 text-cloud shadow-2xl shadow-ink/30 sm:p-8">
         <div className="flex items-start justify-between gap-6 border-b border-white/10 pb-6">
           <div>
-            <p className="eyebrow text-saffron">Lot passport</p>
-            <p className="font-wide mt-2 text-2xl font-bold">PR-1440 B-2</p>
+            <p className="eyebrow text-azure">Lot passport</p>
+            <p className="font-display mt-2 text-2xl font-bold">PR-1440 B-2</p>
             <p className="font-mono text-xs text-steel">Fuel-tank sealant · AMS-S-8802 · Semkit 6 oz</p>
           </div>
           <div className="relative size-28 shrink-0">
@@ -124,7 +124,7 @@ export function BatchPassport() {
             </svg>
             <div className="absolute inset-0 grid place-items-center text-center">
               <div>
-                <p className="font-wide text-2xl font-bold">{lit("batch") ? "87%" : "—"}</p>
+                <p className="font-display text-2xl font-bold">{lit("batch") ? "87%" : "—"}</p>
                 <p className="eyebrow text-[9px] text-steel">Shelf life</p>
               </div>
             </div>

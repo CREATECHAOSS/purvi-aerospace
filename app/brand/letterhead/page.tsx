@@ -16,7 +16,7 @@ export default function LetterheadPage() {
     <div className="letterhead-wrap min-h-screen bg-ink-3 pb-24 pt-28 print:bg-white print:p-0">
       <div className="no-print container-x mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="eyebrow text-saffron">A4 letterhead</p>
+          <p className="eyebrow text-azure">A4 letterhead</p>
           <p className="mt-1 text-sm text-steel">Click any text on the page to edit it, then print or save as PDF. Turn off browser headers and footers in the print dialog.</p>
         </div>
         <PrintButton />
@@ -26,7 +26,7 @@ export default function LetterheadPage() {
         className="a4 relative mx-auto flex flex-col bg-white text-ink shadow-2xl shadow-black/50 print:shadow-none"
         style={{ width: "210mm", minHeight: "297mm", padding: "16mm 18mm 14mm" }}
       >
-        <span className="absolute left-0 top-0 h-full w-[3mm] bg-saffron" aria-hidden />
+        <span className="absolute left-0 top-0 h-full w-[3mm] bg-azure" aria-hidden />
         <header className="flex items-start justify-between">
           <Logo tone="light" className="h-[13mm]" />
           <div className="text-right font-mono text-[8pt] leading-[1.6] text-ink/60">

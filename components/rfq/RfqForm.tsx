@@ -10,7 +10,7 @@ const CERTS = ["Manufacturer CoC", "FAA 8130-3", "EASA Form 1", "Dual release", 
 const blank = (): Line => ({ pn: "", alt: "", desc: "", qty: "1", unit: "", condition: "NE" });
 
 const field =
-  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink outline-none transition placeholder:text-ink/35 focus:border-saffron focus:ring-4 focus:ring-saffron/15";
+  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink outline-none transition placeholder:text-ink/35 focus:border-azure focus:ring-4 focus:ring-azure/15";
 const label = "mb-1.5 block font-mono text-[11px] uppercase tracking-[0.15em] text-ink/55";
 
 function makeRef() {
@@ -106,7 +106,7 @@ export function RfqForm() {
     return (
       <div className="rounded-3xl border border-ink/10 bg-white p-10 text-center sm:p-16">
         <CheckCircle2 className="mx-auto size-14 text-signal" strokeWidth={1.5} />
-        <h2 className="font-wide mt-6 text-3xl font-bold">{state === "sent" ? "RFQ received." : "Almost there."}</h2>
+        <h2 className="font-display mt-6 text-3xl font-bold">{state === "sent" ? "RFQ received." : "Almost there."}</h2>
         <p className="mx-auto mt-3 max-w-md text-ink/65">
           {state === "sent"
             ? `Our desk will reply to you directly${aog ? " as an AOG priority" : ", usually within 24 hours"}.`
@@ -151,7 +151,7 @@ export function RfqForm() {
 
       {/* Lines */}
       <fieldset>
-        <legend className="font-wide text-xl font-bold">Parts & products</legend>
+        <legend className="font-display text-xl font-bold">Parts & products</legend>
         <p className="mt-1 text-sm text-ink/60">P/N, spec or product name all work. Paste a whole list into notes if that&apos;s easier.</p>
         <div className="mt-5 space-y-3">
           {lines.map((l, i) => (
@@ -209,7 +209,7 @@ export function RfqForm() {
         <button
           type="button"
           onClick={() => setLines((ls) => [...ls, blank()])}
-          className="mt-3 inline-flex items-center gap-2 rounded-full border border-dashed border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink/70 hover:border-saffron hover:text-ink"
+          className="mt-3 inline-flex items-center gap-2 rounded-full border border-dashed border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink/70 hover:border-azure hover:text-ink"
         >
           <Plus className="size-4" /> Add line
         </button>
@@ -217,7 +217,7 @@ export function RfqForm() {
 
       {/* Requirements */}
       <fieldset className="grid gap-4 sm:grid-cols-3">
-        <legend className="font-wide mb-4 text-xl font-bold">Requirements</legend>
+        <legend className="font-display mb-4 text-xl font-bold">Requirements</legend>
         <div>
           <label className={label} htmlFor="platform">
             Aircraft / platform
@@ -244,7 +244,7 @@ export function RfqForm() {
 
       {/* Contact */}
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="font-wide mb-4 text-xl font-bold">Your details</legend>
+        <legend className="font-display mb-4 text-xl font-bold">Your details</legend>
         <div>
           <label className={label} htmlFor="company">
             Company *
@@ -291,7 +291,7 @@ export function RfqForm() {
           type="submit"
           disabled={state === "sending"}
           className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold transition disabled:opacity-60 ${
-            aog ? "bg-aog text-white hover:bg-[#ff5c5c]" : "bg-ink text-paper hover:bg-ink-3"
+            aog ? "bg-aog text-white hover:bg-[#ff5c5c]" : "bg-ink text-cloud hover:bg-ink-3"
           }`}
         >
           {state === "sending" && <Loader2 className="size-4 animate-spin" />}

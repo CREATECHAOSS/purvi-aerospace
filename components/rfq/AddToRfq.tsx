@@ -29,7 +29,7 @@ export function AddToRfq({
         onClick={onClick}
         aria-label={`Add ${product.name} to RFQ`}
         className={`grid size-9 shrink-0 place-items-center rounded-full border transition ${
-          inBasket ? "border-signal bg-signal text-ink" : "border-current/20 hover:border-saffron hover:bg-saffron hover:text-ink"
+          inBasket ? "border-signal bg-signal text-ink" : "border-current/20 hover:border-azure hover:bg-azure hover:text-ink"
         } ${className}`}
       >
         {inBasket ? <Check className="size-4" strokeWidth={3} /> : <Plus className="size-4" />}
@@ -41,8 +41,8 @@ export function AddToRfq({
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
         variant === "solid"
-          ? "bg-saffron text-ink hover:bg-saffron-2"
-          : "border border-current/25 hover:border-saffron hover:text-saffron"
+          ? "bg-azure text-ink hover:bg-azure-2"
+          : "border border-current/25 hover:border-azure hover:text-azure"
       } ${className}`}
     >
       {inBasket ? <Check className="size-4" strokeWidth={3} /> : <Plus className="size-4" />}

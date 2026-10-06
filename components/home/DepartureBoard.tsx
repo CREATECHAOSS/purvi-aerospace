@@ -87,9 +87,9 @@ export function DepartureBoard() {
             {visible.map((r, i) => (
               <tr key={i} className="border-t border-white/[0.04]">
                 <td className="px-4 py-2 text-steel"><Flap text={r[0]} width={7} /></td>
-                <td className="px-2 py-2 text-paper"><Flap text={r[1]} width={13} /></td>
+                <td className="px-2 py-2 text-cloud"><Flap text={r[1]} width={13} /></td>
                 <td className="px-2 py-2"><Flap text={r[2]} width={13} /></td>
-                <td className="px-2 py-2 text-paper"><Flap text={r[3]} width={3} /></td>
+                <td className="px-2 py-2 text-cloud"><Flap text={r[3]} width={3} /></td>
                 <td className={`px-4 py-2 ${r[5] === "aog" ? "text-aog" : r[5] === "cold" ? "text-sky-300" : "text-signal"}`}>
                   <Flap text={r[4]} width={12} />
                 </td>

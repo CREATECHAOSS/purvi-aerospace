@@ -32,7 +32,7 @@ export function Header() {
       >
         <div className="container-x flex h-[4.5rem] items-center gap-6">
           <Link href="/" className="shrink-0" aria-label="Purvi Aerospace — home">
-            <Logo className="h-8 sm:h-9" />
+            <Logo className="h-9 sm:h-10" />
           </Link>
 
           <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -43,11 +43,11 @@ export function Header() {
                   key={n.href}
                   href={n.href}
                   className={`relative rounded-full px-3.5 py-2 text-sm transition ${
-                    active ? "text-paper" : "text-steel hover:text-paper"
+                    active ? "text-cloud" : "text-steel hover:text-cloud"
                   }`}
                 >
                   {n.label}
-                  {active && <span className="absolute inset-x-3.5 -bottom-[13px] h-0.5 bg-saffron" />}
+                  {active && <span className="absolute inset-x-3.5 -bottom-[13px] h-0.5 bg-azure" />}
                 </Link>
               );
             })}
@@ -63,7 +63,7 @@ export function Header() {
             </Link>
             <button
               onClick={() => search.setOpen(true)}
-              className="flex h-10 items-center gap-2 rounded-full border border-white/10 px-3 text-steel transition hover:border-white/25 hover:text-paper md:pr-2"
+              className="flex h-10 items-center gap-2 rounded-full border border-white/10 px-3 text-steel transition hover:border-white/25 hover:text-cloud md:pr-2"
               aria-label="Search catalogue"
             >
               <Search className="size-4" />
@@ -72,13 +72,13 @@ export function Header() {
             </button>
             <button
               onClick={() => setOpen(true)}
-              className="relative flex h-10 items-center gap-2 rounded-full bg-saffron px-4 text-sm font-semibold text-ink transition hover:bg-saffron-2"
+              className="relative flex h-10 items-center gap-2 rounded-full bg-azure px-4 text-sm font-semibold text-ink transition hover:bg-azure-2"
               aria-label={`Open RFQ basket, ${count} lines`}
             >
               <ClipboardList className="size-4" />
               <span className="hidden sm:inline">RFQ</span>
               {count > 0 && (
-                <span className="grid min-w-5 place-items-center rounded-full bg-ink px-1 font-mono text-[11px] text-paper">{count}</span>
+                <span className="grid min-w-5 place-items-center rounded-full bg-ink px-1 font-mono text-[11px] text-cloud">{count}</span>
               )}
             </button>
             <button
@@ -98,7 +98,7 @@ export function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className="font-wide flex items-center justify-between border-b border-white/5 py-4 text-2xl font-bold"
+                className="font-display flex items-center justify-between border-b border-white/5 py-4 text-2xl font-bold"
               >
                 {n.label}
                 <span className="font-mono text-xs text-steel-2">0{i + 1}</span>

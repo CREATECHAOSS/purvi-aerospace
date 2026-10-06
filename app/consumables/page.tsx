@@ -18,7 +18,7 @@ export default function ConsumablesPage() {
         eyebrow="Consumables catalogue"
         title={
           <>
-            Aviation-grade <span className="text-saffron">chemicals</span> & consumables.
+            Aviation-grade <span className="text-azure">chemicals</span> & consumables.
           </>
         }
         lead="Common lines are listed below. Anything else is a part number away: we source to specification across OEM and authorised distribution channels."
@@ -31,7 +31,7 @@ export default function ConsumablesPage() {
             ].map(([n, l]) => (
               <div key={l} className="bg-ink-2 px-3 py-5">
                 <dt className="sr-only">{l}</dt>
-                <dd className="font-wide text-2xl font-bold">{n}</dd>
+                <dd className="font-display text-2xl font-bold">{n}</dd>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-steel-2">{l}</p>
               </div>
             ))}
@@ -44,7 +44,7 @@ export default function ConsumablesPage() {
         </Cta>
       </PageHero>
       <Catalog />
-      <div className="bg-paper pb-16 text-ink">
+      <div className="bg-cloud pb-16 text-ink">
         <p className="container-x max-w-4xl text-xs leading-relaxed text-ink/50">{catalogDisclaimer}</p>
       </div>
     </>

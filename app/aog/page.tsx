@@ -35,7 +35,7 @@ export default function AogPage() {
               <span className="size-2 animate-pulse-dot rounded-full bg-aog text-aog" />
               AOG desk · 24/7
             </p>
-            <h1 className="font-wide mt-6 text-5xl font-extrabold leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
+            <h1 className="font-display mt-6 text-5xl font-bold leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
               Aircraft
               <br />
               on ground?
@@ -97,7 +97,7 @@ export default function AogPage() {
       <section className="py-24">
         <div className="container-x">
           <p className="eyebrow text-[#ff8080]">Response protocol</p>
-          <h2 className="font-wide mt-4 max-w-3xl text-3xl font-bold sm:text-5xl">From request to wheels-up.</h2>
+          <h2 className="font-display mt-4 max-w-3xl text-3xl font-bold sm:text-5xl">From request to wheels-up.</h2>
           <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
             <span className="absolute left-0 right-0 top-[1.15rem] hidden h-px bg-gradient-to-r from-aog via-aog/40 to-transparent md:block" aria-hidden />
             {steps.map(([t, title, body], i) => (
@@ -105,7 +105,7 @@ export default function AogPage() {
                 <span className={`relative z-10 inline-flex rounded-full border px-3 py-1.5 font-mono text-xs ${i === 0 ? "border-aog bg-aog text-white" : "border-aog/40 bg-ink text-[#ff8080]"}`}>
                   {t}
                 </span>
-                <h3 className="font-wide mt-6 text-xl font-bold">{title}</h3>
+                <h3 className="font-display mt-6 text-xl font-bold">{title}</h3>
                 <p className="mt-2 text-steel">{body}</p>
               </li>
             ))}
@@ -114,13 +114,13 @@ export default function AogPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 text-ink">
+      <section className="bg-cloud py-24 text-ink">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="font-wide text-3xl font-bold sm:text-4xl">What to send for the fastest response.</h2>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">What to send for the fastest response.</h2>
             <p className="mt-4 text-ink/65">A complete first message can save an hour. Copy this into your email or use the form.</p>
           </div>
-          <pre className="overflow-x-auto rounded-2xl bg-ink p-7 font-mono text-sm leading-7 text-paper">
+          <pre className="overflow-x-auto rounded-2xl bg-ink p-7 font-mono text-sm leading-7 text-cloud">
 {`SUBJECT: AOG — A6-XXX — P/N 123-456
 
 Aircraft reg / type : A6-XXX / A320-214

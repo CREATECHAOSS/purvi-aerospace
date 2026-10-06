@@ -1,6 +1,9 @@
-"""Generates Purvi Aerospace logo SVGs + path data from Archivo (OFL) outlines.
-Run: python scripts/make_logo.py  (needs fonttools)"""
-import json, os
+"""Purvi Aerospace brand assets (v2 — "Horizon" aircraft mark, Sora wordmark).
+Run: python scripts/make_logo.py   (needs: pip install fonttools)
+Writes SVGs to public/brand and shared geometry to lib/logo-paths.json."""
+import json
+import math
+import os
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -8,176 +11,170 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VF = os.path.join(ROOT, "brand-src", "fonts", "Archivo-VF.ttf")
+FONTS = os.path.join(ROOT, "brand-src", "fonts")
 OUT = os.path.join(ROOT, "public", "brand")
 os.makedirs(OUT, exist_ok=True)
 
-def inst(wght, wdth):
-    return instantiateVariableFont(TTFont(VF), {"wght": wght, "wdth": wdth})
+NAVY, NAVY2, SKY, ICE, STEEL, WHITE = "#0B2545", "#13315C", "#3BA7F5", "#EEF4FB", "#8DA9C4", "#FFFFFF"
 
-def text_path(font, text, size, tracking):
-    """Return (svg path d, width, cap height) for text at baseline y=0, scaled to size."""
-    gs = font.getGlyphSet(); cmap = font.getBestCmap(); upm = font["head"].unitsPerEm
-    s = size / upm; x = 0; pen = SVGPathPen(gs); last_adv = 0
-    for i, ch in enumerate(text):
-        g = cmap[ord(ch)]
-        tp = TransformPen(pen, (s, 0, 0, -s, x, 0))
-        gs[g].draw(tp)
-        last_adv = gs[g].width * s
-        x += last_adv + (tracking * size / 1000 if i < len(text) - 1 else 0)
-    # measure real ink bounds
-    bp = BoundsPen(gs); x2 = 0
-    for i, ch in enumerate(text):
-        g = cmap[ord(ch)]
-        gs[g].draw(TransformPen(bp, (s, 0, 0, s, x2, 0)))
-        x2 += gs[g].width * s + (tracking * size / 1000 if i < len(text) - 1 else 0)
-    xmin, ymin, xmax, ymax = bp.bounds
-    return pen.getCommands(), xmin, xmax, ymax
+_fc = {}
 
-heavy = inst(800, 125)
-light = inst(560, 125)
 
-# ---- Mark: the "Eastbound P" — stem + arrowhead bowl pointing east (Purvi = eastern)
-MARK_STEM = "M8 8H20V50L8 56Z"
-MARK_BOWL = "M20 8H42L54 22L42 36H20ZM28 16V28H38.6L43.6 22L38.6 16Z"
-INK, SAFFRON, WHITE, NAVY = "#0A1322", "#F2661B", "#FFFFFF", "#0A1322"
+def font(name, wght):
+    if (name, wght) not in _fc:
+        _fc[(name, wght)] = instantiateVariableFont(TTFont(os.path.join(FONTS, name)), {"wght": wght})
+    return _fc[(name, wght)]
 
-# ---- Wordmark
-P_D, P_x0, P_x1, P_cap = text_path(heavy, "PURVI", 100, 60)
-A_D_raw = None
-# size AEROSPACE so it spans exactly the PURVI ink width
-target = P_x1 - P_x0
-def fit():
-    lo, hi = 0, 1200
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        _, a0, a1, _ = text_path(light, "AEROSPACE", 30, mid)
-        if (a1 - a0) < target: lo = mid
-        else: hi = mid
-    return (lo + hi) / 2
-trk = fit()
-A_D, A_x0, A_x1, A_cap = text_path(light, "AEROSPACE", 30, trk)
 
-GAP = 15  # vertical gap between lines
-word_h = P_cap + GAP + A_cap
-data = {
-    "mark": {"viewBox": "0 0 64 64", "stem": MARK_STEM, "bowl": MARK_BOWL},
-    "wordmark": {
-        "purvi": P_D, "purviCap": P_cap, "purviX0": P_x0, "purviX1": P_x1,
-        "aerospace": A_D, "aerospaceCap": A_cap, "aerospaceX0": A_x0,
-        "gap": GAP, "height": word_h,
-    },
-}
+def text_path(fnt, s, size, tracking=0):
+    """Path for s with baseline at y=0, ink starting at x=0. Returns (d, width, capHeight)."""
+    gs, cmap = fnt.getGlyphSet(), fnt.getBestCmap()
+    sc = size / fnt["head"].unitsPerEm
+    pen, bp, x = SVGPathPen(gs), BoundsPen(gs), 0.0
+    for i, ch in enumerate(s):
+        g = gs[cmap[ord(ch)]]
+        g.draw(TransformPen(pen, (sc, 0, 0, -sc, x, 0)))
+        g.draw(TransformPen(bp, (sc, 0, 0, sc, x, 0)))
+        x += g.width * sc + (tracking * size / 1000 if i < len(s) - 1 else 0)
+    x0, _, x1, y1 = bp.bounds
+    return f'<path transform="translate({-x0:.2f} 0)" d="{pen.getCommands()}"/>', x1 - x0, y1
+
+
+# ───────── Mark: aircraft breaking out of an open circular flight path ─────────
+PLANE = ("M32 4C34.2 4 35.4 6.4 35.4 10V24.5L58.5 38.2C59.6 38.9 60 39.6 60 40.8V43L35.4 36V49.5L42.6 54.6"
+         "C43.2 55 43.4 55.5 43.4 56.2V58L32 55L20.6 58V56.2C20.6 55.5 20.8 55 21.4 54.6L28.6 49.5V36"
+         "L4 43V40.8C4 39.6 4.4 38.9 5.5 38.2L28.6 24.5V10C28.6 6.4 29.8 4 32 4Z")
+PLANE_T = "translate(43.5 21) rotate(45) scale(.6) translate(-32 -31)"
+CX, CY, R = 31, 34, 23
+
+
+def pt(deg):
+    a = math.radians(deg)
+    return CX + R * math.cos(a), CY + R * math.sin(a)
+
+
+(sx, sy), (ex, ey) = pt(-64), pt(-12)
+RING = f"M{sx:.2f} {sy:.2f}A{R} {R} 0 1 0 {ex:.2f} {ey:.2f}"
+RING_W = 5
+HALO = 6  # knock-out around the aircraft where it crosses the ring
+VBX, VBY, VBS = 4, 3.5, 57
+VB = f"{VBX} {VBY} {VBS} {VBS}"
+
+
+def mark(plane_c, ring_c, mid):
+    return (f'<defs><mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">'
+            f'<rect width="64" height="64" fill="#fff"/>'
+            f'<path transform="{PLANE_T}" d="{PLANE}" fill="#000" stroke="#000" stroke-width="{HALO / .6:.1f}" stroke-linejoin="round"/></mask></defs>'
+            f'<path d="{RING}" fill="none" stroke="{ring_c}" stroke-width="{RING_W}" stroke-linecap="round" mask="url(#{mid})"/>'
+            f'<path transform="{PLANE_T}" d="{PLANE}" fill="{plane_c}" stroke="{plane_c}" stroke-width="2" stroke-linejoin="round"/>')
+
+
+# Wordmark (Sora SemiBold) + tagline (Sora Regular)
+sora_sb, sora_rg = font("Sora.ttf", 600), font("Sora.ttf", 400)
+WM, WM_W, WM_CAP = text_path(sora_sb, "Purvi Aerospace", 100, -12)
+TG, TG_W, TG_CAP = text_path(sora_rg, "Keeping fleets flying.", 100, 0)
+
+os.makedirs(os.path.join(ROOT, "lib"), exist_ok=True)
 with open(os.path.join(ROOT, "lib", "logo-paths.json"), "w", encoding="utf-8") as f:
-    json.dump(data, f)
+    json.dump({"viewBox": VB, "plane": PLANE, "planeTransform": PLANE_T, "ring": RING, "ringWidth": RING_W,
+               "halo": HALO / .6, "wordmark": WM, "wordmarkWidth": WM_W, "wordmarkCap": WM_CAP,
+               "tagline": TG, "taglineWidth": TG_W, "taglineCap": TG_CAP}, f)
 
-def wordmark_group(fill_top, fill_bottom, tx, ty, scale):
-    # PURVI baseline at y=P_cap, AEROSPACE baseline at P_cap+GAP+A_cap
-    return (f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale:.4f})">'
-            f'<path fill="{fill_top}" transform="translate({-P_x0:.2f} {P_cap:.2f})" d="{P_D}"/>'
-            f'<path fill="{fill_bottom}" transform="translate({-A_x0:.2f} {P_cap+GAP+A_cap:.2f})" d="{A_D}"/>'
-            '</g>')
 
-def mark_group(stem, bowl, tx=0, ty=0, scale=1):
-    return (f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale:.4f})">'
-            f'<path fill="{stem}" d="{MARK_STEM}"/><path fill="{bowl}" fill-rule="evenodd" d="{MARK_BOWL}"/></g>')
+def svg(w, h, body, title):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} {h:.1f}" width="{w:.0f}" height="{h:.0f}" '
+            f'role="img" aria-label="{title}"><title>{title}</title>{body}</svg>')
 
-def svg(w, h, body, title, bg=None):
-    b = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" role="img" aria-label="{title}">'
-            f'<title>{title}</title>{b}{body}</svg>')
 
 def write(name, content):
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f: f.write(content)
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        f.write(content)
 
-# Mark files (mark ink spans y 8..56 => 48 units)
-for name, stem, bowl, bg in [
-    ("purvi-mark.svg", INK, SAFFRON, None),
-    ("purvi-mark-reverse.svg", WHITE, SAFFRON, None),
-    ("purvi-mark-mono-ink.svg", INK, INK, None),
-    ("purvi-mark-mono-white.svg", WHITE, WHITE, None),
-]:
-    write(name, svg(64, 64, mark_group(stem, bowl), "Purvi Aerospace mark", bg))
 
-# App icon: mark on navy tile
-write("purvi-app-icon.svg", svg(512, 512,
-    f'<rect width="512" height="512" rx="112" fill="{NAVY}"/>' + mark_group(WHITE, SAFFRON, 64, 64, 6), "Purvi Aerospace"))
+def placed_mark(plane_c, ring_c, x, y, size, mid):
+    s = size / VBS
+    return f'<g transform="translate({x - VBX * s:.2f} {y - VBY * s:.2f}) scale({s:.4f})">{mark(plane_c, ring_c, mid)}</g>'
 
-# Horizontal lockup: mark height 48 units (8..56) == wordmark height
-word_w = (P_x1 - P_x0)
-mark_scale = word_h / 48
-mark_w = 46 * mark_scale  # stem x8 .. bowl tip x54
-gap_x = 0.3 * word_h
-PAD = 0
-W = mark_w + gap_x + word_w; H = word_h
-def horiz(stem, bowl, top, bottom):
-    return mark_group(stem, bowl, -8 * mark_scale, -8 * mark_scale, mark_scale) + wordmark_group(top, bottom, mark_w + gap_x, 0, 1)
-write("purvi-logo.svg", svg(W, H, horiz(INK, SAFFRON, INK, INK), "Purvi Aerospace"))
-write("purvi-logo-reverse.svg", svg(W, H, horiz(WHITE, SAFFRON, WHITE, WHITE), "Purvi Aerospace"))
-write("purvi-logo-mono-ink.svg", svg(W, H, horiz(INK, INK, INK, INK), "Purvi Aerospace"))
-write("purvi-logo-mono-white.svg", svg(W, H, horiz(WHITE, WHITE, WHITE, WHITE), "Purvi Aerospace"))
 
-# Stacked lockup
-ms = 2.4; mw = 46 * ms; mh = 48 * ms
-SW = max(word_w, mw); SH = mh + 0.55 * word_h + word_h
-def stacked(stem, bowl, c):
-    return (mark_group(stem, bowl, (SW - mw) / 2 - 8 * ms, -8 * ms, ms) +
-            wordmark_group(c, c, (SW - word_w) / 2, mh + 0.55 * word_h, 1))
-write("purvi-logo-stacked.svg", svg(SW, SH, stacked(INK, SAFFRON, INK), "Purvi Aerospace"))
-write("purvi-logo-stacked-reverse.svg", svg(SW, SH, stacked(WHITE, SAFFRON, WHITE), "Purvi Aerospace"))
+def word(fill, x, baseline, scale):
+    return f'<g fill="{fill}" transform="translate({x:.2f} {baseline:.2f}) scale({scale:.4f})">{WM}</g>'
 
-# Wordmark only
-write("purvi-wordmark.svg", svg(word_w, word_h, wordmark_group(INK, INK, 0, 0, 1), "Purvi Aerospace"))
-print("ok", round(W), round(H), "tracking", round(trk))
 
-# ───────────────────────── Social share image (1200×630) ─────────────────────────
-def line_path(font, text, size, tracking=0):
-    d, x0, x1, cap = text_path(font, text, size, tracking)
-    return d, x0, x1, cap
+def tag(fill, x, baseline, scale):
+    return f'<g fill="{fill}" transform="translate({x:.2f} {baseline:.2f}) scale({scale:.4f})">{TG}</g>'
 
-head = inst(800, 125)
-body = inst(500, 100)
-mono_like = inst(600, 125)
-og = ['<rect width="1200" height="630" fill="#0a1322"/>']
-# grid
-for gx in range(0, 1200, 60):
-    og.append(f'<path d="M{gx} 0V630" stroke="#ffffff" stroke-opacity=".04"/>')
-for gy in range(0, 630, 60):
-    og.append(f'<path d="M0 {gy}H1200" stroke="#ffffff" stroke-opacity=".04"/>')
-og.append('<circle cx="1040" cy="120" r="320" fill="#f2661b" fill-opacity=".10"/>')
-og.append(mark_group(WHITE, SAFFRON, 1200 - 90 - 46 * 4.6 - 8 * 4.6, 300 - 8 * 4.6, 4.6))
-y = 250
-for i, (txt, col) in enumerate([("Chemistry", "#f5f2ec"), ("cleared for", "#f5f2ec"), ("flight.", "#f2661b")]):
-    d, x0, _, cap = line_path(head, txt, 92, 0)
-    og.append(f'<path fill="{col}" transform="translate({80 - x0:.1f} {y + i * 98})" d="{d}"/>')
-d, x0, _, _ = line_path(body, "Aviation consumables · chemicals · spares — UAE", 26, 10)
-og.append(f'<path fill="#8ea0b8" transform="translate({80 - x0:.1f} {y + 3 * 98 - 10})" d="{d}"/>')
-og.append(f'<rect x="80" y="70" width="40" height="3" fill="#f2661b"/>')
-d, x0, _, _ = line_path(mono_like, "PURVIAERO.COM", 20, 300)
-og.append(f'<path fill="#8ea0b8" transform="translate({140 - x0:.1f} 79)" d="{d}"/>')
-write("og-image.svg", svg(1200, 630, "".join(og), "Purvi Aerospace — Chemistry cleared for flight."))
 
-# ───────────────────────── Business card (3.5×2 in, 1050×600 @300dpi) ─────────────────────────
+# Marks
+for n, pc, rc in [("purvi-mark", NAVY, SKY), ("purvi-mark-reverse", WHITE, SKY),
+                  ("purvi-mark-mono-ink", NAVY, NAVY), ("purvi-mark-mono-white", WHITE, WHITE)]:
+    write(f"{n}.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VB}" width="{VBS}" height="{VBS}" role="img" aria-label="Purvi Aerospace">'
+                      f'<title>Purvi Aerospace</title>{mark(pc, rc, "m")}</svg>')
+
+write("purvi-app-icon.svg", svg(512, 512, f'<rect width="512" height="512" rx="112" fill="{NAVY}"/>' + placed_mark(WHITE, SKY, 96, 96, 320, "m"), "Purvi Aerospace"))
+
+# Horizontal lockup: mark height M, cap height of wordmark = 0.36 M, vertically centred
+M = 120
+ws = (M * 0.36) / WM_CAP
+gap = M * 0.22
+W = M + gap + WM_W * ws
+base = M / 2 + WM_CAP * ws / 2
+for n, pc, rc, tc in [("purvi-logo", NAVY, SKY, NAVY), ("purvi-logo-reverse", WHITE, SKY, WHITE),
+                      ("purvi-logo-mono-ink", NAVY, NAVY, NAVY), ("purvi-logo-mono-white", WHITE, WHITE, WHITE)]:
+    write(f"{n}.svg", svg(W, M, placed_mark(pc, rc, 0, 0, M, "m") + word(tc, M + gap, base, ws), "Purvi Aerospace"))
+
+# Lockup with tagline
+ts = ws * 0.5
+H2 = M
+b1 = M / 2 - 2
+b2 = b1 + WM_CAP * ws * 0.62 + TG_CAP * ts + 6
+for n, pc, tc, gc in [("purvi-logo-tagline", NAVY, NAVY, "#5A7391"), ("purvi-logo-tagline-reverse", WHITE, WHITE, STEEL)]:
+    write(f"{n}.svg", svg(max(W, M + gap + TG_W * ts), H2,
+                          placed_mark(pc, SKY, 0, 0, M, "m") + word(tc, M + gap, b1, ws) + tag(gc, M + gap + 1, b2, ts), "Purvi Aerospace — Keeping fleets flying."))
+
+# Stacked
+SM = 160
+sws = ws * 1.05
+SW = max(SM, WM_W * sws)
+SH = SM + 40 + WM_CAP * sws * 1.3
+for n, pc, tc in [("purvi-logo-stacked", NAVY, NAVY), ("purvi-logo-stacked-reverse", WHITE, WHITE)]:
+    write(f"{n}.svg", svg(SW, SH, placed_mark(pc, SKY, (SW - SM) / 2, 0, SM, "m") + word(tc, (SW - WM_W * sws) / 2, SM + 40 + WM_CAP * sws, sws), "Purvi Aerospace"))
+
+write("purvi-wordmark.svg", svg(WM_W * ws, WM_CAP * ws + 2, word(NAVY, 0, WM_CAP * ws, ws), "Purvi Aerospace"))
+
+# ───────── Social share image 1200×630 ─────────
+og = [f'<defs><radialGradient id="g" cx=".85" cy=".2" r=".8"><stop offset="0" stop-color="{SKY}" stop-opacity=".35"/>'
+      f'<stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient></defs>',
+      f'<rect width="1200" height="630" fill="{NAVY}"/><rect width="1200" height="630" fill="url(#g)"/>',
+      placed_mark(WHITE, SKY, 80, 80, 92, "m"), word(WHITE, 192, 80 + 46 + WM_CAP * ws * 0.62 / 2, ws * 0.62)]
+hs = 1.02
+for i, line in enumerate(["Keeping fleets", "flying."]):
+    d, w, cap = text_path(sora_sb, line, 100, -20)
+    og.append(f'<g fill="{WHITE if i == 0 else SKY}" transform="translate(80 {360 + i * 112}) scale({hs})">{d}</g>')
+d, w, cap = text_path(sora_rg, "Aviation consumables, chemicals & spares · UAE", 100, 0)
+og.append(f'<g fill="{STEEL}" transform="translate(80 560) scale(.26)">{d}</g>')
+write("og-image.svg", svg(1200, 630, "".join(og), "Purvi Aerospace — Keeping fleets flying."))
+
+# ───────── Business cards 3.5×2 in @300dpi ─────────
 CW, CH = 1050, 600
-front = [f'<rect width="{CW}" height="{CH}" fill="#0a1322"/>',
-         f'<rect x="0" y="{CH-14}" width="{CW}" height="14" fill="#f2661b"/>',
-         mark_group(WHITE, SAFFRON, CW/2 - 31*4.2, CH/2 - 32*4.2 - 20, 4.2)]
-d, x0, x1, _ = line_path(light, "CHEMISTRY CLEARED FOR FLIGHT", 22, 400)
-front.append(f'<path fill="#8ea0b8" transform="translate({CW/2 - (x1-x0)/2 - x0:.1f} {CH/2 + 150})" d="{d}"/>')
+front = [f'<rect width="{CW}" height="{CH}" fill="{NAVY}"/>',
+         f'<circle cx="{CW}" cy="0" r="520" fill="{SKY}" fill-opacity=".10"/>',
+         placed_mark(WHITE, SKY, CW / 2 - 90, 130, 180, "m")]
+fw = ws * 1.0
+front.append(word(WHITE, CW / 2 - WM_W * fw / 2, 395, fw))
+front.append(tag(STEEL, CW / 2 - TG_W * fw * 0.5 / 2, 455, fw * 0.5))
 write("business-card-front.svg", svg(CW, CH, "".join(front), "Business card — front"))
 
-back = [f'<rect width="{CW}" height="{CH}" fill="#f5f2ec"/>', f'<rect x="0" y="0" width="14" height="{CH}" fill="#f2661b"/>']
-ls = 300 / max(word_h, 1) * 0.28
-back.append(mark_group(INK, SAFFRON, 80 - 8 * (word_h * ls / 48), 70 - 8 * (word_h * ls / 48), word_h * ls / 48))
-back.append(wordmark_group(INK, INK, 80 + 46 * (word_h * ls / 48) + 0.3 * word_h * ls, 70, ls))
-rows = [("[FULL NAME]", head, 40, 0, "#0a1322"), ("[Job Title]", body, 24, 0, "#5d6f88")]
-yy = 330
-for txt, f, sz, tr, col in rows:
-    d, x0, _, cap = line_path(f, txt, sz, tr)
-    back.append(f'<path fill="{col}" transform="translate({80 - x0:.1f} {yy})" d="{d}"/>'); yy += sz + 22
-yy += 14
-for txt in ["[+971 XX XXX XXXX]", "[name]@purviaero.com", "purviaero.com"]:
-    d, x0, _, _ = line_path(body, txt, 22, 20)
-    back.append(f'<path fill="#0a1322" transform="translate({80 - x0:.1f} {yy})" d="{d}"/>'); yy += 34
+back = [f'<rect width="{CW}" height="{CH}" fill="{WHITE}"/>', f'<rect y="{CH - 12}" width="{CW}" height="12" fill="{SKY}"/>',
+        placed_mark(NAVY, SKY, 80, 70, 70, "m"), word(NAVY, 168, 70 + 35 + WM_CAP * ws * 0.55 / 2, ws * 0.55)]
+y = 300
+for s, f_, sz, col in [("[Full Name]", sora_sb, 0.4, NAVY), ("[Job Title]", sora_rg, 0.24, "#5A7391")]:
+    d, _, _ = text_path(f_, s, 100)
+    back.append(f'<g fill="{col}" transform="translate(80 {y}) scale({sz})">{d}</g>')
+    y += 100 * sz + 20
+y += 20
+for s in ["[+971 XX XXX XXXX]", "[name]@purviaero.com", "purviaero.com"]:
+    d, _, _ = text_path(sora_rg, s, 100)
+    back.append(f'<g fill="{NAVY}" transform="translate(80 {y}) scale(.21)">{d}</g>')
+    y += 36
 write("business-card-back.svg", svg(CW, CH, "".join(back), "Business card — back"))
-print("assets ok")
+print("ok")

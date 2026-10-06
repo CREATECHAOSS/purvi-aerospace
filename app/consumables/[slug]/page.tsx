@@ -48,26 +48,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
           <nav className="flex items-center gap-2 font-mono text-xs text-steel-2" aria-label="Breadcrumb">
-            <Link href="/consumables" className="inline-flex items-center gap-1.5 hover:text-paper">
+            <Link href="/consumables" className="inline-flex items-center gap-1.5 hover:text-cloud">
               <ArrowLeft className="size-3.5" /> Catalogue
             </Link>
             <span>/</span>
-            <Link href={`/consumables#${cat.id}`} className="hover:text-paper">
+            <Link href={`/consumables#${cat.id}`} className="hover:text-cloud">
               {cat.short}
             </Link>
           </nav>
 
           <div className="mt-10 grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="eyebrow text-saffron">{p.brand}</p>
-              <h1 className="font-wide mt-4 text-4xl font-extrabold leading-[1] tracking-tight sm:text-6xl">{p.name}</h1>
+              <p className="eyebrow text-azure">{p.brand}</p>
+              <h1 className="font-display mt-4 text-4xl font-bold leading-[1] tracking-tight sm:text-6xl">{p.name}</h1>
               <p className="mt-4 text-lg text-steel">{p.type}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {p.specs.map((s) => (
                   <SpecChip key={s}>{s}</SpecChip>
                 ))}
               </div>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/85">{p.summary}</p>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-cloud/85">{p.summary}</p>
 
               <div className="mt-10 rounded-2xl border border-white/10 bg-ink-2 p-6 sm:p-8">
                 <PackPicker product={p} />
@@ -79,13 +79,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* Technical label */}
             <div className="lg:col-span-5">
-              <div className="brackets relative overflow-hidden rounded-sm border border-white/15 bg-paper p-7 text-ink shadow-2xl shadow-black/40">
+              <div className="brackets relative overflow-hidden rounded-sm border border-white/15 bg-cloud p-7 text-ink shadow-2xl shadow-black/40">
                 <div className="flex items-start justify-between">
                   <Mark tone="light" className="h-9 w-auto" />
                   <span className="font-mono text-[10px] tracking-[0.2em] text-ink/50">{cat.code}</span>
                 </div>
                 <p className="mt-8 font-mono text-[10px] tracking-[0.2em] text-ink/50">PRODUCT</p>
-                <p className="font-wide text-2xl font-bold leading-tight">{p.name}</p>
+                <p className="font-display text-2xl font-bold leading-tight">{p.name}</p>
                 <div className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/15 pt-5 font-mono text-xs">
                   <div>
                     <p className="text-[10px] tracking-[0.2em] text-ink/50">SPEC</p>
@@ -106,7 +106,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
                 <div className="mt-6 flex flex-wrap gap-1.5">
                   {p.dg && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-saffron px-2.5 py-1 text-[11px] font-semibold text-ink">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-azure px-2.5 py-1 text-[11px] font-semibold text-ink">
                       <Flame className="size-3" /> Dangerous goods
                     </span>
                   )}
@@ -144,7 +144,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <ul className="mt-3 space-y-2 text-sm">
                     {["Manufacturer CoC", "Safety Data Sheet", "Technical Data Sheet", ...(p.dg ? ["DG declaration"] : [])].map((d) => (
                       <li key={d} className="flex gap-2">
-                        <FileCheck2 className="mt-0.5 size-4 shrink-0 text-saffron" /> {d}
+                        <FileCheck2 className="mt-0.5 size-4 shrink-0 text-azure" /> {d}
                       </li>
                     ))}
                   </ul>
@@ -156,9 +156,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </section>
 
       {related.length > 0 && (
-        <section className="bg-paper py-20 text-ink">
+        <section className="bg-cloud py-20 text-ink">
           <div className="container-x">
-            <h2 className="font-wide text-2xl font-bold">More in {cat.name}</h2>
+            <h2 className="font-display text-2xl font-bold">More in {cat.name}</h2>
             <div className="mt-6 border-t-2 border-ink">
               {related.map((r) => (
                 <ProductRow key={r.slug} p={r} />

@@ -10,7 +10,7 @@ function Flags({ p }: { p: Product }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {p.dg && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#ffe9e0] px-2 py-0.5 text-[11px] font-medium text-saffron-3" title="Typically shipped as dangerous goods">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#ffe9e0] px-2 py-0.5 text-[11px] font-medium text-azure-3" title="Typically shipped as dangerous goods">
           <Flame className="size-3" /> DG
         </span>
       )}
@@ -33,7 +33,7 @@ export function ProductRow({ p }: { p: Product }) {
     <article className="group grid gap-4 border-b border-ink/10 py-6 transition-colors hover:bg-white/60 sm:grid-cols-[1fr_auto] sm:items-center sm:px-4 lg:grid-cols-[2.2fr_1.4fr_1.2fr_auto]">
       <div className="min-w-0">
         <p className="font-mono text-[11px] uppercase tracking-wider text-ink/45">{p.brand}</p>
-        <Link href={`/consumables/${p.slug}`} className="mt-1 block font-semibold text-ink decoration-saffron decoration-2 underline-offset-4 hover:underline">
+        <Link href={`/consumables/${p.slug}`} className="mt-1 block font-semibold text-ink decoration-azure decoration-2 underline-offset-4 hover:underline">
           <span className="text-lg">{p.name}</span>
         </Link>
         <p className="mt-0.5 text-sm text-ink/60">{p.type}</p>
@@ -85,10 +85,10 @@ export function Catalog() {
   const filtering = q || cat !== "all" || Object.values(flags).some(Boolean);
 
   return (
-    <div className="bg-paper text-ink">
-      <div className="sticky top-[4.5rem] z-30 border-b border-ink/10 bg-paper/90 backdrop-blur-xl">
+    <div className="bg-cloud text-ink">
+      <div className="sticky top-[4.5rem] z-30 border-b border-ink/10 bg-cloud/90 backdrop-blur-xl">
         <div className="container-x flex flex-col gap-3 py-4 lg:flex-row lg:items-center">
-          <label className="flex h-11 items-center gap-3 rounded-full border border-ink/15 bg-white px-4 focus-within:border-saffron lg:w-80">
+          <label className="flex h-11 items-center gap-3 rounded-full border border-ink/15 bg-white px-4 focus-within:border-azure lg:w-80">
             <Search className="size-4 text-ink/50" />
             <input
               value={q}
@@ -109,7 +109,7 @@ export function Catalog() {
                 key={c.id}
                 onClick={() => setCat(c.id)}
                 className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
-                  cat === c.id ? "bg-ink text-paper" : "text-ink/65 hover:bg-ink/5 hover:text-ink"
+                  cat === c.id ? "bg-ink text-cloud" : "text-ink/65 hover:bg-ink/5 hover:text-ink"
                 }`}
               >
                 {c.short}
@@ -128,7 +128,7 @@ export function Catalog() {
                 key={k}
                 onClick={() => setFlags((f) => ({ ...f, [k]: !f[k] }))}
                 className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                  flags[k] ? "border-saffron bg-saffron text-ink" : "border-ink/15 text-ink/60 hover:border-ink/40"
+                  flags[k] ? "border-azure bg-azure text-ink" : "border-ink/15 text-ink/60 hover:border-ink/40"
                 }`}
                 aria-pressed={flags[k]}
               >
@@ -152,13 +152,13 @@ export function Catalog() {
             </div>
             {filtered.length === 0 && (
               <div className="rounded-2xl border border-dashed border-ink/20 p-10 text-center">
-                <p className="font-wide text-xl font-bold">Not listed. Very likely sourceable.</p>
+                <p className="font-display text-xl font-bold">Not listed. Very likely sourceable.</p>
                 <p className="mx-auto mt-2 max-w-md text-ink/60">
                   The catalogue shows common lines only. Send us the part number or spec and we&apos;ll check our supplier network.
                 </p>
                 <Link
                   href={`/contact?pn=${encodeURIComponent(q)}#rfq`}
-                  className="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper hover:bg-ink-3"
+                  className="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cloud hover:bg-ink-3"
                 >
                   Quote “{q || "my part"}” →
                 </Link>
@@ -172,8 +172,8 @@ export function Catalog() {
               <section key={c.id} id={c.id} className="scroll-mt-44 pt-20">
                 <div className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:items-end">
                   <div>
-                    <p className="font-mono text-xs text-saffron-3">{c.code}</p>
-                    <h2 className="font-wide mt-2 text-3xl font-bold leading-tight sm:text-4xl">{c.name}</h2>
+                    <p className="font-mono text-xs text-azure-3">{c.code}</p>
+                    <h2 className="font-display mt-2 text-3xl font-bold leading-tight sm:text-4xl">{c.name}</h2>
                   </div>
                   <p className="max-w-2xl text-ink/65 lg:justify-self-end lg:text-right">{c.blurb}</p>
                 </div>

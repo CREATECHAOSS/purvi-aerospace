@@ -21,7 +21,7 @@ export default function QualityPage() {
         eyebrow="Quality & compliance"
         title={
           <>
-            Quality is the <span className="text-saffron">product.</span>
+            Quality is the <span className="text-azure">product.</span>
           </>
         }
         lead="With chemicals, the paperwork is part of what you're buying. An expired sealant or a lot with no CoC is scrap. These are the controls that prevent it."
@@ -41,8 +41,8 @@ export default function QualityPage() {
           ].map((x, i) => (
             <Reveal key={x.t} delay={(i % 3) * 80}>
               <div className="brackets h-full rounded-sm border border-white/10 bg-ink-2 p-8">
-                <x.icon className="size-7 text-saffron" strokeWidth={1.5} />
-                <h2 className="font-wide mt-6 text-xl font-bold">{x.t}</h2>
+                <x.icon className="size-7 text-azure" strokeWidth={1.5} />
+                <h2 className="font-display mt-6 text-xl font-bold">{x.t}</h2>
                 <p className="mt-3 text-steel">{x.b}</p>
               </div>
             </Reveal>
@@ -50,7 +50,7 @@ export default function QualityPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 text-ink">
+      <section className="bg-cloud py-24 text-ink">
         <div className="container-x">
           <SectionHead
             tone="light"
@@ -61,8 +61,8 @@ export default function QualityPage() {
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {site.certifications.map((c) => (
               <div key={c.id} className="flex flex-col rounded-2xl border border-ink/10 bg-white p-7">
-                <Award className="size-8 text-saffron-3" strokeWidth={1.4} />
-                <p className="font-wide mt-6 text-xl font-bold">{c.name}</p>
+                <Award className="size-8 text-azure-3" strokeWidth={1.4} />
+                <p className="font-display mt-6 text-xl font-bold">{c.name}</p>
                 <p className="mt-1 text-sm text-ink/60">{c.scope}</p>
                 <div className="mt-auto flex items-center justify-between border-t border-ink/10 pt-4 text-xs">
                   <span className={`rounded-full px-2.5 py-1 font-semibold ${c.status === "active" ? "bg-signal/15 text-[#137a42]" : "bg-amber/20 text-[#8a5a00]"}`}>
@@ -84,7 +84,7 @@ export default function QualityPage() {
               ["VAT TRN", site.registration.vatTrn, "vat trn"],
               ["NCAGE / DUNS", site.registration.cage || site.registration.duns, "cage duns"],
             ].map(([k, v, label]) => (
-              <div key={k} className="bg-paper p-6">
+              <div key={k} className="bg-cloud p-6">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">{k}</dt>
                 <dd className="mt-2 font-mono text-sm">
                   <Pending value={v} label={label as string} />
@@ -112,7 +112,7 @@ export default function QualityPage() {
               ["C/O", "Certificate of Origin", "On request"],
             ].map(([code, name, when]) => (
               <div key={code} className="grid grid-cols-[6.5rem_1fr] gap-4 px-6 py-4 sm:grid-cols-[7rem_1fr_auto]">
-                <span className="font-mono text-sm text-saffron">{code}</span>
+                <span className="font-mono text-sm text-azure">{code}</span>
                 <span>{name}</span>
                 <span className="col-start-2 text-sm text-steel-2 sm:col-start-auto">{when}</span>
               </div>

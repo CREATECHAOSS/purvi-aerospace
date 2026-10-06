@@ -13,16 +13,18 @@ export const metadata: Metadata = {
 };
 
 const colours = [
-  { name: "Night Ink", hex: "#0A1322", rgb: "10 19 34", cmyk: "71 44 0 87", role: "Primary. Backgrounds and text.", cls: "bg-ink text-paper border border-white/10" },
-  { name: "Purvi Saffron", hex: "#F2661B", rgb: "242 102 27", cmyk: "0 58 89 5", role: "Signature accent. Calls to action, the mark's bowl.", cls: "bg-saffron text-ink" },
-  { name: "Hangar Paper", hex: "#F5F2EC", rgb: "245 242 236", cmyk: "0 1 4 4", role: "Light surfaces and documents.", cls: "bg-paper text-ink" },
-  { name: "Altitude Steel", hex: "#8EA0B8", rgb: "142 160 184", cmyk: "23 13 0 28", role: "Secondary text and data on dark.", cls: "bg-steel text-ink" },
+  { name: "Aviation Navy", hex: "#0B2545", rgb: "11 37 69", cmyk: "84 46 0 73", role: "Primary. Backgrounds, text, the aircraft.", cls: "bg-ink text-cloud border border-white/10" },
+  { name: "Sky Blue", hex: "#3BA7F5", rgb: "59 167 245", cmyk: "76 32 0 4", role: "Signature accent: the flight path, calls to action.", cls: "bg-azure text-ink" },
+  { name: "Cloud", hex: "#F5F8FC", rgb: "245 248 252", cmyk: "3 2 0 1", role: "Light surfaces and documents.", cls: "bg-cloud text-ink" },
+  { name: "Altitude Steel", hex: "#9DB4CC", rgb: "157 180 204", cmyk: "23 12 0 20", role: "Secondary text and data on navy.", cls: "bg-steel text-ink" },
   { name: "Signal Green", hex: "#34D27B", rgb: "52 210 123", cmyk: "75 0 41 18", role: "Status only: in stock, verified, CoC.", cls: "bg-signal text-ink" },
   { name: "AOG Red", hex: "#FF3B3B", rgb: "255 59 59", cmyk: "0 77 77 0", role: "Reserved for AOG and critical alerts.", cls: "bg-aog text-white" },
 ];
 
 const downloads = [
   ["Primary logo", "purvi-logo.svg", "png/purvi-logo-1200.png"],
+  ["Logo + tagline", "purvi-logo-tagline.svg", "png/purvi-logo-tagline-1200.png"],
+  ["Logo + tagline — reverse", "purvi-logo-tagline-reverse.svg", null],
   ["Reverse logo", "purvi-logo-reverse.svg", "png/purvi-logo-reverse-1200.png"],
   ["Stacked logo", "purvi-logo-stacked.svg", "png/purvi-logo-stacked-800.png"],
   ["Mark", "purvi-mark.svg", "png/purvi-mark-512.png"],
@@ -54,18 +56,18 @@ export default function BrandPage() {
       <section className="relative overflow-hidden pb-24 pt-36 sm:pt-44">
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
-          <p className="eyebrow flex items-center gap-3 text-saffron">
-            <span className="h-px w-8 bg-current" /> Brand guidelines · v1.0
+          <p className="eyebrow flex items-center gap-3 text-azure">
+            <span className="h-px w-8 bg-current" /> Brand guidelines · v2.0
           </p>
           <div className="mt-14 flex justify-center">
-            <Logo className="h-20 sm:h-32 lg:h-40" />
+            <Logo tagline className="h-24 sm:h-36 lg:h-44" />
           </div>
           <p className="mx-auto mt-14 max-w-2xl text-center text-lg text-steel">
-            The identity system for {site.legalName}: precise, technical and warm. Built for a company that ships chemistry to aircraft.
+            The identity system for {site.legalName}: clear, dependable and unmistakably aviation.
           </p>
           <nav className="mt-12 flex flex-wrap justify-center gap-2 text-sm">
             {["Logo", "Colour", "Type", "Voice", "Applications", "Signatures", "Downloads", "Pending"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="rounded-full border border-white/10 px-4 py-2 text-steel hover:border-saffron hover:text-paper">
+              <a key={s} href={`#${s.toLowerCase()}`} className="rounded-full border border-white/10 px-4 py-2 text-steel hover:border-azure hover:text-cloud">
                 {s}
               </a>
             ))}
@@ -74,48 +76,49 @@ export default function BrandPage() {
       </section>
 
       {/* Logo story */}
-      <section id="logo" className="scroll-mt-24 bg-paper py-24 text-ink">
+      <section id="logo" className="scroll-mt-24 bg-cloud py-24 text-ink">
         <div className="container-x grid gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHead
               tone="light"
               eyebrow="01 — The mark"
-              title="The Eastbound P."
-              lead="Purvi (पूर्वी) means 'eastern'. The bowl of the P is an arrowhead on a heading of 090°, due east, toward sunrise. The stem is cut at an angle, like a runway threshold. Two simple shapes: one for stability, one for direction."
+              title="Breaking out of the circle."
+              lead="An aircraft climbing out of an open flight path. The ring stands for the continuous cycle of maintenance and supply. The aircraft leaving it is the result: a fleet back in the air. It is the tagline as a picture."
             />
             <ul className="mt-8 space-y-3 text-ink/70">
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 bg-ink" /> <span><b className="text-ink">Stem, Night Ink:</b> structure, reliability, compliance.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full bg-ink" /> <span><b className="text-ink">Aircraft, Aviation Navy:</b> the customer's fleet, always the hero.</span>
               </li>
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 bg-saffron" /> <span><b className="text-ink">Bowl, Purvi Saffron:</b> movement, urgency, the rising sun.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full bg-azure" /> <span><b className="text-ink">Flight path, Sky Blue:</b> the supply loop that keeps it flying.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 size-2 shrink-0 rounded-full border border-ink/40" /> <span><b className="text-ink">Clearance gap:</b> the ring always breaks around the aircraft. Never let them touch.</span>
               </li>
             </ul>
           </div>
           {/* construction drawing */}
           <div className="relative rounded-3xl bg-white p-6 shadow-xl shadow-ink/5 sm:p-10">
-            <svg viewBox="0 0 64 64" className="w-full" aria-label="Construction grid of the Purvi mark">
-              {Array.from({ length: 17 }, (_, i) => (
-                <g key={i} stroke="#0a1322" strokeOpacity=".07" strokeWidth=".15">
-                  <line x1={i * 4} y1="0" x2={i * 4} y2="64" />
-                  <line x1="0" y1={i * 4} x2="64" y2={i * 4} />
+            <div className="relative">
+              <svg viewBox="4 3.5 57 57" className="absolute inset-0 size-full" aria-hidden>
+                {Array.from({ length: 16 }, (_, i) => (
+                  <g key={i} stroke="#0b2545" strokeOpacity=".07" strokeWidth=".12">
+                    <line x1={4 + i * 4} y1="0" x2={4 + i * 4} y2="64" />
+                    <line x1="0" y1={3.5 + i * 4} x2="64" y2={3.5 + i * 4} />
+                  </g>
+                ))}
+                <g stroke="#3ba7f5" strokeWidth=".18" strokeDasharray=".8 .6" fill="none">
+                  <circle cx="31" cy="34" r="23" strokeOpacity=".45" />
+                  <line x1="31" y1="34" x2="58" y2="7" />
                 </g>
-              ))}
-              <path d="M8 8H20V50L8 56Z" fill="#0a1322" />
-              <path d="M20 8H42L54 22L42 36H20ZM28 16V28H38.6L43.6 22L38.6 16Z" fill="#f2661b" fillRule="evenodd" />
-              <g stroke="#f2661b" strokeWidth=".2" strokeDasharray=".8 .6" fill="none">
-                <line x1="54" y1="22" x2="62" y2="22" />
-                <circle cx="22" cy="22" r="14" strokeOpacity=".5" />
-              </g>
-              <g fontFamily="monospace" fontSize="1.8" fill="#5d6f88">
-                <text x="55" y="20.5">090°</text>
-                <text x="8" y="60.5">x=8</text>
-                <text x="48" y="60.5">x=54</text>
-                <text x="1" y="9">y=8</text>
-                <text x="1" y="57">y=56</text>
-              </g>
-            </svg>
-            <p className="mt-4 text-center font-mono text-xs text-ink/50">Built on a 4-unit grid · 46 × 48 units · bowl angle 49.4°</p>
+                <g fontFamily="monospace" fontSize="1.7" fill="#6c87a5">
+                  <text x="31.6" y="36.6">r 23</text>
+                  <text x="48" y="7">045° climb</text>
+                </g>
+              </svg>
+              <Mark tone="light" className="relative w-full" />
+            </div>
+            <p className="mt-4 text-center font-mono text-xs text-ink/50">Ring r = 23 · stroke 5 · 52° opening · aircraft at 045°</p>
           </div>
         </div>
 
@@ -128,30 +131,30 @@ export default function BrandPage() {
             <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-10">
               <Logo className="h-14 sm:h-16" />
             </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-saffron p-10 text-ink">
+            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-10 text-ink">
               <Logo tone="mono" className="h-14 sm:h-16" />
             </div>
-            <div className="grid min-h-64 grid-cols-3 place-items-center gap-6 rounded-3xl border border-ink/10 bg-paper-2 p-10">
+            <div className="grid min-h-64 grid-cols-3 place-items-center gap-6 rounded-3xl border border-ink/10 bg-cloud-2 p-10">
               <Mark tone="light" className="h-20" />
               <div className="grid size-20 place-items-center rounded-[22%] bg-ink">
                 <Mark className="h-10" />
               </div>
-              <Wordmark className="h-10 w-auto text-ink" />
+              <Wordmark className="h-7 w-auto text-ink" />
             </div>
           </div>
 
           <div className="mt-16 grid gap-10 lg:grid-cols-3">
             <div>
-              <h3 className="font-wide text-xl font-bold">Clear space</h3>
+              <h3 className="font-display text-xl font-bold">Clear space</h3>
               <p className="mt-2 text-ink/65">Keep a margin equal to the height of the bowl&apos;s counter (¼ of the mark height) clear on all sides.</p>
-              <div className="mt-6 grid place-items-center rounded-2xl border border-dashed border-saffron/60 bg-white p-8">
+              <div className="mt-6 grid place-items-center rounded-2xl border border-dashed border-azure/60 bg-white p-8">
                 <div className="outline-1 outline-offset-[16px] outline-dashed outline-ink/20">
                   <Logo tone="light" className="h-10" />
                 </div>
               </div>
             </div>
             <div>
-              <h3 className="font-wide text-xl font-bold">Minimum size</h3>
+              <h3 className="font-display text-xl font-bold">Minimum size</h3>
               <p className="mt-2 text-ink/65">Logo: 24 px / 8 mm tall. Mark alone: 16 px / 5 mm. Below this, use the mark only.</p>
               <div className="mt-6 flex items-end gap-6 rounded-2xl bg-white p-8">
                 <Logo tone="light" className="h-6" />
@@ -159,7 +162,7 @@ export default function BrandPage() {
               </div>
             </div>
             <div>
-              <h3 className="font-wide text-xl font-bold">Don&apos;t</h3>
+              <h3 className="font-display text-xl font-bold">Don&apos;t</h3>
               <p className="mt-2 text-ink/65">Don&apos;t rotate, recolour, stretch, outline or add effects. Never point the arrow anywhere but east.</p>
               <div className="mt-6 grid grid-cols-4 gap-2">
                 {[
@@ -185,12 +188,12 @@ export default function BrandPage() {
       {/* Colour */}
       <section id="colour" className="scroll-mt-24 py-24">
         <div className="container-x">
-          <SectionHead eyebrow="02 — Colour" title="Night, saffron, paper." lead="Mostly dark. Saffron is used sparingly, like a beacon. Green and red are functional status colours, never decoration." />
+          <SectionHead eyebrow="02 — Colour" title="Navy, sky, cloud." lead="Navy carries the brand and Sky Blue lifts it. Keep the accent purposeful: the flight path and the action you want people to take. Green and red are status colours only, never decoration." />
           <div className="mt-10 flex h-4 overflow-hidden rounded-full">
             <span className="w-[55%] bg-ink-3" />
-            <span className="w-[25%] bg-paper" />
+            <span className="w-[25%] bg-cloud" />
             <span className="w-[10%] bg-steel" />
-            <span className="w-[7%] bg-saffron" />
+            <span className="w-[7%] bg-azure" />
             <span className="w-[2%] bg-signal" />
             <span className="w-[1%] bg-aog" />
           </div>
@@ -199,7 +202,7 @@ export default function BrandPage() {
             {colours.map((c) => (
               <div key={c.hex} className="overflow-hidden rounded-2xl border border-white/10 bg-ink-2">
                 <div className={`flex h-40 items-end p-5 ${c.cls}`}>
-                  <p className="font-wide text-xl font-bold">{c.name}</p>
+                  <p className="font-display text-xl font-bold">{c.name}</p>
                 </div>
                 <dl className="grid grid-cols-3 gap-2 p-5 font-mono text-xs">
                   <div>
@@ -226,31 +229,31 @@ export default function BrandPage() {
       {/* Type */}
       <section id="type" className="scroll-mt-24 border-t border-white/10 bg-ink-2 py-24">
         <div className="container-x">
-          <SectionHead eyebrow="03 — Typography" title="One family, two widths, one mono." />
+          <SectionHead eyebrow="03 — Typography" title="Two families and a mono." />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-ink p-8 lg:col-span-2">
-              <p className="font-mono text-xs text-saffron">Display · Archivo Expanded 800 (wdth 125)</p>
-              <p className="font-wide mt-6 text-5xl font-extrabold leading-none sm:text-7xl">Aa Bb 23699</p>
-              <p className="font-wide mt-6 text-2xl font-bold">Chemistry cleared for flight.</p>
+              <p className="font-mono text-xs text-azure">Display · Sora 600–700</p>
+              <p className="font-display mt-6 text-5xl font-semibold leading-none sm:text-7xl">Aa Bb 23699</p>
+              <p className="font-display mt-6 text-2xl font-bold">Keeping fleets flying.</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-ink p-8">
-              <p className="font-mono text-xs text-saffron">Body · Archivo 400–600 (wdth 100)</p>
+              <p className="font-mono text-xs text-azure">Body · Inter 400–600</p>
               <p className="mt-6 text-4xl">Aa Bb Cc</p>
               <p className="mt-6 text-steel">Every lot is recorded against its manufacturer CoC, batch number and our receiving record.</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-ink p-8 lg:col-span-3">
-              <p className="font-mono text-xs text-saffron">Data · JetBrains Mono: part numbers, specs, codes</p>
+              <p className="font-mono text-xs text-azure">Data · JetBrains Mono: part numbers, specs, codes</p>
               <p className="mt-6 font-mono text-2xl sm:text-3xl">MIL-PRF-23699 · AMS-S-8802 · LOT 26-0917 · DXB→LHR</p>
             </div>
           </div>
           <p className="mt-6 text-sm text-steel">
-            Both families are free (SIL Open Font License) on Google Fonts. In Word, Outlook and email signatures use <b className="text-paper">Arial</b> as the fallback.
+            Both families are free (SIL Open Font License) on Google Fonts. In Word, Outlook and email signatures use <b className="text-cloud">Arial</b> as the fallback.
           </p>
         </div>
       </section>
 
       {/* Voice */}
-      <section id="voice" className="scroll-mt-24 bg-paper py-24 text-ink">
+      <section id="voice" className="scroll-mt-24 bg-cloud py-24 text-ink">
         <div className="container-x">
           <SectionHead tone="light" eyebrow="04 — Voice" title="Talk like an engineer who answers the phone." lead="Specific, calm, direct. Use part numbers and specs instead of adjectives. Never overpromise. Never claim OEM authorisation you don't hold." />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -292,21 +295,21 @@ export default function BrandPage() {
               <figcaption className="mt-3 font-mono text-xs text-steel-2">Social / link-preview image · 1200 × 630</figcaption>
             </figure>
           </div>
-          <Link href="/brand/letterhead" className="group mt-10 flex items-center justify-between rounded-2xl border border-white/10 bg-ink-2 p-8 transition hover:border-saffron">
+          <Link href="/brand/letterhead" className="group mt-10 flex items-center justify-between rounded-2xl border border-white/10 bg-ink-2 p-8 transition hover:border-azure">
             <span className="flex items-center gap-5">
-              <FileText className="size-8 text-saffron" strokeWidth={1.4} />
+              <FileText className="size-8 text-azure" strokeWidth={1.4} />
               <span>
-                <span className="font-wide block text-xl font-bold">A4 letterhead</span>
+                <span className="font-display block text-xl font-bold">A4 letterhead</span>
                 <span className="text-steel">Editable in the browser. Type your letter, then print or save as PDF.</span>
               </span>
             </span>
-            <span className="text-saffron transition group-hover:translate-x-1">→</span>
+            <span className="text-azure transition group-hover:translate-x-1">→</span>
           </Link>
         </div>
       </section>
 
       {/* Signatures */}
-      <section id="signatures" className="scroll-mt-24 bg-paper py-24 text-ink">
+      <section id="signatures" className="scroll-mt-24 bg-cloud py-24 text-ink">
         <div className="container-x">
           <SectionHead
             tone="light"
@@ -332,11 +335,11 @@ export default function BrandPage() {
                   <img src={`/brand/${svg}`} alt="" className="max-h-full max-w-full" />
                 </span>
                 <span className="flex-1 font-medium">{label}</span>
-                <a href={`/brand/${svg}`} download className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-saffron">
+                <a href={`/brand/${svg}`} download className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-azure">
                   <Download className="size-3.5" /> SVG
                 </a>
                 {png && (
-                  <a href={`/brand/${png}`} download className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-saffron">
+                  <a href={`/brand/${png}`} download className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-azure">
                     <Download className="size-3.5" /> PNG
                   </a>
                 )}
@@ -355,7 +358,7 @@ export default function BrandPage() {
               title="Pending details."
               lead={
                 <>
-                  Everything still to be filled in. Add each value in <code className="rounded bg-white/10 px-1.5 font-mono text-sm text-paper">lib/site.ts</code> and the website, footer,
+                  Everything still to be filled in. Add each value in <code className="rounded bg-white/10 px-1.5 font-mono text-sm text-cloud">lib/site.ts</code> and the website, footer,
                   quality page and documents update automatically.
                 </>
               }

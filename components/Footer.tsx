@@ -7,14 +7,14 @@ import { categories } from "@/lib/catalog";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-paper">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-cloud">
       <div className="container-x relative grid gap-12 py-20 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo className="h-10" />
-          <p className="mt-6 max-w-sm text-steel">{site.tagline} Aviation consumables, chemicals and spares — batch-traced and shipped with the paperwork intact.</p>
+          <Logo className="h-12" tagline />
+          <p className="mt-6 max-w-sm text-steel">Aviation consumables, chemicals and spares — batch-traced and shipped with the paperwork intact.</p>
           <div className="mt-8 space-y-2 font-mono text-sm">
-            <a href={`mailto:${site.email.rfq}`} className="block text-paper hover:text-saffron">{site.email.rfq}</a>
-            <a href={`mailto:${site.email.info}`} className="block text-steel hover:text-saffron">{site.email.info}</a>
+            <a href={`mailto:${site.email.rfq}`} className="block text-cloud hover:text-azure">{site.email.rfq}</a>
+            <a href={`mailto:${site.email.info}`} className="block text-steel hover:text-azure">{site.email.info}</a>
             <p className="text-steel">
               <Pending value={site.phone.main} label="phone main" fallback="+971 · line opening soon" />
             </p>
@@ -26,7 +26,7 @@ export function Footer() {
           <ul className="mt-5 space-y-2.5 text-sm">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/consumables#${c.id}`} className="text-steel transition hover:text-paper">
+                <Link href={`/consumables#${c.id}`} className="text-steel transition hover:text-cloud">
                   {c.name}
                 </Link>
               </li>
@@ -46,7 +46,7 @@ export function Footer() {
               ["/brand", "Brand & press kit"],
             ].map(([href, label]) => (
               <li key={href}>
-                <Link href={href} className="text-steel transition hover:text-paper">
+                <Link href={href} className="text-steel transition hover:text-cloud">
                   {label}
                 </Link>
               </li>
@@ -93,8 +93,8 @@ export function Footer() {
           Product names and trademarks belong to their respective owners. Listing does not imply OEM authorisation or affiliation.
         </p>
         <div className="flex gap-4">
-          <Link href="/privacy" className="hover:text-paper">Privacy</Link>
-          <Link href="/terms" className="hover:text-paper">Terms</Link>
+          <Link href="/privacy" className="hover:text-cloud">Privacy</Link>
+          <Link href="/terms" className="hover:text-cloud">Terms</Link>
         </div>
       </div>
 

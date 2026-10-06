@@ -16,6 +16,8 @@ await Promise.all([
   png("purvi-logo.svg", `${B}/png/purvi-logo-600.png`, 600),
   png("purvi-logo.svg", `${B}/png/purvi-logo-1200.png`, 1200),
   png("purvi-logo-reverse.svg", `${B}/png/purvi-logo-reverse-1200.png`, 1200),
+  png("purvi-logo-tagline.svg", `${B}/png/purvi-logo-tagline-1200.png`, 1200),
+  png("purvi-logo-tagline.svg", `${B}/email/purvi-logo-tagline-email.png`, 480),
   png("purvi-logo-stacked.svg", `${B}/png/purvi-logo-stacked-800.png`, 800),
   png("purvi-mark.svg", `${B}/png/purvi-mark-512.png`, 512),
   png("purvi-mark-reverse.svg", `${B}/png/purvi-mark-reverse-512.png`, 512),

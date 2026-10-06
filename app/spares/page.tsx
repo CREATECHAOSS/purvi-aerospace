@@ -25,7 +25,7 @@ export default function SparesPage() {
         eyebrow="Spares desk"
         title={
           <>
-            Spares, rotables <br className="hidden sm:block" />& <span className="text-saffron">expendables.</span>
+            Spares, rotables <br className="hidden sm:block" />& <span className="text-azure">expendables.</span>
           </>
         }
         lead="Consumables are our core. When the same customers need hardware, our spares desk sources it through vetted supplier pools, with the same focus on documentation."
@@ -68,9 +68,9 @@ export default function SparesPage() {
           ].map((b, i) => (
             <Reveal key={b.tag} delay={i * 100}>
               <article className="brackets h-full rounded-sm border border-white/10 bg-ink-2 p-8 sm:p-10">
-                <b.icon className="size-8 text-saffron" strokeWidth={1.4} />
+                <b.icon className="size-8 text-azure" strokeWidth={1.4} />
                 <p className="eyebrow mt-8 text-steel-2">{b.tag}</p>
-                <h2 className="font-wide mt-3 text-2xl font-bold sm:text-3xl">{b.title}</h2>
+                <h2 className="font-display mt-3 text-2xl font-bold sm:text-3xl">{b.title}</h2>
                 <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                   {b.items.map((it) => (
                     <li key={it} className="flex gap-2.5 text-sm text-steel">
@@ -84,7 +84,7 @@ export default function SparesPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 text-ink">
+      <section className="bg-cloud py-24 text-ink">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHead tone="light" eyebrow="Condition codes" title="Know what you're buying." lead="Every quote states condition and certification up front." />
@@ -93,7 +93,7 @@ export default function SparesPage() {
             <div className="border-t-2 border-ink">
               {conditions.map(([code, name, desc]) => (
                 <div key={code} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 border-b border-ink/10 py-5 sm:grid-cols-[5rem_12rem_1fr]">
-                  <span className="font-wide text-3xl font-extrabold text-saffron-3">{code}</span>
+                  <span className="font-display text-3xl font-bold text-azure-3">{code}</span>
                   <span className="font-semibold">{name}</span>
                   <span className="col-span-2 text-ink/60 sm:col-span-1">{desc}</span>
                 </div>
@@ -114,7 +114,7 @@ export default function SparesPage() {
               ["Powerplants", ["CFM56 / LEAP", "IAE V2500", "PW100 / PW150", "APS3200 / GTCP131"]],
             ].map(([t, list]) => (
               <div key={t as string} className="bg-ink p-8">
-                <p className="font-wide text-2xl font-bold">{t}</p>
+                <p className="font-display text-2xl font-bold">{t}</p>
                 <ul className="mt-5 space-y-1.5 font-mono text-sm text-steel">
                   {(list as string[]).map((l) => (
                     <li key={l}>{l}</li>
@@ -131,8 +131,8 @@ export default function SparesPage() {
               { icon: Globe2, t: "Routed from the UAE", b: "A Gulf hub between Europe, Africa and Asia, with short transit to most of the operators we serve." },
             ].map((x) => (
               <div key={x.t}>
-                <x.icon className="size-7 text-saffron" strokeWidth={1.5} />
-                <h3 className="font-wide mt-5 text-lg font-bold">{x.t}</h3>
+                <x.icon className="size-7 text-azure" strokeWidth={1.5} />
+                <h3 className="font-display mt-5 text-lg font-bold">{x.t}</h3>
                 <p className="mt-2 text-steel">{x.b}</p>
               </div>
             ))}
@@ -143,7 +143,7 @@ export default function SparesPage() {
       <section className="border-t border-white/10 bg-ink-2 py-20">
         <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <h2 className="font-wide text-3xl font-bold sm:text-4xl">Need a part sourced?</h2>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">Need a part sourced?</h2>
             <p className="mt-3 max-w-xl text-steel">Send the P/N, alternate P/N, condition and certification you need. Every line is checked for accuracy and trace.</p>
           </div>
           <div className="flex gap-3">

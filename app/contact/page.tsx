@@ -16,16 +16,16 @@ export default function ContactPage() {
       <section className="relative overflow-hidden pb-16 pt-36 sm:pt-44">
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
-          <p className="eyebrow flex items-center gap-3 text-saffron">
+          <p className="eyebrow flex items-center gap-3 text-azure">
             <span className="h-px w-8 bg-current" /> RFQ desk
           </p>
-          <h1 className="font-wide mt-6 max-w-4xl text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl">
+          <h1 className="font-display mt-6 max-w-4xl text-4xl font-bold leading-[0.98] tracking-tight sm:text-7xl">
             Send the list. <span className="text-steel">We&apos;ll do the legwork.</span>
           </h1>
         </div>
       </section>
 
-      <section id="rfq" className="scroll-mt-20 bg-paper py-16 text-ink sm:py-24">
+      <section id="rfq" className="scroll-mt-20 bg-cloud py-16 text-ink sm:py-24">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <aside className="space-y-8 lg:col-span-4">
             {[
@@ -47,7 +47,7 @@ export default function ContactPage() {
               },
             ].map((x) => (
               <div key={x.k} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-paper">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-cloud">
                   <x.icon className="size-4" />
                 </span>
                 <div>
@@ -56,8 +56,8 @@ export default function ContactPage() {
                 </div>
               </div>
             ))}
-            <div className="rounded-2xl bg-ink p-6 text-paper">
-              <p className="font-wide text-lg font-bold">What you get back</p>
+            <div className="rounded-2xl bg-ink p-6 text-cloud">
+              <p className="font-display text-lg font-bold">What you get back</p>
               <ul className="mt-3 space-y-1.5 text-sm text-steel">
                 <li>— Availability & lead time per line</li>
                 <li>— Remaining shelf life on chemicals</li>

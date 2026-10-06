@@ -19,7 +19,7 @@ export function PackPicker({ product }: { product: Product }) {
             key={p}
             onClick={() => setPack(p)}
             className={`rounded-full border px-4 py-2 text-sm transition ${
-              pack === p ? "border-saffron bg-saffron/10 text-paper" : "border-white/15 text-steel hover:border-white/40"
+              pack === p ? "border-azure bg-azure/10 text-cloud" : "border-white/15 text-steel hover:border-white/40"
             }`}
             aria-pressed={pack === p}
           >
@@ -29,7 +29,7 @@ export function PackPicker({ product }: { product: Product }) {
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <div className="flex h-12 items-center rounded-full border border-white/15">
-          <button className="grid size-12 place-items-center hover:text-saffron" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease">
+          <button className="grid size-12 place-items-center hover:text-azure" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease">
             <Minus className="size-4" />
           </button>
           <input
@@ -39,7 +39,7 @@ export function PackPicker({ product }: { product: Product }) {
             inputMode="numeric"
             aria-label="Quantity"
           />
-          <button className="grid size-12 place-items-center hover:text-saffron" onClick={() => setQty((q) => q + 1)} aria-label="Increase">
+          <button className="grid size-12 place-items-center hover:text-azure" onClick={() => setQty((q) => q + 1)} aria-label="Increase">
             <Plus className="size-4" />
           </button>
         </div>
@@ -56,7 +56,7 @@ export function PackPicker({ product }: { product: Product }) {
             setDone(true);
             setTimeout(() => setDone(false), 1800);
           }}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-saffron px-7 font-semibold text-ink transition hover:bg-saffron-2"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-azure px-7 font-semibold text-ink transition hover:bg-azure-2"
         >
           {done ? <Check className="size-4" strokeWidth={3} /> : <Plus className="size-4" />}
           {done ? "Added to RFQ" : "Add to RFQ"}

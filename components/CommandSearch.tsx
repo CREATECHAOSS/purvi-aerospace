@@ -88,10 +88,10 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
         aria-modal="true"
         aria-label="Search catalogue"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-ink-2 text-paper shadow-2xl shadow-black/50"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-ink-2 text-cloud shadow-2xl shadow-black/50"
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-5">
-          <Search className="size-5 text-saffron" />
+          <Search className="size-5 text-azure" />
           <input
             ref={inputRef}
             autoFocus
@@ -150,7 +150,7 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
                       add({ slug: r.p.slug, name: r.p.name, pn: r.p.brand, spec: r.p.specs.join(" · "), unit: r.p.packs[0] ?? "" })
                     }
                     className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                      has(r.p.slug) ? "bg-signal/15 text-signal" : "bg-saffron/15 text-saffron hover:bg-saffron hover:text-ink"
+                      has(r.p.slug) ? "bg-signal/15 text-signal" : "bg-azure/15 text-azure hover:bg-azure hover:text-ink"
                     }`}
                   >
                     {has(r.p.slug) ? "In RFQ" : "+ RFQ"}
@@ -164,9 +164,9 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
             <li>
               <button
                 onClick={() => go(`/contact?pn=${encodeURIComponent(q)}#rfq`)}
-                className="mt-1 w-full rounded-xl border border-dashed border-white/15 px-4 py-3 text-left text-sm text-steel hover:border-saffron hover:text-paper"
+                className="mt-1 w-full rounded-xl border border-dashed border-white/15 px-4 py-3 text-left text-sm text-steel hover:border-azure hover:text-cloud"
               >
-                Can&apos;t see it? <span className="font-semibold text-saffron">Quote “{q}” directly →</span> We source beyond the
+                Can&apos;t see it? <span className="font-semibold text-azure">Quote “{q}” directly →</span> We source beyond the
                 catalogue.
               </button>
             </li>

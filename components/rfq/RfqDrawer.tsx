@@ -30,13 +30,13 @@ export function RfqDrawer() {
         {toast && (
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-3 rounded-full border border-white/10 bg-ink-3/95 py-2 pl-2 pr-5 text-sm text-paper shadow-2xl shadow-black/40 backdrop-blur"
+            className="flex items-center gap-3 rounded-full border border-white/10 bg-ink-3/95 py-2 pl-2 pr-5 text-sm text-cloud shadow-2xl shadow-black/40 backdrop-blur"
           >
             <span className="grid size-7 place-items-center rounded-full bg-signal text-ink">
               <Check className="size-4" strokeWidth={3} />
             </span>
             {toast}
-            <span className="eyebrow text-saffron">View</span>
+            <span className="eyebrow text-azure">View</span>
           </button>
         )}
       </div>
@@ -52,14 +52,14 @@ export function RfqDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Request for quote basket"
-        className={`fixed inset-y-0 right-0 z-[90] flex w-full max-w-md flex-col border-l border-white/10 bg-ink-2 text-paper shadow-2xl transition-transform duration-500 ease-out-expo ${
+        className={`fixed inset-y-0 right-0 z-[90] flex w-full max-w-md flex-col border-l border-white/10 bg-ink-2 text-cloud shadow-2xl transition-transform duration-500 ease-out-expo ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <header className="flex items-center justify-between border-b border-white/10 px-6 py-5">
           <div>
-            <p className="eyebrow text-saffron">RFQ basket</p>
-            <h2 className="font-wide mt-1 text-xl font-bold">
+            <p className="eyebrow text-azure">RFQ basket</p>
+            <h2 className="font-display mt-1 text-xl font-bold">
               {lines.length} line{lines.length === 1 ? "" : "s"}
             </h2>
           </div>
@@ -79,7 +79,7 @@ export function RfqDrawer() {
               <Link
                 href="/consumables"
                 onClick={() => setOpen(false)}
-                className="mt-6 text-sm font-semibold text-saffron hover:underline"
+                className="mt-6 text-sm font-semibold text-azure hover:underline"
               >
                 Browse consumables →
               </Link>
@@ -100,7 +100,7 @@ export function RfqDrawer() {
                   <div className="mt-3 flex items-center gap-3">
                     <div className="flex items-center rounded-full border border-white/15">
                       <button
-                        className="grid size-8 place-items-center hover:text-saffron"
+                        className="grid size-8 place-items-center hover:text-azure"
                         onClick={() => update(l.id, { qty: Math.max(1, l.qty - 1) })}
                         aria-label="Decrease quantity"
                       >
@@ -114,7 +114,7 @@ export function RfqDrawer() {
                         aria-label="Quantity"
                       />
                       <button
-                        className="grid size-8 place-items-center hover:text-saffron"
+                        className="grid size-8 place-items-center hover:text-azure"
                         onClick={() => update(l.id, { qty: l.qty + 1 })}
                         aria-label="Increase quantity"
                       >
@@ -124,7 +124,7 @@ export function RfqDrawer() {
                     <input
                       value={l.unit}
                       onChange={(e) => update(l.id, { unit: e.target.value })}
-                      className="min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-3 py-1.5 text-xs outline-none focus:border-saffron"
+                      className="min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-3 py-1.5 text-xs outline-none focus:border-azure"
                       aria-label="Unit / pack size"
                       placeholder="Unit / pack size"
                     />
@@ -140,12 +140,12 @@ export function RfqDrawer() {
             <Link
               href="/contact#rfq"
               onClick={() => setOpen(false)}
-              className="group flex w-full items-center justify-between rounded-full bg-saffron px-6 py-4 font-semibold text-ink transition hover:bg-saffron-2"
+              className="group flex w-full items-center justify-between rounded-full bg-azure px-6 py-4 font-semibold text-ink transition hover:bg-azure-2"
             >
               Continue to request
               <ArrowRight className="size-5 transition group-hover:translate-x-1" />
             </Link>
-            <button onClick={clear} className="mt-3 w-full text-center text-xs text-steel hover:text-paper">
+            <button onClick={clear} className="mt-3 w-full text-center text-xs text-steel hover:text-cloud">
               Clear basket
             </button>
           </footer>

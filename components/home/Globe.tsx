@@ -94,8 +94,8 @@ export function Globe({ className = "" }: { className?: string }) {
 
       // atmosphere
       const glow = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.25);
-      glow.addColorStop(0, "rgba(242,102,27,0.10)");
-      glow.addColorStop(1, "rgba(242,102,27,0)");
+      glow.addColorStop(0, "rgba(59,167,245,0.10)");
+      glow.addColorStop(1, "rgba(59,167,245,0)");
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.fill();
       // sphere body
@@ -131,7 +131,7 @@ export function Globe({ className = "" }: { className?: string }) {
       for (const a of arcs) {
         const proj = a.pts.map((q) => project(q.lat, q.lon, q.r, R, cx, cy, l0, ph));
         ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(242,102,27,0.28)";
+        ctx.strokeStyle = "rgba(59,167,245,0.28)";
         ctx.beginPath(); let pen = false;
         for (const p of proj) { if (p.vis) { if (pen) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); pen = true; } else pen = false; }
         ctx.stroke();
@@ -144,7 +144,7 @@ export function Globe({ className = "" }: { className?: string }) {
           if (i1 < 0) break;
           const p0 = proj[i0], p1 = proj[i1];
           if (!p0.vis || !p1.vis) continue;
-          ctx.strokeStyle = `rgba(255,138,69,${1 - k / tail})`;
+          ctx.strokeStyle = `rgba(140,206,255,${1 - k / tail})`;
           ctx.lineWidth = 2.2 - (k / tail) * 1.6;
           ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p0.x, p0.y); ctx.stroke();
         }
@@ -165,15 +165,15 @@ export function Globe({ className = "" }: { className?: string }) {
       const h = project(HUB.lat, HUB.lon, 1, R, cx, cy, l0, ph);
       if (h.z > 0) {
         const pulse = (t * 0.7) % 1;
-        ctx.strokeStyle = `rgba(242,102,27,${1 - pulse})`;
+        ctx.strokeStyle = `rgba(59,167,245,${1 - pulse})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(h.x, h.y, 4 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#f2661b";
+        ctx.fillStyle = "#3ba7f5";
         ctx.beginPath(); ctx.arc(h.x, h.y, 4.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#fff";
         ctx.beginPath(); ctx.arc(h.x, h.y, 1.6, 0, Math.PI * 2); ctx.fill();
         ctx.font = "600 11px ui-monospace, monospace";
-        ctx.fillStyle = "#f5f2ec";
+        ctx.fillStyle = "#f5f8fc";
         ctx.fillText("UAE HUB", h.x + 10, h.y - 8);
       }
     };
