@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { Mail, Siren, MapPin, Clock, Phone } from "lucide-react";
+import { RfqForm } from "@/components/rfq/RfqForm";
+import { Pending } from "@/components/Pending";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Request a Quote",
+  description: "Send a parts or chemicals list to the Purvi Aerospace RFQ desk. Availability, shelf life, documentation and pricing, usually within 24 hours.",
+  alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <section className="relative overflow-hidden pb-16 pt-36 sm:pt-44">
+        <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" aria-hidden />
+        <div className="container-x relative">
+          <p className="eyebrow flex items-center gap-3 text-saffron">
+            <span className="h-px w-8 bg-current" /> RFQ desk
+          </p>
+          <h1 className="font-wide mt-6 max-w-4xl text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl">
+            Send the list. <span className="text-steel">We&apos;ll do the legwork.</span>
+          </h1>
+        </div>
+      </section>
+
+      <section id="rfq" className="scroll-mt-20 bg-paper py-16 text-ink sm:py-24">
+        <div className="container-x grid gap-14 lg:grid-cols-12">
+          <aside className="space-y-8 lg:col-span-4">
+            {[
+              { icon: Mail, k: "RFQ desk", v: <a className="hover:underline" href={`mailto:${site.email.rfq}`}>{site.email.rfq}</a> },
+              { icon: Siren, k: "AOG · 24/7", v: <a className="hover:underline" href={`mailto:${site.email.aog}`}>{site.email.aog}</a> },
+              { icon: Mail, k: "General", v: <a className="hover:underline" href={`mailto:${site.email.info}`}>{site.email.info}</a> },
+              { icon: Phone, k: "Phone", v: <Pending value={site.phone.main} label="phone main" fallback="Opening soon" /> },
+              { icon: Clock, k: "Office hours", v: site.hours },
+              {
+                icon: MapPin,
+                k: "Location",
+                v: (
+                  <>
+                    {site.address.lines ? site.address.lines.join(", ") : <Pending value={null} label="address" fallback="Warehouse address to be announced" />}
+                    <br />
+                    {site.address.country}
+                  </>
+                ),
+              },
+            ].map((x) => (
+              <div key={x.k} className="flex gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-paper">
+                  <x.icon className="size-4" />
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-ink/50">{x.k}</p>
+                  <p className="mt-1 font-medium">{x.v}</p>
+                </div>
+              </div>
+            ))}
+            <div className="rounded-2xl bg-ink p-6 text-paper">
+              <p className="font-wide text-lg font-bold">What you get back</p>
+              <ul className="mt-3 space-y-1.5 text-sm text-steel">
+                <li>— Availability & lead time per line</li>
+                <li>— Remaining shelf life on chemicals</li>
+                <li>— Documentation supplied</li>
+                <li>— Pricing & Incoterms</li>
+              </ul>
+            </div>
+          </aside>
+          <div className="lg:col-span-8">
+            <RfqForm />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,78 @@
+import type { Metadata, Viewport } from "next";
+import { Archivo, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { RfqProvider } from "@/components/rfq/RfqProvider";
+import { RfqDrawer } from "@/components/rfq/RfqDrawer";
+import { site } from "@/lib/site";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.legalName} — Aviation Consumables, Chemicals & Spares`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "aviation consumables",
+    "aircraft chemicals",
+    "MRO consumables UAE",
+    "aviation lubricants",
+    "aerospace sealants",
+    "aircraft paints and coatings",
+    "MIL-PRF-23699",
+    "AOG parts",
+    "aircraft spares Dubai",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: site.legalName,
+    locale: "en_GB",
+    url: site.url,
+  },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a1322",
+  colorScheme: "dark",
+};
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.legalName,
+  url: site.url,
+  logo: `${site.url}/brand/png/purvi-logo-1200.png`,
+  email: site.email.info,
+  address: { "@type": "PostalAddress", addressCountry: "AE" },
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "sales", email: site.email.rfq, areaServed: "Worldwide" },
+    { "@type": "ContactPoint", contactType: "customer support", email: site.email.aog, name: "AOG desk", hoursAvailable: "24/7" },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-GB" className={`${archivo.variable} ${mono.variable}`}>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <a href="#main" className="sr-only z-[200] rounded bg-saffron px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
+        <RfqProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <RfqDrawer />
+        </RfqProvider>
+      </body>
+    </html>
+  );
+}
