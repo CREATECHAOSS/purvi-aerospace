@@ -7,7 +7,7 @@ export const site = {
   name: "Purvi Aerospace",
   legalName: "Purvi Aerospace LLC",
   domain: "purviaero.com",
-  url: "https://purviaero.com",
+  url: "https://www.purviaero.com",
   tagline: "Keeping fleets flying.",
   description:
     "Purvi Aerospace LLC supplies aviation consumables, chemicals, lubricants, sealants and coatings — batch-traced, shelf-life verified and shipped with full documentation from the UAE to operators and MROs worldwide.",
@@ -20,7 +20,8 @@ export const site = {
   },
 
   phone: {
-    main: null as string | null, // e.g. "+971 4 000 0000"
+    main: "+971 58 960 3693" as string | null,
+    alt: "+971 50 120 9264" as string | null,
     aog: null as string | null, // 24/7 AOG line
     whatsapp: null as string | null, // digits only, e.g. "971500000000"
   },

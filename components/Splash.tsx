@@ -27,7 +27,7 @@ export function Splash() {
       <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(59,167,245,0.18),transparent)]" />
       <div className="relative flex flex-col items-center">
         <OrbitLoader className="size-56 sm:size-72" speed={1.5} />
-        <p className="splash-word font-display mt-8 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Purvi Aerospace</p>
+        <p className="splash-word font-display mt-8 text-3xl font-semibold tracking-[0.06em] text-white sm:text-5xl">PURVI AEROSPACE</p>
         <p className="splash-tag mt-3 text-lg text-steel sm:text-xl">Keeping fleets flying.</p>
       </div>
     </div>

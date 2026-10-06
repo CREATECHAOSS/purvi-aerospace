@@ -33,7 +33,7 @@ export function Header() {
       >
         <div className="container-x flex h-[4.5rem] items-center gap-3 sm:gap-6">
           <Link href="/" className="shrink-0" aria-label="Purvi Aerospace — home">
-            <Logo className="h-7 sm:h-10" />
+            <Logo className="h-6 sm:h-10" />
           </Link>
 
           <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Primary">

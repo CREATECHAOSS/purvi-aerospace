@@ -71,7 +71,7 @@ def mark(plane_c, ring_c, mid):
 
 # Wordmark (Sora SemiBold) + tagline (Sora Regular)
 sora_sb, sora_rg = font("Sora.ttf", 600), font("Sora.ttf", 400)
-WM, WM_W, WM_CAP = text_path(sora_sb, "Purvi Aerospace", 100, -12)
+WM, WM_W, WM_CAP = text_path(sora_sb, "PURVI AEROSPACE", 100, 40)
 TG, TG_W, TG_CAP = text_path(sora_rg, "Keeping fleets flying.", 100, 0)
 
 os.makedirs(os.path.join(ROOT, "lib"), exist_ok=True)

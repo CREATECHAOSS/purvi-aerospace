@@ -44,6 +44,7 @@ export default function BrandPage() {
     ["DUNS number", site.registration.duns],
     ["Warehouse address", site.address.lines?.join(", ") ?? null],
     ["Main phone", site.phone.main],
+    ["Second phone", site.phone.alt],
     ["AOG hotline", site.phone.aog],
     ["WhatsApp", site.phone.whatsapp],
     ["LinkedIn page", site.social.linkedin],

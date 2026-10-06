@@ -31,7 +31,7 @@ export default function LetterheadPage() {
           <Logo tone="light" className="h-[13mm]" />
           <div className="text-right font-mono text-[8pt] leading-[1.6] text-ink/60">
             <p>{site.email.info}</p>
-            <p>{site.phone.main ?? "[+971 X XXX XXXX]"}</p>
+            <p>{[site.phone.main, site.phone.alt].filter(Boolean).join(" · ") || "[+971 X XXX XXXX]"}</p>
             <p>{site.domain}</p>
           </div>
         </header>

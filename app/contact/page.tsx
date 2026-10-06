@@ -32,7 +32,19 @@ export default function ContactPage() {
               { icon: Mail, k: "RFQ desk", v: <a className="hover:underline" href={`mailto:${site.email.rfq}`}>{site.email.rfq}</a> },
               { icon: Siren, k: "AOG · 24/7", v: <a className="hover:underline" href={`mailto:${site.email.aog}`}>{site.email.aog}</a> },
               { icon: Mail, k: "General", v: <a className="hover:underline" href={`mailto:${site.email.info}`}>{site.email.info}</a> },
-              { icon: Phone, k: "Phone", v: <Pending value={site.phone.main} label="phone main" fallback="Opening soon" /> },
+              {
+                icon: Phone,
+                k: "Phone",
+                v: (
+                  <>
+                    {[site.phone.main, site.phone.alt].filter(Boolean).map((n) => (
+                      <a key={n} href={`tel:${n!.replace(/\s/g, "")}`} className="block hover:underline">
+                        {n}
+                      </a>
+                    ))}
+                  </>
+                ),
+              },
               { icon: Clock, k: "Office hours", v: site.hours },
               {
                 icon: MapPin,

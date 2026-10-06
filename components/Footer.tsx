@@ -15,9 +15,11 @@ export function Footer() {
           <div className="mt-8 space-y-2 font-mono text-sm">
             <a href={`mailto:${site.email.rfq}`} className="block text-cloud hover:text-azure">{site.email.rfq}</a>
             <a href={`mailto:${site.email.info}`} className="block text-steel hover:text-azure">{site.email.info}</a>
-            <p className="text-steel">
-              <Pending value={site.phone.main} label="phone main" fallback="+971 · line opening soon" />
-            </p>
+            {[site.phone.main, site.phone.alt].filter(Boolean).map((n) => (
+              <a key={n} href={`tel:${n!.replace(/\s/g, "")}`} className="block text-steel hover:text-azure">
+                {n}
+              </a>
+            ))}
           </div>
         </div>
 
