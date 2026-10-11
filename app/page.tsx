@@ -26,11 +26,11 @@ export default function Home() {
 
         <div className="container-x grid items-center gap-8 lg:grid-cols-12">
           <div className="relative z-10 min-w-0 pb-6 pt-10 lg:col-span-7 lg:pb-24">
-            <p className="eyebrow flex items-center gap-3 text-steel">
-              <span className="flex items-center gap-2 rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 text-signal">
+            <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2 text-steel">
+              <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 text-signal">
                 <span className="size-1.5 rounded-full bg-signal" /> RFQ desk open
               </span>
-              Aviation consumables · UAE
+              <span className="whitespace-nowrap">Aviation consumables · UAE</span>
             </p>
             <h1 className="font-display mt-7 text-[2.6rem] font-bold leading-[1.02] tracking-tight sm:text-7xl xl:text-[5.4rem]">
               Keeping fleets
@@ -94,7 +94,7 @@ export default function Home() {
             <SectionHead
               eyebrow="The consumables desk"
               title={<>The periodic table of aviation consumables.</>}
-              lead="Six product families from the manufacturers your maintenance manuals already specify. Hover a brand to see what we source from it, or pick a family to light up its suppliers."
+              lead="Six product families from the manufacturers your maintenance manuals already specify. Pick a brand to see what we source from it, or a family to light up its suppliers."
             />
             <Link href="/consumables" className="group inline-flex items-center gap-2 font-semibold text-cloud">
               Full catalogue <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

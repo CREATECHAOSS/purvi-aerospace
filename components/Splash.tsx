@@ -1,35 +1,128 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { OrbitLoader } from "./OrbitLoader";
+import type { IntroPlayerProps } from "./intro/IntroPlayer";
 
-const KEY = "purvi.splash.v1";
+const KEY = "purvi.intro.v2";
+
+type Phase = "cover" | "playing" | "portal" | "leaving" | "done";
 
 /**
- * First-visit intro. Rendered on the server so it covers the page from the first paint;
- * it fades out by itself via CSS (no JS needed). An inline script in <head> adds
- * `.no-splash` to <html> on repeat visits in the same session so it never shows twice.
+ * First-visit intro: the "Wheels up" Remotion film (remotion/PurviIntro.tsx), which ends by flying
+ * through the logo's ring onto the page.
+ *
+ * The cover is server-rendered so it hides the page from the first paint. The Remotion runtime is
+ * fetched only when the intro actually plays. Fallbacks:
+ *  - repeat visit in the same session: an inline <head> script hides the cover before paint
+ *  - reduced motion: hidden by CSS, never plays
+ *  - no JS / slow hydration: a CSS failsafe fades the cover out after 6 s
+ *  - slow network: if playback hasn't started 4 s after hydration, the cover simply fades out
+ * Skip with the button or Esc.
  */
 export function Splash() {
-  const [gone, setGone] = useState(false);
+  const [phase, setPhase] = useState<Phase>("cover");
+  const [live, setLive] = useState(false);
+  const [Intro, setIntro] = useState<ComponentType<IntroPlayerProps> | null>(null);
+  const started = useRef(false);
+
+  const leave = useCallback(() => {
+    document.documentElement.classList.add("intro-open");
+    setPhase((p) => (p === "done" ? p : "leaving"));
+  }, []);
 
   useEffect(() => {
-    // Repeat visits are hidden from first paint by the <head> script; here we just mark this one as seen.
+    const root = document.documentElement;
+    if (root.classList.contains("no-splash") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("done");
+      return;
+    }
     try {
       sessionStorage.setItem(KEY, "1");
     } catch {}
-    const t = setTimeout(() => setGone(true), 3200);
-    return () => clearTimeout(t);
-  }, []);
+    if (performance.now() > 5000) {
+      // Hydrated too late: the CSS failsafe is already taking the cover away.
+      setPhase("done");
+      return;
+    }
+    setLive(true);
+    root.classList.add("intro-active");
+    let alive = true;
+    let giveUp: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => {
+      import("./intro/IntroPlayer")
+        .then((m) => alive && setIntro(() => m.IntroPlayer))
+        .catch(() => alive && leave());
+      giveUp = setTimeout(() => !started.current && leave(), 4000);
+    };
+    // Opened in a background tab (middle-click from search): hold the intro until the tab is
+    // viewed, or it would play out unseen.
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", onVisible);
+      begin();
+    };
+    if (document.visibilityState === "visible") begin();
+    else document.addEventListener("visibilitychange", onVisible);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      alive = false;
+      clearTimeout(giveUp);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [leave]);
 
-  if (gone) return null;
+  useEffect(() => {
+    if (phase === "leaving") {
+      const t = setTimeout(() => setPhase("done"), 450);
+      return () => clearTimeout(t);
+    }
+    if (phase === "done") {
+      // Let the page finish settling (see .intro-open in globals.css), then drop the intro classes.
+      const t = setTimeout(() => document.documentElement.classList.remove("intro-active", "intro-open"), 1200);
+      return () => clearTimeout(t);
+    }
+  }, [phase]);
+
+  if (phase === "done") return null;
   return (
-    <div id="splash" aria-hidden className="splash fixed inset-0 z-[300] grid place-items-center bg-ink">
-      <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(59,167,245,0.18),transparent)]" />
-      <div className="relative flex flex-col items-center">
-        <OrbitLoader className="size-56 sm:size-72" speed={1.5} />
-        <p className="splash-word font-display mt-8 text-3xl font-semibold tracking-[0.06em] text-white sm:text-5xl">PURVI AEROSPACE</p>
-        <p className="splash-tag mt-3 text-lg text-steel sm:text-xl">Keeping fleets flying.</p>
-      </div>
+    <div
+      id="splash"
+      className={`intro-cover fixed inset-0 z-[300] ${live ? "is-live" : ""} ${phase === "portal" ? "is-portal" : ""} ${
+        phase === "leaving" ? "is-leaving" : ""
+      }`}
+    >
+      {phase === "cover" && (
+        <div className="intro-loader absolute inset-0 grid place-items-center">
+          <OrbitLoader className="size-24" speed={1.5} />
+        </div>
+      )}
+      {Intro && (
+        <div className="absolute inset-0" aria-hidden>
+          <Intro
+            onStart={() => {
+              started.current = true;
+              setPhase((p) => (p === "cover" ? "playing" : p));
+            }}
+            onPortal={() => {
+              document.documentElement.classList.add("intro-open");
+              setPhase((p) => (p === "playing" ? "portal" : p));
+            }}
+            onEnd={() => {
+              document.documentElement.classList.add("intro-open");
+              setPhase("done");
+            }}
+          />
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={leave}
+        className="intro-skip absolute right-4 rounded-full border border-white/20 bg-ink/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-steel backdrop-blur transition hover:border-white/40 hover:text-cloud sm:right-6"
+      >
+        Skip intro
+      </button>
     </div>
   );
 }

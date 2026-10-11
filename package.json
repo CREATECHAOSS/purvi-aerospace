@@ -7,18 +7,24 @@
     "build": "next build",
     "start": "next start",
     "brand": "node scripts/build-brand.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "motion": "remotion studio remotion/index.ts --port 3100",
+    "motion:render": "remotion render remotion/index.ts PurviIntro out/purvi-intro.mp4 && remotion render remotion/index.ts PurviIntroVertical out/purvi-intro-vertical.mp4"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@remotion/player": "4.0.534",
     "lucide-react": "^1.52.0",
     "next": "^16.3.8",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "remotion": "4.0.534"
   },
   "devDependencies": {
+    "@remotion/cli": "4.0.534",
+    "@remotion/google-fonts": "4.0.534",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",

@@ -73,24 +73,24 @@ export function DepartureBoard() {
         <p className="eyebrow text-steel-2">Illustrative</p>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] font-mono text-[13px] text-amber">
+        <table className="w-full font-mono text-[11.5px] text-amber sm:min-w-[640px] sm:text-[13px]">
           <thead>
             <tr className="text-left text-[10px] tracking-[0.2em] text-steel-2">
-              <th className="px-4 pb-1 pt-3 font-normal">LOT</th>
-              <th className="px-2 pb-1 pt-3 font-normal">PRODUCT</th>
-              <th className="px-2 pb-1 pt-3 font-normal">SPEC</th>
-              <th className="px-2 pb-1 pt-3 font-normal">DEST</th>
-              <th className="px-4 pb-1 pt-3 font-normal">STATUS</th>
+              <th className="hidden px-4 pb-1 pt-3 font-normal sm:table-cell">LOT</th>
+              <th className="py-1 pl-3 pr-1 pt-3 font-normal sm:px-2">PRODUCT</th>
+              <th className="hidden px-2 pb-1 pt-3 font-normal sm:table-cell">SPEC</th>
+              <th className="px-1 pb-1 pt-3 font-normal sm:px-2">DEST</th>
+              <th className="pb-1 pl-1 pr-3 pt-3 font-normal sm:px-4">STATUS</th>
             </tr>
           </thead>
           <tbody>
             {visible.map((r, i) => (
               <tr key={i} className="border-t border-white/[0.04]">
-                <td className="px-4 py-2 text-steel"><Flap text={r[0]} width={7} /></td>
-                <td className="px-2 py-2 text-cloud"><Flap text={r[1]} width={13} /></td>
-                <td className="px-2 py-2"><Flap text={r[2]} width={13} /></td>
-                <td className="px-2 py-2 text-cloud"><Flap text={r[3]} width={3} /></td>
-                <td className={`px-4 py-2 ${r[5] === "aog" ? "text-aog" : r[5] === "cold" ? "text-sky-300" : "text-signal"}`}>
+                <td className="hidden px-4 py-2 text-steel sm:table-cell"><Flap text={r[0]} width={7} /></td>
+                <td className="py-2 pl-3 pr-1 text-cloud sm:px-2"><Flap text={r[1]} width={13} /></td>
+                <td className="hidden px-2 py-2 sm:table-cell"><Flap text={r[2]} width={13} /></td>
+                <td className="px-1 py-2 text-cloud sm:px-2"><Flap text={r[3]} width={3} /></td>
+                <td className={`py-2 pl-1 pr-3 sm:px-4 ${r[5] === "aog" ? "text-aog" : r[5] === "cold" ? "text-sky-300" : "text-signal"}`}>
                   <Flap text={r[4]} width={12} />
                 </td>
               </tr>
