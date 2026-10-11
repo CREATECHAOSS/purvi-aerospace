@@ -66,6 +66,13 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
+  /* Grids that only declare columns from md:/lg: up would otherwise get an implicit `auto` column
+     on phones, which grows to the widest unbreakable content (a truncated product name, a logo)
+     and pushes everything past the screen edge. Default to one column that can shrink;
+     any grid-cols-* utility still overrides this (utilities beat the base layer). */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -166,7 +173,7 @@
   to { transform: scaleX(1); }
 }
 
-/* ── Brand loader & first-visit splash ── */
+/* ── Brand loader ── */
 .orbit-spin {
   transform-origin: 60px 60px;
   animation: orbit-spin 1.6s linear infinite;
@@ -174,27 +181,40 @@
 @keyframes orbit-spin {
   to { transform: rotate(360deg); }
 }
-.splash {
-  animation: splash-out 0.6s cubic-bezier(0.16, 1, 0.3, 1) 2.5s forwards;
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
 }
-.splash-word,
-.splash-tag {
+
+/* ── First-visit intro (components/Splash.tsx + remotion/PurviIntro.tsx) ── */
+.intro-cover {
+  background: var(--color-ink);
+  /* Failsafe without JS: the cover leaves by itself. Cancelled by .is-live once React takes over. */
+  animation: intro-failsafe 0.5s ease 6s forwards;
+}
+.intro-cover.is-live { animation: none; }
+.intro-cover.is-portal { background: transparent; }
+.intro-cover.is-leaving { opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+@keyframes intro-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.intro-loader { opacity: 0; animation: intro-in 0.6s ease 0.9s forwards; }
+.intro-skip {
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
   opacity: 0;
-  transform: translateY(10px);
-  animation: splash-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: intro-in 0.5s ease 0.8s forwards;
 }
-.splash-word { animation-delay: 0.35s; }
-.splash-tag { animation-delay: 0.6s; }
-@keyframes splash-in {
-  to { opacity: 1; transform: none; }
+.intro-cover.is-portal .intro-skip { visibility: hidden; }
+@keyframes intro-in {
+  to { opacity: 1; }
 }
-@keyframes splash-out {
-  to { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.03); }
-}
+/* While the intro covers the page: no scrolling, and the page waits slightly zoomed in so it
+   settles into place as the portal opens. */
+html.intro-active:not(.intro-open) { overflow: hidden; }
+html.intro-active #main { transform: scale(1.06); transform-origin: 50% 40vh; }
+html.intro-active.intro-open #main { transform: none; transition: transform 1.1s var(--ease-out-expo); }
 .no-splash #splash { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .splash { animation-delay: 0.6s; }
-  .orbit-spin { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
+  #splash { display: none; }
 }
 
 /* ── Aircraft explorer ── */

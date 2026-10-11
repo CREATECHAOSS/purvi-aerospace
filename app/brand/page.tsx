@@ -61,7 +61,7 @@ export default function BrandPage() {
             <span className="h-px w-8 bg-current" /> Brand guidelines · v2.0
           </p>
           <div className="mt-14 flex justify-center">
-            <Logo tagline className="h-24 sm:h-36 lg:h-44" />
+            <Logo tagline className="h-[3.6rem] sm:h-36 lg:h-44" />
           </div>
           <p className="mx-auto mt-14 max-w-2xl text-center text-lg text-steel">
             The identity system for {site.legalName}: clear, dependable and unmistakably aviation.
@@ -126,21 +126,21 @@ export default function BrandPage() {
         <div className="container-x mt-24">
           <p className="eyebrow text-ink/50">Lockups</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-white p-10">
-              <Logo tone="light" className="h-14 sm:h-16" />
+            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-white p-6 sm:p-10">
+              <Logo tone="light" className="h-9 sm:h-14 lg:h-16" />
             </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-10">
-              <Logo className="h-14 sm:h-16" />
+            <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-6 sm:p-10">
+              <Logo className="h-9 sm:h-14 lg:h-16" />
             </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-10 text-ink">
-              <Logo tone="mono" className="h-14 sm:h-16" />
+            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-6 text-ink sm:p-10">
+              <Logo tone="mono" className="h-9 sm:h-14 lg:h-16" />
             </div>
-            <div className="grid min-h-64 grid-cols-3 place-items-center gap-6 rounded-3xl border border-ink/10 bg-cloud-2 p-10">
+            <div className="grid min-h-64 grid-cols-2 place-items-center gap-6 rounded-3xl border border-ink/10 bg-cloud-2 p-6 sm:p-10">
               <Mark tone="light" className="h-20" />
               <div className="grid size-20 place-items-center rounded-[22%] bg-ink">
                 <Mark className="h-10" />
               </div>
-              <Wordmark className="h-7 w-auto text-ink" />
+              <Wordmark className="col-span-2 h-6 w-auto max-w-full text-ink sm:h-7" />
             </div>
           </div>
 

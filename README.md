@@ -55,6 +55,20 @@ node scripts/build-land-dots.mjs  # regenerate hero-globe land dots (rarely need
 
 Fonts: Sora (display), Inter (body) and JetBrains Mono (data), all SIL OFL via Google Fonts.
 
+## Landing intro (Remotion)
+
+First-time visitors get a ~5 s "Wheels up" film: night takeoff from Dubai with a cockpit HUD, a climb through the clouds, the aircraft flying the logo's ring, then a fly-through of the ring onto the page. It plays once per browser session, can be skipped (button or Esc) and is never shown to people with reduced motion turned on.
+
+- The film: `remotion/PurviIntro.tsx` (one composition; lays itself out for any screen size)
+- On the site: `components/Splash.tsx` → `components/intro/IntroPlayer.tsx` (`@remotion/player`, loaded only when the intro plays)
+
+```bash
+npm run motion          # Remotion Studio at http://localhost:3100: scrub, tweak, preview
+npm run motion:render   # MP4s for social: out/purvi-intro.mp4 (16:9) and out/purvi-intro-vertical.mp4 (9:16)
+```
+
+Remotion is free for individuals and companies of up to 3 people; larger companies need a [company licence](https://www.remotion.dev/license).
+
 ## Deploy (GitHub → Vercel)
 
 1. Push this repo to GitHub.

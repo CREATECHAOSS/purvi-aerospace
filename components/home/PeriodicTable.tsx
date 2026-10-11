@@ -93,7 +93,10 @@ export function PeriodicTable() {
   return (
     <div>
       {/* Key */}
-      <div className="flex flex-wrap gap-2" onMouseLeave={() => setFam(null)}>
+      <div
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+        onMouseLeave={() => setFam(null)}
+      >
         {categories.map((c) => {
           const count = products.filter((p) => p.category === c.id).length;
           const on = fam === c.id;
@@ -103,7 +106,7 @@ export function PeriodicTable() {
               onMouseEnter={() => setFam(c.id)}
               onFocus={() => setFam(c.id)}
               onClick={() => setFam(on ? null : c.id)}
-              className={`group flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-sm transition ${
+              className={`group flex shrink-0 items-center gap-2.5 rounded-full border px-3.5 py-2 text-sm transition ${
                 on ? "border-white/40 bg-white/10 text-white" : "border-white/10 text-steel hover:text-white"
               }`}
             >
