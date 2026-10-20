@@ -171,16 +171,16 @@ export function Globe({ className = "" }: { className?: string }) {
 
       // atmosphere + sphere
       const glow = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.28);
-      glow.addColorStop(0, "rgba(59,167,245,0.16)");
-      glow.addColorStop(1, "rgba(59,167,245,0)");
+      glow.addColorStop(0, "rgba(59,146,245,0.16)");
+      glow.addColorStop(1, "rgba(59,146,245,0)");
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2); ctx.fill();
       const body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      body.addColorStop(0, "#1c4472");
-      body.addColorStop(1, "#0a2240");
+      body.addColorStop(0, "#12197c");
+      body.addColorStop(1, "#090d41");
       ctx.fillStyle = body;
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(157,180,204,0.2)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = "rgba(157,166,204,0.2)"; ctx.lineWidth = 1; ctx.stroke();
 
       // night side: shade centred on the anti-solar point
       {
@@ -189,9 +189,9 @@ export function Globe({ className = "" }: { className?: string }) {
         const k = a.z >= 0 ? 1 : 1 / Math.max(0.35, Math.hypot(ax, ay));
         const nx = cx + ax * R * k * 0.9, ny = cy + ay * R * k * 0.9;
         const shade = ctx.createRadialGradient(nx, ny, 0, nx, ny, R * 1.55);
-        shade.addColorStop(0, "rgba(2,8,20,0.78)");
-        shade.addColorStop(0.55, "rgba(2,8,20,0.55)");
-        shade.addColorStop(1, "rgba(2,8,20,0)");
+        shade.addColorStop(0, "rgba(2,3,20,0.78)");
+        shade.addColorStop(0.55, "rgba(2,3,20,0.55)");
+        shade.addColorStop(1, "rgba(2,3,20,0)");
         ctx.save();
         ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
         ctx.fillStyle = shade;
@@ -207,14 +207,14 @@ export function Globe({ className = "" }: { className?: string }) {
         const day = smooth(-0.1, 0.12, dotV[j * 3] * sx + dotV[j * 3 + 1] * sy + dotV[j * 3 + 2] * sz);
         const s = 0.9 + p.z * 1.4;
         if (day > 0.02) {
-          ctx.fillStyle = `rgba(205,222,240,${(0.14 + p.z * 0.62) * day})`;
+          ctx.fillStyle = `rgba(205,221,240,${(0.14 + p.z * 0.62) * day})`;
           ctx.beginPath(); ctx.arc(p.x, p.y, s / 2, 0, Math.PI * 2); ctx.fill();
         }
         if (day < 0.98) {
           const n = 1 - day;
           ctx.fillStyle = lit[j]
             ? `rgba(255,200,120,${(0.25 + p.z * 0.65) * n})`
-            : `rgba(120,150,190,${(0.06 + p.z * 0.16) * n})`;
+            : `rgba(120,134,190,${(0.06 + p.z * 0.16) * n})`;
           ctx.beginPath(); ctx.arc(p.x, p.y, (lit[j] ? s * 0.62 : s * 0.45), 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -222,7 +222,7 @@ export function Globe({ className = "" }: { className?: string }) {
       // faint permanent network
       ctx.lineWidth = 0.8;
       for (const r of routes) {
-        ctx.strokeStyle = r.hub ? "rgba(59,167,245,0.13)" : "rgba(157,180,204,0.08)";
+        ctx.strokeStyle = r.hub ? "rgba(59,146,245,0.13)" : "rgba(157,166,204,0.08)";
         ctx.beginPath();
         let pen = false;
         for (let i = 0; i < r.pts.length; i += 2) {
@@ -280,7 +280,7 @@ export function Globe({ className = "" }: { className?: string }) {
         ctx.fillStyle = `rgba(245,248,252,${0.35 + p.z * 0.6})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, Math.PI * 2); ctx.fill();
         if (p.z > 0.4) {
-          ctx.fillStyle = `rgba(157,180,204,${Math.min(1, (p.z - 0.4) * 1.6)})`;
+          ctx.fillStyle = `rgba(157,166,204,${Math.min(1, (p.z - 0.4) * 1.6)})`;
           ctx.fillText(c.code, p.x + 6, p.y + 3.5);
         }
       }
@@ -291,7 +291,7 @@ export function Globe({ className = "" }: { className?: string }) {
         if (k > 1) { ripples.splice(i, 1); continue; }
         const p = project(rp.city.lat, rp.city.lon, 1);
         if (p.z <= 0) continue;
-        ctx.strokeStyle = `rgba(108,188,248,${(1 - k) * 0.9})`;
+        ctx.strokeStyle = `rgba(108,173,248,${(1 - k) * 0.9})`;
         ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(p.x, p.y, 2 + k * 12, 0, Math.PI * 2); ctx.stroke();
       }
@@ -301,11 +301,11 @@ export function Globe({ className = "" }: { className?: string }) {
       if (h.z > 0) {
         for (let k = 0; k < 2; k++) {
           const pulse = ((now / 1000) * 0.6 + k * 0.5) % 1;
-          ctx.strokeStyle = `rgba(59,167,245,${(1 - pulse) * h.z})`;
+          ctx.strokeStyle = `rgba(59,146,245,${(1 - pulse) * h.z})`;
           ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.arc(h.x, h.y, 4 + pulse * 24, 0, Math.PI * 2); ctx.stroke();
         }
-        ctx.fillStyle = "#3ba7f5";
+        ctx.fillStyle = "#3b92f5";
         ctx.beginPath(); ctx.arc(h.x, h.y, 4.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#fff";
         ctx.beginPath(); ctx.arc(h.x, h.y, 1.8, 0, Math.PI * 2); ctx.fill();

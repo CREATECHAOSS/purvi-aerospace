@@ -7,7 +7,7 @@ import L from "@/lib/logo-paths.json";
 export function OrbitLoader({
   className = "size-40",
   plane = "#ffffff",
-  ring = "#3ba7f5",
+  ring = "#3b92f5",
   speed = 1.6,
   label = "Loading",
 }: {

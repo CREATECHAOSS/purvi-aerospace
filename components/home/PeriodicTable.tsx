@@ -11,8 +11,8 @@ export const FAMILY: Record<CategoryId, { color: string; label: string }> = {
   adhesives: { color: "#a99bff", label: "Adhesives & sealants" },
   cleaning: { color: "#4fd1c5", label: "Cleaners & solvents" },
   paints: { color: "#ff8fa8", label: "Paints & coatings" },
-  general: { color: "#7cc4ff", label: "MRO chemicals" },
-  shop: { color: "#c3cede", label: "Shop consumables" },
+  general: { color: "#7cb9ff", label: "MRO chemicals" },
+  shop: { color: "#c3c8de", label: "Shop consumables" },
 };
 
 type Brand = { id: string; name: string; sym: string; logo?: string; h?: string; match: string[]; exclude?: string[] };
@@ -120,7 +120,7 @@ export function PeriodicTable() {
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
         {/* Featured element */}
-        <div key={cur.id} className="zone-panel relative order-2 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0f2c52] p-6 lg:order-1 lg:sticky lg:top-28 lg:min-h-[34rem] lg:self-start">
+        <div key={cur.id} className="zone-panel relative order-2 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0c1155] p-6 lg:order-1 lg:sticky lg:top-28 lg:min-h-[34rem] lg:self-start">
           <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full opacity-25 blur-3xl" style={{ background: FAMILY[cur.fams[0] ?? "general"].color }} />
           <div className="flex items-start justify-between font-mono">
             <span className="text-2xl text-white">{cur.n}</span>
@@ -169,7 +169,7 @@ export function PeriodicTable() {
                 onClick={() => pick(i)}
                 aria-label={`${b.name}: ${b.lines.length} lines`}
                 aria-pressed={on}
-                className={`group relative flex aspect-[4/5] flex-col rounded-xl border bg-[#0f2c52] p-2.5 text-left transition duration-300 ${
+                className={`group relative flex aspect-[4/5] flex-col rounded-xl border bg-[#0c1155] p-2.5 text-left transition duration-300 ${
                   on ? "-translate-y-1 border-white/50" : "border-white/10 hover:-translate-y-1 hover:border-white/30"
                 } ${dim ? "opacity-20" : "opacity-100"}`}
                 style={on ? { boxShadow: `0 18px 40px -18px ${glow}, inset 0 0 0 1px ${glow}55` } : undefined}

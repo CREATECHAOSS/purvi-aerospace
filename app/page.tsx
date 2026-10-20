@@ -22,7 +22,7 @@ export default function Home() {
       {/* ───────── HERO ───────── */}
       <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#081d38_0%,var(--color-ink)_60%)] pt-28 sm:pt-32">
         <div className="bg-grid-dark absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_70%)]" aria-hidden />
-        <div className="absolute left-1/2 top-0 -z-10 h-[40rem] w-[80rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,167,245,0.22),transparent)]" aria-hidden />
+        <div className="absolute left-1/2 top-0 -z-10 h-[40rem] w-[80rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,146,245,0.22),transparent)]" aria-hidden />
 
         <div className="container-x grid items-center gap-8 lg:grid-cols-12">
           <div className="relative z-10 min-w-0 pb-6 pt-10 lg:col-span-7 lg:pb-24">
@@ -86,7 +86,7 @@ export default function Home() {
       </section>
 
       {/* ───────── PERIODIC TABLE ───────── */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#081d38] py-24 sm:py-32">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#080b38] py-24 sm:py-32">
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" aria-hidden />
         <div className="absolute -right-32 top-10 size-[34rem] rounded-full bg-azure/10 blur-[140px]" aria-hidden />
         <div className="container-x relative">
@@ -246,14 +246,14 @@ export default function Home() {
       </section>
 
       {/* ───────── FINAL CTA ───────── */}
-      <section className="relative overflow-hidden bg-azure py-24 text-ink sm:py-32">
+      <section className="relative overflow-hidden bg-azure py-24 text-white sm:py-32">
         <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:items-end">
           <h2 className="font-display text-4xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:col-span-8">
             Send us the list. <br />
             We&apos;ll send back answers.
           </h2>
           <div className="lg:col-span-4">
-            <p className="text-lg text-ink/75">
+            <p className="text-lg text-white/80">
               Part numbers, specs or product names, in any format. You get availability, remaining shelf life, documentation and pricing back, usually within a day.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

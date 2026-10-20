@@ -71,7 +71,7 @@ export function BatchPassport() {
               >
                 <span
                   className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-full border transition ${
-                    i <= stage ? "border-azure bg-azure text-ink" : "border-ink/15 bg-cloud text-steel-2"
+                    i <= stage ? "border-azure bg-azure text-white" : "border-ink/15 bg-cloud text-steel-2"
                   }`}
                 >
                   <Icon className="size-5" strokeWidth={1.75} />

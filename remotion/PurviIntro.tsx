@@ -3,7 +3,7 @@
  *
  * One Remotion composition, two outputs:
  *  - variant "web":  plays over the site on a visitor's first page view (via @remotion/player) and
- *                    ends by flying through the logo's flight-path ring onto the live page underneath.
+ *                    ends by diving through the crest's globe onto the live page underneath.
  *                    Everything outside the scene is transparent, so the site shows through the portal.
  *  - variant "film": the same sequence as a standalone video with an end card, for social / LinkedIn.
  *                    Preview and render it in Remotion Studio (`npm run motion`).
@@ -12,8 +12,8 @@
  * visitor's exact viewport size, from portrait phones up to ultrawide.
  *
  * Beats: night takeoff roll with HUD → rotate and climb over the city → punch up through the
- * cloud layer → the aircraft flies the logo's ring as its contrail and settles into the mark →
- * wordmark and tagline → portal through the ring (web) or end card (film).
+ * cloud layer → the crest assembles: globe and gold rim, wings unfurl, the airliner flies in →
+ * wordmark and tagline → portal through the globe (web) or end card (film).
  */
 import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
@@ -41,13 +41,15 @@ export const T = {
 export const introFrames = (v: IntroVariant) => Math.round(T.end[v] * T.fps);
 
 const C = {
-  ink: "#0b2545",
-  azure: "#3ba7f5",
-  hud: "#7cc6fa",
+  ink: "#0a0e46",
+  azure: "#3b92f5",
+  hud: "#7cb7fa",
   cloud: "#f5f8fc",
-  steel: "#9db4cc",
+  steel: "#9da6cc",
   signal: "#34d27b",
   red: "#ff3b3b",
+  gold: "#e9c66a",
+  teal: "#2cc4c4",
 };
 // next/font exposes the site's fonts as CSS variables; Remotion Studio loads them by family name.
 const SORA = "var(--font-sora, Sora), ui-sans-serif, system-ui, sans-serif";
@@ -101,19 +103,20 @@ function layout(W: number, H: number) {
   const cx = W / 2;
   const cy = H * (portrait ? 0.45 : 0.5);
   const f = Math.max(W * 0.48, H * 0.36); // focal length
-  // Brand lockup: mark, wordmark, tagline (stacked, centred)
-  const S = Math.min(W * 0.42, H * 0.25);
-  const k = S / 57; // logo units → px (logo viewBox is 57 wide)
-  const F = Math.min((W * 0.84) / 10.3, H * 0.064, S * 0.3); // wordmark is 10.3em wide
-  const TG = Math.max(13, F * 0.4);
-  const g1 = S * 0.14;
-  const g2 = F * 0.5;
-  const lockH = S + g1 + F + g2 + TG * 1.3;
+  // Brand lockup: crest, wordmark, tagline (stacked, centred). Crest units: see lib/logo-paths.json.
+  const [, cvy, cvw, cvh] = L.viewBox.split(" ").map(Number);
+  const SH = Math.min((W * 0.72 * cvh) / cvw, H * 0.24); // crest height, px
+  const k = SH / cvh; // crest units → px
+  const ws = Math.min(W * 0.84, cvw * k * 1.2) / L.wordmarkWidth; // wordmark units → px
+  const F = L.wordmarkCap * ws; // wordmark cap height, px
+  const TG = Math.max(13, F * 0.45);
+  const g1 = SH * 0.16;
+  const g2 = (L.taglineGap + L.taglineCap) * ws;
+  const lockH = SH + g1 + F + g2;
   const lockCy = H * 0.47;
-  const markX = cx - S / 2;
   const markY = lockCy - lockH / 2;
-  const ringX = markX + (31 - 4) * k; // ring centre is (31, 34) in logo units
-  const ringY = markY + (34 - 3.5) * k;
+  const ringX = cx; // globe centre
+  const ringY = markY - cvy * k;
   const reach = Math.hypot(Math.max(ringX, W - ringX), Math.max(ringY, H - ringY));
   return {
     W,
@@ -130,18 +133,16 @@ function layout(W: number, H: number) {
     tapeH: portrait ? H * 0.22 : u * 34,
     fs: Math.max(10, u * 1.45),
     sw: Math.max(1.1, u * 0.15),
-    S,
     k,
+    ws,
     F,
     TG,
     g2,
     lockCy,
-    markX,
-    markY,
     ringX,
     ringY,
-    wordY: markY + S + g1,
-    zEnd: (reach / (20.5 * k)) * 1.12, // zoom at which the ring's hole clears every corner
+    wordY: markY + SH + g1 + F, // wordmark baseline
+    zEnd: (reach / (L.rInner * k)) * 1.12, // zoom at which the globe's hole clears every corner
   };
 }
 type Layout = ReturnType<typeof layout>;
@@ -209,10 +210,10 @@ export const PurviIntro = ({ variant }: IntroProps) => {
   const whiteout = t < T.whiteout ? 0.92 * prog(t, 2.22, T.whiteout) ** 1.6 : 0.92 * (1 - eOut3(prog(t, T.whiteout, 2.82)));
   const fadeIn = eOut3(prog(t, 0, 0.4));
 
-  // Portal (web): the ring's interior becomes a hole onto the page and the camera flies through it
+  // Portal (web): the globe inside the gold rim becomes a hole onto the page and the camera flies through it
   const pp = web ? prog(t, T.portal, T.end.web) : 0;
   const zoom = Math.exp(Math.log(G.zEnd) * eIn(pp));
-  const hole = pp > 0 ? 20.5 * G.k * zoom * eOut3(prog(t, T.portal, T.portal + 0.3)) : 0;
+  const hole = pp > 0 ? L.rInner * G.k * zoom * eOut3(prog(t, T.portal, T.portal + 0.3)) : 0;
   const portalMask: CSSProperties =
     hole > 0
       ? (() => {
@@ -235,7 +236,7 @@ export const PurviIntro = ({ variant }: IntroProps) => {
           {showGround && hudA > 0 && <Hud t={t} frame={frame} G={G} fl={fl} world={world} a={hudA} />}
           {showCruise && <Cruise t={t} G={G} S={S} a={prog(t, 2.4, 2.5)} />}
           <Clouds t={t} G={G} S={S} />
-          {whiteout > 0.002 && <rect width={W} height={H} fill="#dce9f6" opacity={whiteout} />}
+          {whiteout > 0.002 && <rect width={W} height={H} fill="#dce8f6" opacity={whiteout} />}
           {fadeIn < 1 && <rect width={W} height={H} fill={C.ink} opacity={1 - fadeIn} />}
         </svg>
         <div style={{ position: "absolute", inset: 0, ...pushStyle }}>
@@ -262,7 +263,7 @@ function Defs() {
     <defs>
       <radialGradient id="pi-glow">
         <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
-        <stop offset=".3" stopColor="#cfe8ff" stopOpacity=".55" />
+        <stop offset=".3" stopColor="#cfe5ff" stopOpacity=".55" />
         <stop offset="1" stopColor={C.azure} stopOpacity="0" />
       </radialGradient>
       <radialGradient id="pi-glow-a">
@@ -270,8 +271,8 @@ function Defs() {
         <stop offset="1" stopColor={C.azure} stopOpacity="0" />
       </radialGradient>
       <radialGradient id="pi-pool">
-        <stop offset="0" stopColor="#cfe3f7" stopOpacity=".3" />
-        <stop offset="1" stopColor="#cfe3f7" stopOpacity="0" />
+        <stop offset="0" stopColor="#cfe2f7" stopOpacity=".3" />
+        <stop offset="1" stopColor="#cfe2f7" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="pi-puff">
         <stop offset="0" stopColor="#eef4fb" stopOpacity="1" />
@@ -279,8 +280,8 @@ function Defs() {
         <stop offset="1" stopColor="#e3edf8" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="pi-deck">
-        <stop offset="0" stopColor="#bcd8f3" stopOpacity="1" />
-        <stop offset="1" stopColor="#bcd8f3" stopOpacity="0" />
+        <stop offset="0" stopColor="#bcd6f3" stopOpacity="1" />
+        <stop offset="1" stopColor="#bcd6f3" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="pi-hglow">
         <stop offset="0" stopColor={C.azure} stopOpacity=".55" />
@@ -291,7 +292,7 @@ function Defs() {
 }
 
 /* ═════════════════════════ 1. the runway at night ═════════════════════════ */
-const CITY_COLS = ["#ffffff", "#dcecfb", "#9db4cc", "#6cbcf8"];
+const CITY_COLS = ["#ffffff", "#dceafb", "#9da6cc", "#6cadf8"];
 
 type LightRow = { X: number; sp: number; zMax: number; col: string; size: number; glow: boolean };
 const ROWS: LightRow[] = [
@@ -352,7 +353,7 @@ function Ground({ t, G, S, fl, world }: { t: number; G: Layout; S: Scenery; fl: 
         <polygon
           key={j}
           points={pts(P(-0.45, z1), P(0.45, z1), P(0.45, z2), P(-0.45, z2))}
-          fill="#c4d6ea"
+          fill="#c4ccea"
           opacity={0.3 * pool * clamp(1 - z1 / 90)}
         />,
       );
@@ -364,18 +365,18 @@ function Ground({ t, G, S, fl, world }: { t: number; G: Layout; S: Scenery; fl: 
     <g transform={world}>
       {/* sky */}
       <linearGradient id="pi-sky" gradientUnits="userSpaceOnUse" x1="0" y1={-H} x2="0" y2="0">
-        <stop offset="0" stopColor="#020913" />
-        <stop offset=".62" stopColor="#06152b" />
-        <stop offset=".9" stopColor="#0c2a50" />
-        <stop offset="1" stopColor="#174a80" />
+        <stop offset="0" stopColor="#020313" />
+        <stop offset=".62" stopColor="#06082b" />
+        <stop offset=".9" stopColor="#0c1050" />
+        <stop offset="1" stopColor="#131a84" />
       </linearGradient>
       <linearGradient id="pi-ground" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={H}>
-        <stop offset="0" stopColor="#0a1d36" />
-        <stop offset="1" stopColor="#030a14" />
+        <stop offset="0" stopColor="#080b38" />
+        <stop offset="1" stopColor="#030414" />
       </linearGradient>
       <rect x={-W * 2} y={-H * 3} width={W * 4} height={H * 3} fill="url(#pi-sky)" />
       {S.stars.map((s, i) => (
-        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#dcecfb" opacity={s.o * (0.7 + 0.3 * Math.sin(t * 5 + s.ph))} />
+        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#dceafb" opacity={s.o * (0.7 + 0.3 * Math.sin(t * 5 + s.ph))} />
       ))}
       <rect x={-W * 2} y={0} width={W * 4} height={H * 3} fill="url(#pi-ground)" />
       <ellipse cx={0} cy={0} rx={W * 0.9} ry={H * 0.07} fill="url(#pi-hglow)" opacity=".75" />
@@ -386,12 +387,12 @@ function Ground({ t, G, S, fl, world }: { t: number; G: Layout; S: Scenery; fl: 
       ))}
 
       {/* runway surface, markings, landing-light pool */}
-      <polygon points={pts(P(-25, 1.5), P(25, 1.5), P(25, zEndRwy), P(-25, zEndRwy))} fill="#0d2038" opacity=".85" />
+      <polygon points={pts(P(-25, 1.5), P(25, 1.5), P(25, zEndRwy), P(-25, zEndRwy))} fill="#090c3c" opacity=".85" />
       {pool > 0 && (
         <>
           <ellipse cx={0} cy={(camH * f) / 24} rx={(17 * f) / 24} ry={((camH * f) / 24) * 0.5} fill="url(#pi-pool)" opacity={pool} />
-          <polygon points={pts(P(-21.6, 2), P(-21, 2), P(-21, 90), P(-21.6, 90))} fill="#c4d6ea" opacity={0.12 * pool} />
-          <polygon points={pts(P(21, 2), P(21.6, 2), P(21.6, 90), P(21, 90))} fill="#c4d6ea" opacity={0.12 * pool} />
+          <polygon points={pts(P(-21.6, 2), P(-21, 2), P(-21, 90), P(-21.6, 90))} fill="#c4ccea" opacity={0.12 * pool} />
+          <polygon points={pts(P(21, 2), P(21.6, 2), P(21.6, 90), P(21, 90))} fill="#c4ccea" opacity={0.12 * pool} />
         </>
       )}
       {stripes}
@@ -617,7 +618,7 @@ function Tape({
     <g>
       <line x1={x} x2={x} y1={cy - h / 2} y2={cy + h / 2} stroke={C.hud} strokeWidth={sw} opacity=".55" />
       {items}
-      <rect x={bx} y={cy - bh / 2} width={bw} height={bh} fill="#04101f" fillOpacity=".88" stroke={C.hud} strokeWidth={sw} />
+      <rect x={bx} y={cy - bh / 2} width={bw} height={bh} fill="#04061f" fillOpacity=".88" stroke={C.hud} strokeWidth={sw} />
       <text x={bx + bw / 2} y={cy} textAnchor="middle" dominantBaseline="central" fill="#ffffff" fontFamily={MONO} fontWeight={600} fontSize={fs * 1.1}>
         {readout}
       </text>
@@ -639,7 +640,7 @@ function Callout({ t, frame, G, a, text, t0, t1 }: { t: number; frame: number; G
   const y = cy + tapeH * 0.36;
   return (
     <g opacity={al}>
-      <rect x={cx - w / 2} y={y - F * 0.95} width={w} height={F * 1.9} fill="#04101f" fillOpacity=".55" stroke={C.hud} strokeWidth={sw} />
+      <rect x={cx - w / 2} y={y - F * 0.95} width={w} height={F * 1.9} fill="#04061f" fillOpacity=".55" stroke={C.hud} strokeWidth={sw} />
       <text x={cx + ls / 2} y={y} textAnchor="middle" dominantBaseline="central" fill="#ffffff" fontFamily={MONO} fontWeight={600} fontSize={F} letterSpacing={ls}>
         {text}
       </text>
@@ -710,12 +711,12 @@ function Cruise({ t, G, S, a }: { t: number; G: Layout; S: Scenery; a: number })
   return (
     <g opacity={a}>
       <linearGradient id="pi-sky-c" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={H}>
-        <stop offset="0" stopColor="#020a16" />
-        <stop offset={(hy / H) * 0.55} stopColor="#071d3a" />
-        <stop offset={(hy / H) * 0.9} stopColor="#0f3a6b" />
-        <stop offset={hy / H} stopColor="#2c76b8" />
-        <stop offset={hy / H + 0.012} stopColor="#1c5189" />
-        <stop offset="1" stopColor="#0a2240" />
+        <stop offset="0" stopColor="#020316" />
+        <stop offset={(hy / H) * 0.55} stopColor="#070a3a" />
+        <stop offset={(hy / H) * 0.9} stopColor="#0f156b" />
+        <stop offset={hy / H} stopColor="#2c6db8" />
+        <stop offset={hy / H + 0.012} stopColor="#151d90" />
+        <stop offset="1" stopColor="#090d41" />
       </linearGradient>
       <rect width={W} height={H} fill="url(#pi-sky-c)" />
       {S.sky.map((s, i) => (
@@ -728,115 +729,90 @@ function Cruise({ t, G, S, a }: { t: number; G: Layout; S: Scenery; a: number })
 }
 
 /* ───────────── brand lockup: wordmark + tagline ───────────── */
-const WORD = "PURVI AEROSPACE";
+const WM = L.wordmarkGlyphs;
 
 function Lockup({ t, G, out }: { t: number; G: Layout; out: number }) {
   if (t < T.word - 0.05) return null;
-  const { W, F, TG, wordY, g2 } = G;
-  const ls = lerp(0.42, 0.04, eOut3(prog(t, T.word, T.word + 1)));
+  const { W, H, F, ws, wordY, g2 } = G;
+  const spread = lerp(0.42, 0, eOut3(prog(t, T.word, T.word + 1))) * L.wordmarkCap; // extra letter-spacing, wordmark units
   const rule = eOut3(prog(t, 3.5, 4.05));
   const tg = eOut3(prog(t, T.tagline, T.tagline + 0.5));
   const fade = 1 - out;
   const grow = 1 + 0.18 * eIn(out, 2);
+  const n = WM.glyphs.length;
+  const x0 = G.cx - (L.wordmarkWidth * ws) / 2;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: fade, transform: `scale(${grow})`, transformOrigin: `${G.cx}px ${G.lockCy}px` }}>
-      <div
-        style={{
-          position: "absolute",
-          top: wordY,
-          left: 0,
-          width: W,
-          height: F * 1.12,
-          overflow: "hidden",
-          textAlign: "center",
-          whiteSpace: "nowrap",
-          fontSize: F,
-          lineHeight: `${F * 1.12}px`,
-          fontWeight: 600,
-          color: "#ffffff",
-          letterSpacing: `${ls}em`,
-          paddingLeft: `${ls}em`,
-        }}
-      >
-        {WORD.split("").map((ch, i) => {
-          const p = eOut3(prog(t, T.word + i * 0.028, T.word + i * 0.028 + 0.5));
-          return (
-            <span key={i} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 105}%)`, opacity: p }}>
-              {ch === " " ? " " : ch}
-            </span>
-          );
-        })}
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          top: wordY + F * 1.12 + g2 * 0.32,
-          left: G.cx - (F * 10.3 * rule) / 2,
-          width: F * 10.3 * rule,
-          height: Math.max(1, G.u * 0.12),
-          background: `linear-gradient(90deg, transparent, ${C.azure} 30%, ${C.azure} 70%, transparent)`,
-          opacity: 0.7,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: wordY + F + g2,
-          left: 0,
-          width: W,
-          textAlign: "center",
-          fontSize: TG,
-          lineHeight: 1.3,
-          color: "#b9cde0",
-          opacity: tg,
-          transform: `translateY(${(1 - tg) * TG * 0.6}px)`,
-        }}
-      >
-        Keeping fleets flying.
-      </div>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <clipPath id="pi-word-clip">
+            <rect x={0} y={wordY - F * 1.25} width={W} height={F * 1.32} />
+          </clipPath>
+          <linearGradient id="pi-rule" x1="0" x2="1">
+            <stop offset="0" stopColor={C.gold} stopOpacity="0" />
+            <stop offset=".3" stopColor={C.gold} />
+            <stop offset=".7" stopColor={C.gold} />
+            <stop offset="1" stopColor={C.gold} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* letters rise into place while the tracking closes up */}
+        <g clipPath="url(#pi-word-clip)">
+          <g transform={`translate(${x0} ${wordY}) scale(${ws})`} fill="#ffffff">
+            {WM.glyphs.map((g, i) => {
+              const p = eOut3(prog(t, T.word + i * 0.03, T.word + i * 0.03 + 0.5));
+              return (
+                <path
+                  key={i}
+                  d={g.d}
+                  opacity={p}
+                  transform={`translate(${WM.dx + (i - (n - 1) / 2) * spread} ${(1 - p) * L.wordmarkCap * 1.1})`}
+                />
+              );
+            })}
+          </g>
+        </g>
+        <g
+          transform={`translate(${x0} ${wordY + g2 + (1 - tg) * F * 0.4}) scale(${ws})`}
+          fill={C.teal}
+          opacity={tg}
+          dangerouslySetInnerHTML={{ __html: L.tagline }}
+        />
+        <rect
+          x={G.cx - (L.wordmarkWidth * ws * 1.06 * rule) / 2}
+          y={wordY + g2 + F * 0.42}
+          width={L.wordmarkWidth * ws * 1.06 * rule}
+          height={Math.max(1, G.u * 0.12)}
+          fill="url(#pi-rule)"
+          opacity={0.85}
+        />
+      </svg>
     </div>
   );
 }
 
-/* ───────────── the mark: aircraft flies the ring, then breaks out through the gap ───────────── */
-// Ring path drawn from its gap end (53.5, 29.22) clockwise, so the contrail grows behind the aircraft.
-const RING = "M53.50 29.22A23 23 0 1 1 41.08 13.33";
-const FINAL = { x: 43.5, y: 21, rot: 45, sc: 0.6 }; // L.planeTransform
-
-function planePose(t: number) {
-  const A0 = -12; // angle of the ring's gap end, degrees (clockwise on screen)
-  const p = eInOut3(prog(t, T.ring, T.ringEnd));
-  const a = A0 + (314 - A0) * p; // the ring spans 308°; the last 18° peel off to the logo pose
-  const r = a < 296 ? 23 : lerp(23, 18, smooth(clamp((a - 296) / 18)));
-  const b = smooth(clamp((a - 286) / 28));
-  return {
-    x: 31 + r * Math.cos(rad(a)),
-    y: 34 + r * Math.sin(rad(a)),
-    rot: (a + 180) * (1 - b) + (FINAL.rot + 360) * b,
-    sc: 0.3 + 0.3 * smooth(clamp((a - 240) / 74)),
-    drawn: clamp((a - A0) / 308),
-  };
-}
+/* ───────────── the crest assembles: globe and gold rim, wings unfurl, the airliner flies in ───────────── */
+// Gradients (gold rim, globe, wing blades) come from the generated crest markup.
+const CREST_DEFS = L.crest.dark.slice(0, L.crest.dark.indexOf("</defs>") + 7).replaceAll("__P__", "pi-");
+const BLADE_ROOT = { x: 30, h: 10.8 }; // see _blade() in scripts/make_logo.py
+const bladeRootY = (i: number) => -31 + i * 12.6 + BLADE_ROOT.h / 2;
 
 function MarkLayer({ t, G, zoom, pp, hole }: { t: number; G: Layout; zoom: number; pp: number; hole: number }) {
   if (t < T.ring - 0.05) return null;
-  const { W, H, k, markX, markY, ringX, ringY } = G;
-  const pose = planePose(t);
-  const appear = eOut3(prog(t, T.ring - 0.02, T.ring + 0.18));
-  const toScreen = (x: number, y: number) => [markX + (x - 4) * k, markY + (y - 3.5) * k] as const;
-
-  // During the portal the aircraft breaks out of the ring toward the top-right and past the camera
-  const ex = eIn(prog(t, T.portal - 0.04, T.portal + 0.6), 2.4);
-  const [px0, py0] = toScreen(pose.x, pose.y);
-  const reach = Math.hypot(W, H) * 0.9;
-  const px = px0 + reach * ex * Math.SQRT1_2;
-  const py = py0 - reach * ex * Math.SQRT1_2;
-  const psc = k * pose.sc * (1 + 1.6 * ex) * lerp(1.6, 1, appear);
+  const { W, H, k, ringX, ringY } = G;
+  const at = (a: number, b: number) => prog(t, T.ring + a, T.ring + b);
+  const appear = eOut3(at(0, 0.2));
+  const disc = eOut3(at(0, 0.32)); // globe swells in
+  const rim = eInOut3(at(0.04, 0.6)); // gold rim draws round it
+  const lines = at(0.22, 0.75);
+  const blade = (i: number) => eOut3(at(0.32 + i * 0.07, 0.82 + i * 0.07)); // top blade first
+  const fly = eOut3(at(0.12, 0.9)); // the airliner closes in from far ahead
 
   const lock = prog(t, T.ringEnd - 0.05, T.ringEnd + 0.6);
   const flare = Math.sin(Math.PI * prog(t, T.ringEnd - 0.08, T.ringEnd + 0.5));
-  const maskPose = pp > 0 ? FINAL : pose;
-  const ringW = L.ringWidth;
+  // Portal: the globe clears to a hole inside the rim and the airliner flies past the camera
+  const clear = 1 - prog(t, T.portal, T.portal + 0.14);
+  const ex = eIn(prog(t, T.portal - 0.04, T.portal + 0.55), 2.2);
+  const jetSc = 0.58 * lerp(0.08, 1, fly) * (1 + 7 * ex);
 
   return (
     <>
@@ -848,52 +824,77 @@ function MarkLayer({ t, G, zoom, pp, hole }: { t: number; G: Layout; zoom: numbe
             top: ringY - 1,
             width: W,
             height: Math.max(1.5, G.u * 0.14),
-            background: `linear-gradient(90deg, transparent, rgba(124,198,250,.9) 50%, transparent)`,
+            background: `linear-gradient(90deg, transparent, rgba(233,198,106,.9) 50%, transparent)`,
             opacity: flare * 0.75,
             transform: `scaleX(${0.3 + 0.7 * eOut3(lock)})`,
           }}
         />
       )}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <defs>
-          <mask id="pi-ring-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="460" height="460">
-            <rect x="-200" y="-200" width="460" height="460" fill="#fff" />
-            <path
-              transform={`translate(${maskPose.x} ${maskPose.y}) rotate(${maskPose.rot}) scale(${maskPose.sc}) translate(-32 -31)`}
-              d={L.plane}
-              fill="#000"
-              stroke="#000"
-              strokeWidth={L.halo}
-              strokeLinejoin="round"
-            />
-          </mask>
-        </defs>
-        <g transform={`translate(${ringX} ${ringY}) scale(${zoom}) translate(${-ringX} ${-ringY})`}>
-          <g transform={`translate(${markX} ${markY}) scale(${k}) translate(-4 -3.5)`}>
-            {pose.drawn > 0.002 && (
-              <g mask="url(#pi-ring-mask)">
-                <path d={RING} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pose.drawn} fill="none" stroke={C.azure} strokeOpacity={0.16 * (1 - prog(t, T.portal, T.portal + 0.12))} strokeWidth={ringW * 2} strokeLinecap="round" />
-                <path d={RING} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pose.drawn} fill="none" stroke={C.azure} strokeWidth={ringW} strokeLinecap="round" />
+        <g dangerouslySetInnerHTML={{ __html: CREST_DEFS }} />
+        <g transform={`translate(${ringX} ${ringY}) scale(${zoom * k})`}>
+          {L.blades.map(([r, l], i) => {
+            const b = blade(i);
+            if (b <= 0) return null;
+            const y = bladeRootY(i);
+            const s = 0.2 + 0.8 * b;
+            return (
+              <g key={i} opacity={Math.min(1, b * 1.6)}>
+                <path
+                  d={r}
+                  fill={`url(#pi-wr${i})`}
+                  transform={`translate(${BLADE_ROOT.x} ${y}) rotate(${(1 - b) * 34}) scale(${s}) translate(${-BLADE_ROOT.x} ${-y})`}
+                />
+                <path
+                  d={l}
+                  fill={`url(#pi-wl${i})`}
+                  transform={`translate(${-BLADE_ROOT.x} ${y}) rotate(${-(1 - b) * 34}) scale(${s}) translate(${BLADE_ROOT.x} ${-y})`}
+                />
               </g>
-            )}
-            {lock > 0 && lock < 1 && pp === 0 && (
-              <circle cx={31} cy={34} r={23 * (1 + 0.9 * eOut3(lock))} fill="none" stroke={C.hud} strokeWidth={0.5} opacity={(1 - lock) * 0.6} />
-            )}
-          </g>
+            );
+          })}
+          {/* gold rim, drawn round from twelve o'clock */}
+          <circle
+            r={(L.rRing + L.rInner) / 2}
+            fill="none"
+            stroke="url(#pi-gold)"
+            strokeWidth={L.rRing - L.rInner}
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={1 - rim}
+            transform="rotate(-90)"
+          />
+          {clear > 0 && (
+            <g opacity={clear * appear} transform={`scale(${lerp(0.6, 1, disc)})`}>
+              <circle r={L.rInner} fill="#020B4D" />
+              <circle r={L.rDisc} fill="url(#pi-disc)" />
+              <g fill="none" stroke="#9FD0FF" strokeOpacity={0.28 * lines} strokeWidth={0.9} clipPath="url(#pi-clip)">
+                <ellipse rx={13} ry={L.rDisc} />
+                <ellipse rx={26} ry={L.rDisc} />
+                <path d={`M0 ${-L.rDisc}V${L.rDisc}`} />
+                {[-22, 0, 22].map((y) => {
+                  const w = Math.sqrt(L.rDisc ** 2 - y ** 2);
+                  return <path key={y} d={`M${-w} ${y}Q0 ${y + 5} ${w} ${y}`} />;
+                })}
+              </g>
+              <circle r={L.rDisc} fill="url(#pi-sheen)" />
+            </g>
+          )}
+          {lock > 0 && lock < 1 && pp === 0 && (
+            <circle r={L.rRing * (1 + 0.6 * eOut3(lock))} fill="none" stroke={C.gold} strokeWidth={0.6} opacity={(1 - lock) * 0.6} />
+          )}
         </g>
         {hole > 0 && pp < 1 && (
           <circle cx={ringX} cy={ringY} r={hole} fill="none" stroke="#e6f2ff" strokeWidth={Math.max(1, G.u * 0.14)} opacity={0.7 * (1 - pp)} />
         )}
-        {ex < 1 && (
-          <g opacity={appear}>
-            <path
-              transform={`translate(${px} ${py}) rotate(${pose.rot}) scale(${psc}) translate(-32 -31)`}
-              d={L.plane}
-              fill="#ffffff"
-              stroke="#ffffff"
-              strokeWidth={2}
-              strokeLinejoin="round"
-            />
+        {ex < 1 && fly > 0 && (
+          <g
+            transform={`translate(${ringX} ${ringY + 5 * k * zoom - (1 - fly) * 14 * k}) scale(${k * zoom * jetSc})`}
+            opacity={Math.min(1, fly * 2) * (1 - ex)}
+          >
+            <path d={L.jet} fill="#fff" stroke="#fff" strokeWidth={0.8} strokeLinejoin="round" />
+            <path d={L.jetCut} fill="#0A3A8C" opacity={clear} />
+            <path d={L.jetHub} fill="#fff" />
           </g>
         )}
       </svg>

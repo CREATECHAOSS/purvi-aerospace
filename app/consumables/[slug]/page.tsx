@@ -106,7 +106,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
                 <div className="mt-6 flex flex-wrap gap-1.5">
                   {p.dg && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-azure px-2.5 py-1 text-[11px] font-semibold text-ink">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-azure px-2.5 py-1 text-[11px] font-semibold text-white">
                       <Flame className="size-3" /> Dangerous goods
                     </span>
                   )}

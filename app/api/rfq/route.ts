@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     )
     .join("");
 
-  const html = `<div style="font-family:Arial,sans-serif;color:#0b2545;max-width:760px">
+  const html = `<div style="font-family:Arial,sans-serif;color:#0a0e46;max-width:760px">
   ${aog ? `<div style="background:#ff3b3b;color:#fff;padding:12px 16px;font-weight:bold;letter-spacing:.05em">AOG PRIORITY</div>` : ""}
   <h2 style="margin:16px 0 4px">RFQ ${esc(reference)}</h2>
   <p style="margin:0 0 16px;color:#556">${esc(contact.company)} · ${esc(contact.name)} · <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a> · ${esc(contact.phone)}</p>

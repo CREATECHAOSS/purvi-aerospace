@@ -35,7 +35,7 @@ export function ContrailCursor() {
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1], b = pts[i];
         const k = 1 - (now - b.t) / LIFE;
-        ctx.strokeStyle = `rgba(108,188,248,${k * 0.45})`;
+        ctx.strokeStyle = `rgba(108,173,248,${k * 0.45})`;
         ctx.lineWidth = 1 + k * 4;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
