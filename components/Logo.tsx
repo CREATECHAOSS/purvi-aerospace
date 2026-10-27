@@ -62,11 +62,6 @@ export function Logo({ className = "h-9", tone = "dark", tagline = false }: { cl
   const base = (M - textH) / 2 + L.wordmarkCap * s;
   const x = cw + M * 0.16;
   return (
-<<<<<<< HEAD
-    <span className={`inline-flex items-center gap-[0.22em] ${className}`} role="img" aria-label="Purvi Aerospace LLC">
-      <Mark tone={tone} className="h-full w-auto shrink-0" />
-      <svg viewBox={`0 ${-cap * (tagline ? 1.08 : 1.15)} ${w} ${h}`} className={tagline ? "h-[62%] w-auto" : "h-[46%] w-auto"} aria-hidden>
-=======
     <svg
       viewBox={`0 0 ${x + L.wordmarkWidth * s} ${M}`}
       className={className}
@@ -79,7 +74,6 @@ export function Logo({ className = "h-9", tone = "dark", tagline = false }: { cl
         dangerouslySetInnerHTML={{ __html: markup(L.crest[tone], id) }}
       />
       <g transform={`translate(${x} ${base}) scale(${s})`}>
->>>>>>> claude/logo-branding-redesign-02d7db
         <PathGroup markup={L.wordmark} color={text} />
         {tagline && (
           <g transform={`translate(0 ${L.taglineGap + L.taglineCap})`}>

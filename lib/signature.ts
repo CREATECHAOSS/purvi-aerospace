@@ -25,15 +25,9 @@ export function renderSignature(d: SignatureData) {
   const label = `<span style="color:#1474dc;font-weight:bold;font-size:10px;letter-spacing:1px">`;
 
   if (d.variant === "compact")
-<<<<<<< HEAD
-    return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="${font}color:#0b2545;border-collapse:collapse">
-<tr><td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #3ba7f5"><a href="${site.url}"><img src="${ASSET}/purvi-mark-email.png" width="38" height="38" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td>
-<td style="padding:0 0 0 14px;vertical-align:middle;font-size:12px;line-height:17px"><b style="font-size:14px">${name}</b> &nbsp;<span style="color:#5a7391">${title}</span><br>${mobile} &nbsp;·&nbsp; <a href="mailto:${email}" style="color:#0b2545;text-decoration:none">${email}</a><br><a href="${site.url}" style="color:#3ba7f5;text-decoration:none;font-weight:bold">${site.domain}</a></td></tr>
-=======
     return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="${font}color:#020748;border-collapse:collapse">
 <tr><td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #1474dc"><a href="${site.url}"><img src="${ASSET}/purvi-mark-email.png" width="80" height="35" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td>
 <td style="padding:0 0 0 14px;vertical-align:middle;font-size:12px;line-height:17px"><b style="font-size:14px">${name}</b> &nbsp;<span style="color:#5a6591">${title}</span><br>${mobile} &nbsp;·&nbsp; <a href="mailto:${email}" style="color:#020748;text-decoration:none">${email}</a><br><a href="${site.url}" style="color:#1474dc;text-decoration:none;font-weight:bold">${site.domain}</a></td></tr>
->>>>>>> claude/logo-branding-redesign-02d7db
 </table>`;
 
   const aogBar =
