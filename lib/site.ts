@@ -4,7 +4,7 @@
  * NEXT_PUBLIC_SHOW_PLACEHOLDERS=1 to highlight every pending value for review.
  */
 export const site = {
-  name: "Purvi Aerospace",
+  name: "Purvi Aerospace LLC",
   legalName: "Purvi Aerospace LLC",
   domain: "purviaero.com",
   url: "https://www.purviaero.com",

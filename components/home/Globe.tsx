@@ -345,7 +345,7 @@ export function Globe({ className = "" }: { className?: string }) {
     <canvas
       ref={ref}
       className={`cursor-grab touch-pan-y active:cursor-grabbing ${className}`}
-      aria-label="Animated globe showing Purvi Aerospace supply routes from the UAE hub to operators across the Americas, Europe, Africa, Asia and Oceania"
+      aria-label="Animated globe showing Purvi Aerospace LLC supply routes from the UAE hub to operators across the Americas, Europe, Africa, Asia and Oceania"
       role="img"
     />
   );

@@ -34,7 +34,7 @@ The RFQ form posts to `/api/rfq`, which sends a formatted email through [Resend]
 2. In Vercel → Project → Settings → Environment Variables, add:
    - `RESEND_API_KEY`
    - `RFQ_TO_EMAIL` (default `rfq@purviaero.com`)
-   - `RFQ_FROM_EMAIL` (e.g. `Purvi Aerospace RFQ Desk <rfq-desk@purviaero.com>`)
+   - `RFQ_FROM_EMAIL` (e.g. `Purvi Aerospace LLC RFQ Desk <rfq-desk@purviaero.com>`)
 
 Without a key the form still works: it opens the visitor's email client with the RFQ pre-filled. AOG-flagged requests go to `aog@`.
 

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Brand Guidelines & Press Kit",
-  description: "Purvi Aerospace brand identity: logo, colour, typography, voice, email signatures and downloadable assets.",
+  description: "Purvi Aerospace LLC brand identity: logo, colour, typography, voice, email signatures and downloadable assets.",
   alternates: { canonical: "/brand" },
 };
 

@@ -21,7 +21,7 @@ export default function AboutPage() {
             Keeping fleets <span className="text-azure">flying.</span>
           </>
         }
-        lead="Purvi Aerospace is a UAE-based supplier of aviation consumables, chemicals and spares, serving operators and MROs across the Gulf, Africa, South Asia and beyond. Our job is simple: the right material, in date, with the paperwork, when the work package opens."
+        lead="Purvi Aerospace LLC is a UAE-based supplier of aviation consumables, chemicals and spares, serving operators and MROs across the Gulf, Africa, South Asia and beyond. Our job is simple: the right material, in date, with the paperwork, when the work package opens."
         aside={
           <div className="relative mx-auto aspect-square w-full max-w-xs">
             <div className="absolute inset-0 rounded-full bg-azure/20 blur-3xl" aria-hidden />

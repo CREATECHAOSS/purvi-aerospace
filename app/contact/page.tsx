@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
-  description: "Send a parts or chemicals list to the Purvi Aerospace RFQ desk. Availability, shelf life, documentation and pricing, usually within 24 hours.",
+  description: "Send a parts or chemicals list to the Purvi Aerospace LLC RFQ desk. Availability, shelf life, documentation and pricing, usually within 24 hours.",
   alternates: { canonical: "/contact" },
 };
 

@@ -42,7 +42,7 @@ export function SignatureBuilder() {
   }
 
   function download() {
-    const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Signature — ${d.name || "Purvi Aerospace"}</title></head><body>${html}</body></html>`;
+    const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Signature — ${d.name || "Purvi Aerospace LLC"}</title></head><body>${html}</body></html>`;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
     a.download = `purvi-signature-${(d.name || "template").toLowerCase().replace(/\s+/g, "-")}.html`;

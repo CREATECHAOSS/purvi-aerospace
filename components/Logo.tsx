@@ -48,7 +48,7 @@ export function Logo({ className = "h-9", tone = "dark", tagline = false }: { cl
   const w = Math.max(L.wordmarkWidth, L.taglineWidth * ts);
   const h = tagline ? cap * 1.25 + L.taglineCap * ts * 1.9 : cap * 1.3;
   return (
-    <span className={`inline-flex items-center gap-[0.22em] ${className}`} role="img" aria-label="Purvi Aerospace">
+    <span className={`inline-flex items-center gap-[0.22em] ${className}`} role="img" aria-label="Purvi Aerospace LLC">
       <Mark tone={tone} className="h-full w-auto shrink-0" />
       <svg viewBox={`0 ${-cap * (tagline ? 1.08 : 1.15)} ${w} ${h}`} className={tagline ? "h-[62%] w-auto" : "h-[46%] w-auto"} aria-hidden>
         <PathGroup markup={L.wordmark} color={text} />

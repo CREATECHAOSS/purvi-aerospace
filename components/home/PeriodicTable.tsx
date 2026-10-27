@@ -197,7 +197,7 @@ export function PeriodicTable() {
         </div>
       </div>
       <p className="mt-8 max-w-3xl text-xs leading-relaxed text-steel-2">
-        Brand names and logos are trademarks of their respective owners and are shown to identify the products we source. Purvi Aerospace is an
+        Brand names and logos are trademarks of their respective owners and are shown to identify the products we source. Purvi Aerospace LLC is an
         independent supplier; no affiliation, endorsement or OEM authorisation is implied.
       </p>
     </div>
