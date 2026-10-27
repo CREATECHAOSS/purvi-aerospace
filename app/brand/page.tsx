@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, X as XIcon, Check, FileText, CircleDashed, CircleCheck } from "lucide-react";
-import { Logo, Mark, Wordmark } from "@/components/Logo";
+import { Logo, Mark, Roundel, Wordmark } from "@/components/Logo";
 import { SignatureBuilder } from "@/components/brand/SignatureBuilder";
 import { SectionHead } from "@/components/ui";
 import { site } from "@/lib/site";
@@ -13,10 +13,12 @@ export const metadata: Metadata = {
 };
 
 const colours = [
-  { name: "Aviation Navy", hex: "#0B2545", rgb: "11 37 69", cmyk: "84 46 0 73", role: "Primary. Backgrounds, text, the aircraft.", cls: "bg-ink text-cloud border border-white/10" },
-  { name: "Sky Blue", hex: "#3BA7F5", rgb: "59 167 245", cmyk: "76 32 0 4", role: "Signature accent: the flight path, calls to action.", cls: "bg-azure text-ink" },
-  { name: "Cloud", hex: "#F5F8FC", rgb: "245 248 252", cmyk: "3 2 0 1", role: "Light surfaces and documents.", cls: "bg-cloud text-ink" },
-  { name: "Altitude Steel", hex: "#9DB4CC", rgb: "157 180 204", cmyk: "23 12 0 20", role: "Secondary text and data on navy.", cls: "bg-steel text-ink" },
+  { name: "Royal Navy", hex: "#020748", rgb: "2 7 72", cmyk: "97 90 0 72", role: "Primary. Backgrounds, text, the globe.", cls: "bg-ink text-cloud border border-white/10" },
+  { name: "Royal Blue", hex: "#1474DC", rgb: "20 116 220", cmyk: "91 47 0 14", role: "Signature accent: calls to action, links, the upper wing.", cls: "bg-azure text-white" },
+  { name: "Crest Teal", hex: "#00868B", rgb: "0 134 139", cmyk: "100 4 0 45", role: "Second accent: eyebrows, the tagline, the lower wing.", cls: "bg-teal text-white" },
+  { name: "Crest Gold", hex: "#C9A13B", rgb: "201 161 59", cmyk: "0 20 71 21", role: "Trim only: the crest's rim and fine rules. Never a fill.", cls: "bg-gold text-ink" },
+  { name: "Cloud", hex: "#F6F8FD", rgb: "246 248 253", cmyk: "3 2 0 1", role: "Light surfaces and documents.", cls: "bg-cloud text-ink" },
+  { name: "Altitude Steel", hex: "#A9B4D8", rgb: "169 180 216", cmyk: "22 17 0 15", role: "Secondary text and data on navy.", cls: "bg-steel text-ink" },
   { name: "Signal Green", hex: "#34D27B", rgb: "52 210 123", cmyk: "75 0 41 18", role: "Status only: in stock, verified, CoC.", cls: "bg-signal text-ink" },
   { name: "AOG Red", hex: "#FF3B3B", rgb: "255 59 59", cmyk: "0 77 77 0", role: "Reserved for AOG and critical alerts.", cls: "bg-aog text-white" },
 ];
@@ -57,7 +59,7 @@ export default function BrandPage() {
       <section className="relative overflow-hidden pb-24 pt-36 sm:pt-44">
         <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
-          <p className="eyebrow flex items-center gap-3 text-azure">
+          <p className="eyebrow flex items-center gap-3 text-teal-2">
             <span className="h-px w-8 bg-current" /> Brand guidelines · v2.0
           </p>
           <div className="mt-14 flex justify-center">
@@ -83,43 +85,45 @@ export default function BrandPage() {
             <SectionHead
               tone="light"
               eyebrow="01 — The mark"
-              title="Breaking out of the circle."
-              lead="An aircraft climbing out of an open flight path. The ring stands for the continuous cycle of maintenance and supply. The aircraft leaving it is the result: a fleet back in the air. It is the tagline as a picture."
+              title="Wings, globe and airliner."
+              lead="An aviator's crest. The globe is the reach of a UAE supply hub, the airliner on it is the customer's fleet, nose to camera, and the wings carry it: five blades shading from royal blue into teal. A gold rim holds it together."
             />
             <ul className="mt-8 space-y-3 text-ink/70">
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 rounded-full bg-ink" /> <span><b className="text-ink">Aircraft, Aviation Navy:</b> the customer's fleet, always the hero.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full border border-ink/30 bg-white" /> <span><b className="text-ink">Airliner, white on the globe:</b> the customer's fleet, always the hero.</span>
               </li>
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 rounded-full bg-azure" /> <span><b className="text-ink">Flight path, Sky Blue:</b> the supply loop that keeps it flying.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full bg-gradient-to-b from-azure to-teal" /> <span><b className="text-ink">Wings, Royal Blue into Teal:</b> the supply chain that keeps it flying.</span>
               </li>
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 rounded-full border border-ink/40" /> <span><b className="text-ink">Clearance gap:</b> the ring always breaks around the aircraft. Never let them touch.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full bg-gold" /> <span><b className="text-ink">Rim, Crest Gold:</b> the one place gold is a solid. Everywhere else it stays a hairline.</span>
               </li>
             </ul>
           </div>
           {/* construction drawing */}
           <div className="relative rounded-3xl bg-white p-6 shadow-xl shadow-ink/5 sm:p-10">
             <div className="relative">
-              <svg viewBox="4 3.5 57 57" className="absolute inset-0 size-full" aria-hidden>
-                {Array.from({ length: 16 }, (_, i) => (
-                  <g key={i} stroke="#0b2545" strokeOpacity=".07" strokeWidth=".12">
-                    <line x1={4 + i * 4} y1="0" x2={4 + i * 4} y2="64" />
-                    <line x1="0" y1={3.5 + i * 4} x2="64" y2={3.5 + i * 4} />
+              <svg viewBox="-128 -64 256 112" className="absolute inset-0 size-full" aria-hidden>
+                {Array.from({ length: 17 }, (_, i) => (
+                  <g key={i} stroke="#020748" strokeOpacity=".07" strokeWidth=".4">
+                    <line x1={-128 + i * 16} y1="-64" x2={-128 + i * 16} y2="48" />
+                    {i < 8 && <line x1="-128" y1={-64 + i * 16} x2="128" y2={-64 + i * 16} />}
                   </g>
                 ))}
-                <g stroke="#3ba7f5" strokeWidth=".18" strokeDasharray=".8 .6" fill="none">
-                  <circle cx="31" cy="34" r="23" strokeOpacity=".45" />
-                  <line x1="31" y1="34" x2="58" y2="7" />
+                <g stroke="#1474dc" strokeWidth=".6" strokeDasharray="2.4 1.8" fill="none" strokeOpacity=".55">
+                  <circle r="46" />
+                  <circle r="39.5" />
+                  <line x1="-128" y1="0" x2="128" y2="0" />
+                  <line x1="0" y1="-64" x2="0" y2="48" />
                 </g>
-                <g fontFamily="monospace" fontSize="1.7" fill="#6c87a5">
-                  <text x="31.6" y="36.6">r 23</text>
-                  <text x="48" y="7">045° climb</text>
+                <g fontFamily="monospace" fontSize="5" fill="#6f7cae">
+                  <text x="48" y="44">r 46</text>
+                  <text x="-124" y="-4">wingspan 5.5 r</text>
                 </g>
               </svg>
               <Mark tone="light" className="relative w-full" />
             </div>
-            <p className="mt-4 text-center font-mono text-xs text-ink/50">Ring r = 23 · stroke 5 · 52° opening · aircraft at 045°</p>
+            <p className="mt-4 text-center font-mono text-xs text-ink/50">Rim r = 46 · globe r = 39.5 · five blades at 12.6 pitch · wingspan 5.5 × rim</p>
           </div>
         </div>
 
@@ -132,13 +136,13 @@ export default function BrandPage() {
             <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-6 sm:p-10">
               <Logo className="h-9 sm:h-14 lg:h-16" />
             </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-6 text-ink sm:p-10">
+            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-6 text-white sm:p-10">
               <Logo tone="mono" className="h-9 sm:h-14 lg:h-16" />
             </div>
             <div className="grid min-h-64 grid-cols-2 place-items-center gap-6 rounded-3xl border border-ink/10 bg-cloud-2 p-6 sm:p-10">
               <Mark tone="light" className="h-20" />
               <div className="grid size-20 place-items-center rounded-[22%] bg-ink">
-                <Mark className="h-10" />
+                <Roundel className="h-14" />
               </div>
               <Wordmark className="col-span-2 h-6 w-auto max-w-full text-ink sm:h-7" />
             </div>
@@ -147,7 +151,7 @@ export default function BrandPage() {
           <div className="mt-16 grid gap-10 lg:grid-cols-3">
             <div>
               <h3 className="font-display text-xl font-bold">Clear space</h3>
-              <p className="mt-2 text-ink/65">Keep a margin equal to the height of the bowl&apos;s counter (¼ of the mark height) clear on all sides.</p>
+              <p className="mt-2 text-ink/65">Keep a margin equal to the globe&apos;s radius (⅖ of the crest height) clear on all sides.</p>
               <div className="mt-6 grid place-items-center rounded-2xl border border-dashed border-azure/60 bg-white p-8">
                 <div className="outline-1 outline-offset-[16px] outline-dashed outline-ink/20">
                   <Logo tone="light" className="h-10" />
@@ -156,15 +160,16 @@ export default function BrandPage() {
             </div>
             <div>
               <h3 className="font-display text-xl font-bold">Minimum size</h3>
-              <p className="mt-2 text-ink/65">Logo: 24 px / 8 mm tall. Mark alone: 16 px / 5 mm. Below this, use the mark only.</p>
+              <p className="mt-2 text-ink/65">Logo: 28 px / 9 mm tall. Crest alone: 24 px / 8 mm. Below that, use the globe roundel on its own.</p>
               <div className="mt-6 flex items-end gap-6 rounded-2xl bg-white p-8">
-                <Logo tone="light" className="h-6" />
-                <Mark tone="light" className="h-4" />
+                <Logo tone="light" className="h-7" />
+                <Mark tone="light" className="h-6" />
+                <Roundel className="h-5" />
               </div>
             </div>
             <div>
               <h3 className="font-display text-xl font-bold">Don&apos;t</h3>
-              <p className="mt-2 text-ink/65">Don&apos;t rotate, recolour, stretch, outline or add effects. Never point the arrow anywhere but east.</p>
+              <p className="mt-2 text-ink/65">Don&apos;t rotate, recolour, stretch, outline or add effects. Never split the wings from the globe.</p>
               <div className="mt-6 grid grid-cols-4 gap-2">
                 {[
                   { s: { transform: "rotate(180deg)" }, l: "Rotate" },
@@ -189,16 +194,18 @@ export default function BrandPage() {
       {/* Colour */}
       <section id="colour" className="scroll-mt-24 py-24">
         <div className="container-x">
-          <SectionHead eyebrow="02 — Colour" title="Navy, sky, cloud." lead="Navy carries the brand and Sky Blue lifts it. Keep the accent purposeful: the flight path and the action you want people to take. Green and red are status colours only, never decoration." />
+          <SectionHead eyebrow="02 — Colour" title="Navy and royal blue, trimmed in gold." lead="Royal Navy carries the brand and Royal Blue lifts it. Teal is the second voice; gold is trim, never a fill. Keep the accents purposeful: the action you want people to take. Green and red are status colours only, never decoration." />
           <div className="mt-10 flex h-4 overflow-hidden rounded-full">
             <span className="w-[55%] bg-ink-3" />
-            <span className="w-[25%] bg-cloud" />
+            <span className="w-[21%] bg-cloud" />
             <span className="w-[10%] bg-steel" />
             <span className="w-[7%] bg-azure" />
+            <span className="w-[3%] bg-teal" />
+            <span className="w-[1%] bg-gold" />
             <span className="w-[2%] bg-signal" />
             <span className="w-[1%] bg-aog" />
           </div>
-          <p className="mt-2 font-mono text-xs text-steel-2">Usage ratio: 55 / 25 / 10 / 7 / 2 / 1</p>
+          <p className="mt-2 font-mono text-xs text-steel-2">Usage ratio: 55 / 21 / 10 / 7 / 3 / 1 / 2 / 1</p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {colours.map((c) => (
               <div key={c.hex} className="overflow-hidden rounded-2xl border border-white/10 bg-ink-2">
@@ -230,7 +237,7 @@ export default function BrandPage() {
       {/* Type */}
       <section id="type" className="scroll-mt-24 border-t border-white/10 bg-ink-2 py-24">
         <div className="container-x">
-          <SectionHead eyebrow="03 — Typography" title="Two families and a mono." />
+          <SectionHead eyebrow="03 — Typography" title="Two families and a mono." lead="The wordmark is cut from Outfit ExtraBold and supplied as outlines. Never retype it." />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-ink p-8 lg:col-span-2">
               <p className="font-mono text-xs text-azure">Display · Sora 600–700</p>

@@ -140,7 +140,7 @@ export function RfqDrawer() {
             <Link
               href="/contact#rfq"
               onClick={() => setOpen(false)}
-              className="group flex w-full items-center justify-between rounded-full bg-azure px-6 py-4 font-semibold text-ink transition hover:bg-azure-2"
+              className="group flex w-full items-center justify-between rounded-full bg-azure px-6 py-4 font-semibold text-white transition hover:bg-azure-2"
             >
               Continue to request
               <ArrowRight className="size-5 transition group-hover:translate-x-1" />

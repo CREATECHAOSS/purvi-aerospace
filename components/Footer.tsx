@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-cloud">
       <div className="container-x relative grid gap-12 py-20 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo className="h-12" tagline />
+          <Logo className="h-auto w-full max-w-[22rem]" tagline />
           <p className="mt-6 max-w-sm text-steel">Aviation consumables, chemicals and spares — batch-traced and shipped with the paperwork intact.</p>
           <div className="mt-8 space-y-2 font-mono text-sm">
             <a href={`mailto:${site.email.rfq}`} className="block text-cloud hover:text-azure">{site.email.rfq}</a>

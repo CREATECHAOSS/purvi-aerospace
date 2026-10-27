@@ -295,7 +295,7 @@ export function RfqForm() {
             aog ? "bg-aog text-white hover:bg-[#ff5c5c]" : "bg-ink text-cloud hover:bg-ink-3"
           }`}
         >
-          {state === "sending" && <OrbitLoader className="size-6" plane="currentColor" ring={aog ? "#ffffff" : "#3ba7f5"} speed={1} label="Sending" />}
+          {state === "sending" && <OrbitLoader className="size-6" plane="currentColor" ring={aog ? "#ffffff" : "#3b92f5"} speed={1} label="Sending" />}
           {aog ? "Send AOG request" : "Submit RFQ"} →
         </button>
       </div>

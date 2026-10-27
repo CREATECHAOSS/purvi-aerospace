@@ -65,7 +65,7 @@ export function DepartureBoard() {
   const visible = Array.from({ length: 4 }, (_, i) => ROWS[(offset + i) % ROWS.length]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#070d18] shadow-2xl shadow-black/40">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#04051b] shadow-2xl shadow-black/40">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
         <p className="eyebrow flex items-center gap-2 text-amber">
           <span className="size-1.5 animate-blink rounded-full bg-amber" /> Outbound lots

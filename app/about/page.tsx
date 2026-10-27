@@ -27,7 +27,7 @@ export default function AboutPage() {
             <div className="absolute inset-0 rounded-full bg-azure/20 blur-3xl" aria-hidden />
             <div className="relative grid size-full place-items-center rounded-full border border-white/10">
               <div className="grid size-3/4 place-items-center rounded-full border border-white/10">
-                <Mark className="h-1/2 w-auto" />
+                <Mark className="h-auto w-[88%]" />
               </div>
             </div>
           </div>

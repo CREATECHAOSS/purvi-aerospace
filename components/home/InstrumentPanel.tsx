@@ -8,15 +8,15 @@ const f = (n: number) => Math.round(n * 1000) / 1000;
 function Bezel({ children, label, value }: { children: ReactNode; label: string; value: string }) {
   return (
     <figure className="flex flex-col items-center">
-      <div className="relative aspect-square w-full max-w-[15rem] rounded-full bg-gradient-to-b from-[#2a4f80] to-[#081a33] p-[6%] shadow-[inset_0_2px_0_rgba(255,255,255,.12),0_20px_40px_-20px_rgba(0,0,0,.8)]">
-        <div className="relative size-full overflow-hidden rounded-full bg-[#06152b] shadow-[inset_0_0_30px_rgba(0,0,0,.8)]">
+      <div className="relative aspect-square w-full max-w-[15rem] rounded-full bg-gradient-to-b from-[#151e95] to-[#070a34] p-[6%] shadow-[inset_0_2px_0_rgba(255,255,255,.12),0_20px_40px_-20px_rgba(0,0,0,.8)]">
+        <div className="relative size-full overflow-hidden rounded-full bg-[#06082b] shadow-[inset_0_0_30px_rgba(0,0,0,.8)]">
           {children}
           <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,.14),transparent_45%)]" />
         </div>
         {[45, 135, 225, 315].map((a) => (
           <span
             key={a}
-            className="absolute size-[5%] rounded-full bg-[#0b2545] shadow-[inset_0_1px_1px_rgba(255,255,255,.3)]"
+            className="absolute size-[5%] rounded-full bg-[#0a0e46] shadow-[inset_0_1px_1px_rgba(255,255,255,.3)]"
             style={{ left: `${f(50 + 46 * Math.cos((a * Math.PI) / 180) - 2.5)}%`, top: `${f(50 + 46 * Math.sin((a * Math.PI) / 180) - 2.5)}%` }}
           />
         ))}
@@ -34,7 +34,7 @@ function Dial({ max, value, on, ticks, unit, labels }: { max: number; value: num
   const angle = (v: number) => -135 + (v / max) * 270;
   return (
     <svg viewBox="0 0 100 100" className="size-full">
-      <path d="M 18.2 81.8 A 45 45 0 1 1 81.8 81.8" fill="none" stroke="#3ba7f5" strokeOpacity=".18" strokeWidth="2" transform="scale(.94) translate(3.2 3.2)" />
+      <path d="M 18.2 81.8 A 45 45 0 1 1 81.8 81.8" fill="none" stroke="#3b92f5" strokeOpacity=".18" strokeWidth="2" transform="scale(.94) translate(3.2 3.2)" />
       {Array.from({ length: ticks + 1 }, (_, i) => {
         const a = ((angle((i / ticks) * max) - 90) * Math.PI) / 180;
         const major = i % (ticks / (labels.length - 1)) === 0;
@@ -55,19 +55,19 @@ function Dial({ max, value, on, ticks, unit, labels }: { max: number; value: num
       {labels.map((l) => {
         const a = ((angle(l) - 90) * Math.PI) / 180;
         return (
-          <text key={l} x={f(50 + 26 * Math.cos(a))} y={f(50 + 26 * Math.sin(a) + 2.4)} textAnchor="middle" fontSize="7" fill="#cfe3f7" className="font-mono">
+          <text key={l} x={f(50 + 26 * Math.cos(a))} y={f(50 + 26 * Math.sin(a) + 2.4)} textAnchor="middle" fontSize="7" fill="#cfe2f7" className="font-mono">
             {l}
           </text>
         );
       })}
-      <text x="50" y="70" textAnchor="middle" fontSize="5.5" fill="#6cbcf8" className="font-mono" letterSpacing=".5">
+      <text x="50" y="70" textAnchor="middle" fontSize="5.5" fill="#6cadf8" className="font-mono" letterSpacing=".5">
         {unit}
       </text>
       <g style={{ transform: `rotate(${on ? angle(value) : -135}deg)`, transformOrigin: "50px 50px", transition: "transform 2.2s cubic-bezier(.34,1.56,.64,1)" }}>
         <path d="M49 54 L50 13 L51 54 Z" fill="#ffffff" />
-        <path d="M49.3 54 L50 60 L50.7 54 Z" fill="#9db4cc" />
+        <path d="M49.3 54 L50 60 L50.7 54 Z" fill="#9da6cc" />
       </g>
-      <circle cx="50" cy="50" r="4" fill="#0b2545" stroke="#3ba7f5" strokeWidth="1" />
+      <circle cx="50" cy="50" r="4" fill="#0a0e46" stroke="#3b92f5" strokeWidth="1" />
     </svg>
   );
 }
@@ -106,7 +106,7 @@ function Attitude({ on }: { on: boolean }) {
       </defs>
       <g clipPath="url(#att-clip)">
         <g transform={`rotate(${att.roll} 50 50) translate(0 ${on ? att.pitch : 30})`} style={{ transition: on ? undefined : "transform 1s" }}>
-          <rect x="-50" y="-100" width="200" height="150" fill="#2f8fdc" />
+          <rect x="-50" y="-100" width="200" height="150" fill="#2f80dc" />
           <rect x="-50" y="50" width="200" height="150" fill="#5a3b22" />
           <line x1="-50" y1="50" x2="150" y2="50" stroke="#fff" strokeWidth="1" />
           {[-20, -10, 10, 20].map((p) => (
@@ -150,12 +150,12 @@ function Clock() {
         const major = i % 5 === 0;
         return <line key={i} x1={f(50 + (major ? 36 : 39) * Math.cos(a))} y1={f(50 + (major ? 36 : 39) * Math.sin(a))} x2={f(50 + 42 * Math.cos(a))} y2={f(50 + 42 * Math.sin(a))} stroke="#e8f1fb" strokeOpacity={major ? 0.9 : 0.35} strokeWidth={major ? 1.4 : 0.6} />;
       })}
-      <text x="50" y="34" textAnchor="middle" fontSize="5.5" fill="#6cbcf8" className="font-mono">GST</text>
+      <text x="50" y="34" textAnchor="middle" fontSize="5.5" fill="#6cadf8" className="font-mono">GST</text>
       <text x="50" y="72" textAnchor="middle" fontSize="6" fill="#ff6b6b" className="font-mono" fontWeight="700">AOG 24/7</text>
       <line x1="50" y1="50" x2="50" y2="28" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" transform={`rotate(${h * 30 + m / 2} 50 50)`} />
       <line x1="50" y1="50" x2="50" y2="17" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" transform={`rotate(${m * 6 + s / 10} 50 50)`} />
-      <line x1="50" y1="56" x2="50" y2="14" stroke="#3ba7f5" strokeWidth=".8" transform={`rotate(${s * 6} 50 50)`} />
-      <circle cx="50" cy="50" r="2.6" fill="#3ba7f5" />
+      <line x1="50" y1="56" x2="50" y2="14" stroke="#3b92f5" strokeWidth=".8" transform={`rotate(${s * 6} 50 50)`} />
+      <circle cx="50" cy="50" r="2.6" fill="#3b92f5" />
     </svg>
   );
 }
@@ -169,7 +169,7 @@ export function InstrumentPanel({ specs }: { specs: number }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0d2a4d] to-[#071830] px-6 py-12 shadow-2xl shadow-black/40 sm:px-12">
+    <div ref={ref} className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0b104f] to-[#070a30] px-6 py-12 shadow-2xl shadow-black/40 sm:px-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
       <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-steel-2">Primary flight display · Purvi Aerospace LLC</p>
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
