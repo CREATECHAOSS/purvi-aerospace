@@ -128,7 +128,7 @@ export function Catalog() {
                 key={k}
                 onClick={() => setFlags((f) => ({ ...f, [k]: !f[k] }))}
                 className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                  flags[k] ? "border-azure bg-azure text-ink" : "border-ink/15 text-ink/60 hover:border-ink/40"
+                  flags[k] ? "border-azure bg-azure text-white" : "border-ink/15 text-ink/60 hover:border-ink/40"
                 }`}
                 aria-pressed={flags[k]}
               >

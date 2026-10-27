@@ -13,7 +13,7 @@ export function HeroSearch() {
       >
         <Search className="size-5 text-azure" />
         <span className="flex-1 truncate text-steel">Search P/N, spec or product…</span>
-        <span className="rounded-full bg-cloud px-4 py-2 text-sm font-semibold text-ink transition group-hover:bg-azure">Search</span>
+        <span className="rounded-full bg-cloud px-4 py-2 text-sm font-semibold text-ink transition group-hover:bg-azure group-hover:text-white">Search</span>
       </button>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-steel-2">
         Try

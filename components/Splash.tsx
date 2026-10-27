@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from "re
 import { OrbitLoader } from "./OrbitLoader";
 import type { IntroPlayerProps } from "./intro/IntroPlayer";
 
-const KEY = "purvi.intro.v2";
+const KEY = "purvi.intro.v3";
 
 type Phase = "cover" | "playing" | "portal" | "leaving" | "done";
 

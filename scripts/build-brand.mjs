@@ -29,7 +29,7 @@ await Promise.all([
   // Email: 2× density for crisp retina rendering (displayed at half width)
   png("purvi-logo.svg", `${B}/email/purvi-logo-email.png`, 400),
   png("purvi-logo-reverse.svg", `${B}/email/purvi-logo-reverse-email.png`, 400),
-  png("purvi-mark.svg", `${B}/email/purvi-mark-email.png`, 128),
+  png("purvi-mark.svg", `${B}/email/purvi-mark-email.png`, 160),
   png("og-image.svg", "app/opengraph-image.png", 1200),
 ]);
 copyFileSync(`${B}/purvi-app-icon.svg`, "app/icon.svg");

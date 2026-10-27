@@ -150,7 +150,7 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
                       add({ slug: r.p.slug, name: r.p.name, pn: r.p.brand, spec: r.p.specs.join(" · "), unit: r.p.packs[0] ?? "" })
                     }
                     className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                      has(r.p.slug) ? "bg-signal/15 text-signal" : "bg-azure/15 text-azure hover:bg-azure hover:text-ink"
+                      has(r.p.slug) ? "bg-signal/15 text-signal" : "bg-azure/15 text-azure hover:bg-azure hover:text-white"
                     }`}
                   >
                     {has(r.p.slug) ? "In RFQ" : "+ RFQ"}

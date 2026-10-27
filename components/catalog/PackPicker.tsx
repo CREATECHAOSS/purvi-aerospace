@@ -56,7 +56,7 @@ export function PackPicker({ product }: { product: Product }) {
             setDone(true);
             setTimeout(() => setDone(false), 1800);
           }}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-azure px-7 font-semibold text-ink transition hover:bg-azure-2"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-azure px-7 font-semibold text-white transition hover:bg-azure-2"
         >
           {done ? <Check className="size-4" strokeWidth={3} /> : <Plus className="size-4" />}
           {done ? "Added to RFQ" : "Add to RFQ"}
