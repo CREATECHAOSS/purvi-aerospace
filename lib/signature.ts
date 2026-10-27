@@ -26,7 +26,7 @@ export function renderSignature(d: SignatureData) {
 
   if (d.variant === "compact")
     return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="${font}color:#0b2545;border-collapse:collapse">
-<tr><td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #3ba7f5"><a href="${site.url}"><img src="${ASSET}/purvi-mark-email.png" width="38" height="38" alt="Purvi Aerospace" style="display:block;border:0"></a></td>
+<tr><td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #3ba7f5"><a href="${site.url}"><img src="${ASSET}/purvi-mark-email.png" width="38" height="38" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td>
 <td style="padding:0 0 0 14px;vertical-align:middle;font-size:12px;line-height:17px"><b style="font-size:14px">${name}</b> &nbsp;<span style="color:#5a7391">${title}</span><br>${mobile} &nbsp;·&nbsp; <a href="mailto:${email}" style="color:#0b2545;text-decoration:none">${email}</a><br><a href="${site.url}" style="color:#3ba7f5;text-decoration:none;font-weight:bold">${site.domain}</a></td></tr>
 </table>`;
 
@@ -43,7 +43,7 @@ ${label}E</span>&nbsp;&nbsp;<a href="mailto:${email}" style="color:#0b2545;text-
 ${label}RFQ</span>&nbsp;&nbsp;<a href="mailto:${site.email.rfq}" style="color:#0b2545;text-decoration:none">${site.email.rfq}</a><br>
 ${label}W</span>&nbsp;&nbsp;<a href="${site.url}" style="color:#0b2545;text-decoration:none;font-weight:bold">${site.domain}</a>
 </td></tr>
-<tr><td style="padding:16px 0 0"><a href="${site.url}"><img src="${ASSET}/purvi-logo-tagline-email.png" width="240" height="39" alt="Purvi Aerospace" style="display:block;border:0"></a></td></tr>
+<tr><td style="padding:16px 0 0"><a href="${site.url}"><img src="${ASSET}/purvi-logo-tagline-email.png" width="240" height="39" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td></tr>
 ${aogBar}
 <tr><td style="padding:12px 0 0;font-size:10px;line-height:14px;color:#7d93ad">${site.legalName} · ${site.address.country}<br>Aviation consumables · chemicals · spares</td></tr>
 <tr><td style="padding:10px 0 0;font-size:9px;line-height:12px;color:#a7b2c2">This email and any attachments are confidential and intended solely for the addressee. If you received it in error, please notify the sender and delete it. Quotations are subject to our terms of sale.</td></tr>

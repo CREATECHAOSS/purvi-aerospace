@@ -171,7 +171,7 @@ export function InstrumentPanel({ specs }: { specs: number }) {
   return (
     <div ref={ref} className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0d2a4d] to-[#071830] px-6 py-12 shadow-2xl shadow-black/40 sm:px-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-steel-2">Primary flight display · Purvi Aerospace</p>
+      <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-steel-2">Primary flight display · Purvi Aerospace LLC</p>
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
         <Bezel value="< 24 h" label="Quote turnaround target">
           <Dial max={48} value={22} on={on} ticks={24} unit="HOURS" labels={[0, 12, 24, 36, 48]} />

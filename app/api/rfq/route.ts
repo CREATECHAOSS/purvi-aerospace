@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   if (!key) return NextResponse.json({ error: "Email delivery not configured" }, { status: 503 });
 
   const to = aog ? site.email.aog : process.env.RFQ_TO_EMAIL || site.email.rfq;
-  const from = process.env.RFQ_FROM_EMAIL || `Purvi Aerospace RFQ Desk <rfq-desk@${site.domain}>`;
+  const from = process.env.RFQ_FROM_EMAIL || `Purvi Aerospace LLC RFQ Desk <rfq-desk@${site.domain}>`;
   const rows = lines
     .map(
       (l, i) =>

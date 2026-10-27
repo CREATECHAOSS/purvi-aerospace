@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Quality & Compliance",
   description:
-    "How Purvi Aerospace controls aviation consumables: source verification, batch traceability, shelf-life management, dangerous goods handling and export compliance.",
+    "How Purvi Aerospace LLC controls aviation consumables: source verification, batch traceability, shelf-life management, dangerous goods handling and export compliance.",
   alternates: { canonical: "/quality" },
 };
 
