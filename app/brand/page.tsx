@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, X as XIcon, Check, FileText, CircleDashed, CircleCheck } from "lucide-react";
-import { Logo, Mark, Roundel, Wordmark } from "@/components/Logo";
+import { Logo, Mark, Roundel } from "@/components/Logo";
 import { SignatureBuilder } from "@/components/brand/SignatureBuilder";
 import { SectionHead } from "@/components/ui";
 import { site } from "@/lib/site";
+import { brandAsset } from "@/lib/brand-asset";
+import L from "@/lib/logo-paths.json";
 
 export const metadata: Metadata = {
   title: "Brand Guidelines & Press Kit",
@@ -23,19 +25,23 @@ const colours = [
   { name: "AOG Red", hex: "#FF3B3B", rgb: "255 59 59", cmyk: "0 77 77 0", role: "Reserved for AOG and critical alerts.", cls: "bg-aog text-white" },
 ];
 
+// [label, svg, png, preview on navy?] — reverse/white artwork is previewed on navy, the rest on white
 const downloads = [
-  ["Primary logo", "purvi-logo.svg", "png/purvi-logo-1200.png"],
-  ["Logo + tagline", "purvi-logo-tagline.svg", "png/purvi-logo-tagline-1200.png"],
-  ["Logo + tagline — reverse", "purvi-logo-tagline-reverse.svg", null],
-  ["Reverse logo", "purvi-logo-reverse.svg", "png/purvi-logo-reverse-1200.png"],
-  ["Stacked logo", "purvi-logo-stacked.svg", "png/purvi-logo-stacked-800.png"],
-  ["Mark", "purvi-mark.svg", "png/purvi-mark-512.png"],
-  ["Mark — reverse", "purvi-mark-reverse.svg", "png/purvi-mark-reverse-512.png"],
-  ["App icon", "purvi-app-icon.svg", "png/purvi-app-icon-512.png"],
-  ["Mono — ink", "purvi-logo-mono-ink.svg", null],
-  ["Mono — white", "purvi-logo-mono-white.svg", null],
-  ["Wordmark", "purvi-wordmark.svg", null],
+  ["Primary logo", "purvi-logo.svg", "png/purvi-logo-1200.png", false],
+  ["Logo + tagline", "purvi-logo-tagline.svg", "png/purvi-logo-tagline-1200.png", false],
+  ["Logo + tagline — reverse", "purvi-logo-tagline-reverse.svg", null, true],
+  ["Reverse logo", "purvi-logo-reverse.svg", "png/purvi-logo-reverse-1200.png", true],
+  ["Stacked logo", "purvi-logo-stacked.svg", "png/purvi-logo-stacked-800.png", false],
+  ["Stacked logo — reverse", "purvi-logo-stacked-reverse.svg", null, true],
+  ["Mark", "purvi-mark.svg", "png/purvi-mark-512.png", false],
+  ["Mark — reverse", "purvi-mark-reverse.svg", "png/purvi-mark-reverse-512.png", true],
+  ["App icon", "purvi-app-icon.svg", "png/purvi-app-icon-512.png", false],
+  ["Mono — ink", "purvi-logo-mono-ink.svg", null, false],
+  ["Mono — white", "purvi-logo-mono-white.svg", null, true],
+  ["Wordmark", "purvi-wordmark.svg", null, false],
 ] as const;
+
+const fileName = (path: string) => path.split("/").pop()!;
 
 export default function BrandPage() {
   const pending = [
@@ -130,21 +136,18 @@ export default function BrandPage() {
         <div className="container-x mt-24">
           <p className="eyebrow text-ink/50">Lockups</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-white p-6 sm:p-10">
-              <Logo tone="light" className="h-9 sm:h-14 lg:h-16" />
+            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-white p-8 sm:p-12">
+              <Logo tone="light" className="h-auto w-full max-w-md" />
             </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-6 sm:p-10">
-              <Logo className="h-9 sm:h-14 lg:h-16" />
+            <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-8 sm:p-12">
+              <Logo className="h-auto w-full max-w-md" />
             </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-6 text-white sm:p-10">
-              <Logo tone="mono" className="h-9 sm:h-14 lg:h-16" />
+            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-8 text-white sm:p-12">
+              <Logo tone="mono" className="h-auto w-full max-w-md" />
             </div>
-            <div className="grid min-h-64 grid-cols-2 place-items-center gap-6 rounded-3xl border border-ink/10 bg-cloud-2 p-6 sm:p-10">
-              <Mark tone="light" className="h-20" />
-              <div className="grid size-20 place-items-center rounded-[22%] bg-ink">
-                <Roundel className="h-14" />
-              </div>
-              <Wordmark className="col-span-2 h-6 w-auto max-w-full text-ink sm:h-7" />
+            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-cloud-2 p-8 sm:p-12">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={brandAsset("purvi-logo-stacked.svg")} alt="Purvi Aerospace LLC stacked logo" className="h-auto w-full max-w-[17rem]" />
             </div>
           </div>
 
@@ -289,17 +292,17 @@ export default function BrandPage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/png/business-card-front.png" alt="Business card front" className="w-full rounded-xl shadow-2xl shadow-black/50" />
-              <figcaption className="mt-3 font-mono text-xs text-steel-2">Business card, front · 3.5 × 2 in · <a className="underline" href="/brand/business-card-front.svg" download>SVG</a></figcaption>
+              <img src={brandAsset("png/business-card-front.png")} alt="Business card front" className="w-full rounded-xl shadow-2xl shadow-black/50" />
+              <figcaption className="mt-3 font-mono text-xs text-steel-2">Business card, front · 3.5 × 2 in · <a className="underline" href={brandAsset("business-card-front.svg")} download="business-card-front.svg">SVG</a></figcaption>
             </figure>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/png/business-card-back.png" alt="Business card back" className="w-full rounded-xl shadow-2xl shadow-black/50" />
-              <figcaption className="mt-3 font-mono text-xs text-steel-2">Business card, back (placeholders) · <a className="underline" href="/brand/business-card-back.svg" download>SVG</a></figcaption>
+              <img src={brandAsset("png/business-card-back.png")} alt="Business card back" className="w-full rounded-xl shadow-2xl shadow-black/50" />
+              <figcaption className="mt-3 font-mono text-xs text-steel-2">Business card, back (placeholders) · <a className="underline" href={brandAsset("business-card-back.svg")} download="business-card-back.svg">SVG</a></figcaption>
             </figure>
             <figure className="lg:col-span-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/opengraph-image.png" alt="Social share image" className="w-full rounded-xl border border-white/10" />
+              <img src={`/opengraph-image.png?v=${L.version}`} alt="Social share image" className="w-full rounded-xl border border-white/10" />
               <figcaption className="mt-3 font-mono text-xs text-steel-2">Social / link-preview image · 1200 × 630</figcaption>
             </figure>
           </div>
@@ -336,18 +339,18 @@ export default function BrandPage() {
         <div className="container-x">
           <SectionHead eyebrow="07 — Downloads" title="Asset library." lead="Use SVG wherever possible: websites, print, signage. Use PNG for Office documents and email." />
           <div className="mt-12 divide-y divide-white/10 rounded-2xl border border-white/10 bg-ink-2">
-            {downloads.map(([label, svg, png]) => (
-              <div key={svg} className="flex flex-wrap items-center gap-4 px-6 py-4">
-                <span className="grid h-12 w-20 place-items-center rounded-lg bg-white/[0.04] p-2">
+            {downloads.map(([label, svg, png, onNavy]) => (
+              <div key={svg} className="flex flex-wrap items-center gap-4 px-4 py-4 sm:px-6">
+                <span className={`flex h-16 w-36 shrink-0 items-center justify-center rounded-xl px-3 py-2.5 sm:w-48 ${onNavy ? "border border-white/10 bg-ink" : "bg-white"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/brand/${svg}`} alt="" className="max-h-full max-w-full" />
+                  <img src={brandAsset(svg)} alt="" className="size-full object-contain" />
                 </span>
-                <span className="flex-1 font-medium">{label}</span>
-                <a href={`/brand/${svg}`} download className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-azure">
+                <span className="min-w-32 flex-1 font-medium">{label}</span>
+                <a href={brandAsset(svg)} download={svg} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-azure">
                   <Download className="size-3.5" /> SVG
                 </a>
                 {png && (
-                  <a href={`/brand/${png}`} download className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-azure">
+                  <a href={brandAsset(png)} download={fileName(png)} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs hover:border-azure">
                     <Download className="size-3.5" /> PNG
                   </a>
                 )}

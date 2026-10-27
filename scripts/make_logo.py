@@ -1,9 +1,10 @@
-"""Purvi Aerospace brand assets (v3 — "Winged globe" crest, Outfit wordmark).
+"""Purvi Aerospace LLC brand assets (v3 — "Winged globe" crest, Outfit wordmark).
 Run: py scripts/make_logo.py   (needs: pip install fonttools)   then: npm run brand
 Writes SVGs to public/brand and shared geometry/markup to lib/logo-paths.json.
 
 The crest: a gold-rimmed globe carrying a front-view airliner, flanked by five-blade
 aviator wings shading from royal blue to teal."""
+import hashlib
 import json
 import math
 import os
@@ -189,8 +190,9 @@ def roundel_full(p, tone):
 
 
 # ───────── Wordmark (Outfit ExtraBold) + justified tagline (Outfit SemiBold) ─────────
+NAME = "PURVI AEROSPACE LLC"
 outfit_xb, outfit_sb, outfit_md = font("Outfit.ttf", 800), font("Outfit.ttf", 600), font("Outfit.ttf", 500)
-WM, WM_W, WM_CAP = text_path(outfit_xb, "PURVI AEROSPACE", 100, 40)
+WM, WM_W, WM_CAP = text_path(outfit_xb, NAME, 100, 40)
 TG_SIZE = 42
 TG_TRACK = fit_tracking(outfit_sb, "KEEPING FLEETS FLYING", TG_SIZE, WM_W)
 TG, TG_W, TG_CAP = text_path(outfit_sb, "KEEPING FLEETS FLYING", TG_SIZE, TG_TRACK)
@@ -199,6 +201,8 @@ TG_GAP = WM_CAP * 0.42  # space between name baseline and tagline cap line
 os.makedirs(os.path.join(ROOT, "lib"), exist_ok=True)
 with open(os.path.join(ROOT, "lib", "logo-paths.json"), "w", encoding="utf-8") as fh:
     json.dump({
+        # changes whenever the drawing does; appended to brand file URLs so caches never serve an old logo
+        "version": hashlib.sha1((crest("v", "light") + WM + TG).encode()).hexdigest()[:8],
         "viewBox": VB_S, "roundelViewBox": RVB_S,
         # id prefix "__P__" is swapped for a per-instance id at render time
         "crest": {t: crest("__P__", t) for t in ("light", "dark", "mono")},
@@ -206,7 +210,7 @@ with open(os.path.join(ROOT, "lib", "logo-paths.json"), "w", encoding="utf-8") a
         "jet": JET, "jetCut": JET_CUT, "jetHub": JET_HUB, "jetTransform": JET_T,
         "blades": [[r, l] for r, l in BLADES], "wingTones": WING_TONES,
         "rRing": R_RING, "rInner": R_INNER, "rDisc": R_DISC,
-        "wordmark": WM, "wordmarkGlyphs": glyph_paths(outfit_xb, "PURVI AEROSPACE", 100, 40), "wordmarkWidth": WM_W, "wordmarkCap": WM_CAP,
+        "wordmark": WM, "wordmarkGlyphs": glyph_paths(outfit_xb, NAME, 100, 40), "wordmarkWidth": WM_W, "wordmarkCap": WM_CAP,
         "tagline": TG, "taglineWidth": TG_W, "taglineCap": TG_CAP, "taglineGap": TG_GAP,
         # Top-view aircraft, kept for the orbit loader
         "plane": ("M32 4C34.2 4 35.4 6.4 35.4 10V24.5L58.5 38.2C59.6 38.9 60 39.6 60 40.8V43L35.4 36V49.5L42.6 54.6"
@@ -256,12 +260,12 @@ TONES = {  # name: (crest tone, crest colour for mono, name colour, tagline colo
 for suffix, (ct, cc, _, _) in TONES.items():
     fill = f' fill="{cc}" color="{cc}"' if cc else ""
     write(f"purvi-mark{suffix}.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VB_S}" width="{VB[2]}" height="{VB[3]}" role="img" '
-                                     f'aria-label="Purvi Aerospace"><title>Purvi Aerospace</title><g{fill}>{crest("m", ct)}</g></svg>')
+                                     f'aria-label="Purvi Aerospace LLC"><title>Purvi Aerospace LLC</title><g{fill}>{crest("m", ct)}</g></svg>')
 
 # App icon / favicon: the roundel on navy
 s = 380 / RVB[2]
 write("purvi-app-icon.svg", svg(512, 512, f'<rect width="512" height="512" rx="112" fill="{NAVY}"/>'
-                                          f'<g transform="translate(256 256) scale({s:.4f})">{roundel_full("a", "light")}</g>', "Purvi Aerospace"))
+                                          f'<g transform="translate(256 256) scale({s:.4f})">{roundel_full("a", "light")}</g>', "Purvi Aerospace LLC"))
 
 # Horizontal lockup: crest height M; name cap = 0.27 M; tagline justified to the name below it
 M = 120
@@ -275,11 +279,11 @@ W = CW + gap + WM_W * ws
 for suffix, (ct, cc, nc, tc) in TONES.items():
     if suffix in ("", "-reverse"):
         write(f"purvi-logo-tagline{suffix}.svg", svg(W, M, placed_crest(ct, 0, 0, M, color=cc) + word(nc, CW + gap, b1, ws) + tag(tc, CW + gap, b2, ws),
-                                                     "Purvi Aerospace — Keeping fleets flying."))
+                                                     "Purvi Aerospace LLC — Keeping fleets flying."))
     # Name only (a little larger, as components/Logo.tsx sets it), centred on the crest
     wsn = (M * 0.3) / WM_CAP
     write(f"purvi-logo{suffix}.svg", svg(CW + gap + WM_W * wsn, M, placed_crest(ct, 0, 0, M, color=cc)
-                                         + word(nc, CW + gap, M / 2 + WM_CAP * wsn / 2, wsn), "Purvi Aerospace"))
+                                         + word(nc, CW + gap, M / 2 + WM_CAP * wsn / 2, wsn), "Purvi Aerospace LLC"))
 
 # Stacked: crest over name over tagline, centred
 SM = 160
@@ -290,9 +294,9 @@ for suffix, (ct, cc, nc, tc) in list(TONES.items())[:2]:
     nb = SM + 34 + WM_CAP * sws
     write(f"purvi-logo-stacked{suffix}.svg",
           svg(SW, SH, placed_crest(ct, (SW - crest_w(SM)) / 2, 0, SM, color=cc) + word(nc, (SW - WM_W * sws) / 2, nb, sws)
-              + tag(tc, (SW - WM_W * sws) / 2, nb + (TG_GAP + TG_CAP) * sws, sws), "Purvi Aerospace"))
+              + tag(tc, (SW - WM_W * sws) / 2, nb + (TG_GAP + TG_CAP) * sws, sws), "Purvi Aerospace LLC"))
 
-write("purvi-wordmark.svg", svg(WM_W * ws, WM_CAP * ws + 2, word(NAVY, 0, WM_CAP * ws, ws), "Purvi Aerospace"))
+write("purvi-wordmark.svg", svg(WM_W * ws, WM_CAP * ws + 2, word(NAVY, 0, WM_CAP * ws, ws), "Purvi Aerospace LLC"))
 
 # ───────── Social share image 1200×630 ─────────
 og = [f'<defs><radialGradient id="g" cx=".85" cy=".15" r=".9"><stop offset="0" stop-color="{ROYAL}" stop-opacity=".45"/>'
@@ -308,7 +312,7 @@ for i, line in enumerate(["Keeping fleets", "flying."]):
 og.append(f'<rect x="80" y="520" width="360" height="3" fill="url(#rule)"/>')
 d, w, cap = text_path(outfit_md, "Aviation consumables, chemicals & spares · UAE", 100, 0)
 og.append(f'<g fill="{STEEL}" transform="translate(80 572) scale(.27)">{d}</g>')
-write("og-image.svg", svg(1200, 630, "".join(og), "Purvi Aerospace — Keeping fleets flying."))
+write("og-image.svg", svg(1200, 630, "".join(og), "Purvi Aerospace LLC — Keeping fleets flying."))
 
 # ───────── Business cards 3.5×2 in @300dpi ─────────
 CWD, CHT = 1050, 600

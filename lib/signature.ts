@@ -1,4 +1,5 @@
 import { site } from "./site";
+import { brandAsset } from "./brand-asset";
 
 export type SignatureData = {
   name: string;
@@ -9,14 +10,14 @@ export type SignatureData = {
 };
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-const ASSET = `${site.url}/brand/email`;
 const tel = (s: string) => s.replace(/[^\d+]/g, "");
 
 /**
  * Email-client-safe signature HTML (tables + inline styles, web-safe fonts, hosted PNG logo).
  * Tested layout approach for Gmail, Outlook (desktop/web), Apple Mail.
  */
-export function renderSignature(d: SignatureData) {
+export function renderSignature(d: SignatureData, origin: string = site.url) {
+  const asset = (f: string) => brandAsset(`email/${f}`, origin);
   const name = esc(d.name || "[Full Name]");
   const title = esc(d.title || "[Job Title]");
   const mobile = d.mobile ? `<a href="tel:${tel(d.mobile)}" style="color:#020748;text-decoration:none">${esc(d.mobile)}</a>` : "[+971 XX XXX XXXX]";
@@ -26,7 +27,7 @@ export function renderSignature(d: SignatureData) {
 
   if (d.variant === "compact")
     return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="${font}color:#020748;border-collapse:collapse">
-<tr><td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #1474dc"><a href="${site.url}"><img src="${ASSET}/purvi-mark-email.png" width="80" height="35" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td>
+<tr><td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #1474dc"><a href="${site.url}"><img src="${asset("purvi-mark-email.png")}" width="80" height="35" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td>
 <td style="padding:0 0 0 14px;vertical-align:middle;font-size:12px;line-height:17px"><b style="font-size:14px">${name}</b> &nbsp;<span style="color:#5a6591">${title}</span><br>${mobile} &nbsp;·&nbsp; <a href="mailto:${email}" style="color:#020748;text-decoration:none">${email}</a><br><a href="${site.url}" style="color:#1474dc;text-decoration:none;font-weight:bold">${site.domain}</a></td></tr>
 </table>`;
 
@@ -43,7 +44,7 @@ ${label}E</span>&nbsp;&nbsp;<a href="mailto:${email}" style="color:#020748;text-
 ${label}RFQ</span>&nbsp;&nbsp;<a href="mailto:${site.email.rfq}" style="color:#020748;text-decoration:none">${site.email.rfq}</a><br>
 ${label}W</span>&nbsp;&nbsp;<a href="${site.url}" style="color:#020748;text-decoration:none;font-weight:bold">${site.domain}</a>
 </td></tr>
-<tr><td style="padding:16px 0 0"><a href="${site.url}"><img src="${ASSET}/purvi-logo-tagline-email.png" width="240" height="39" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td></tr>
+<tr><td style="padding:16px 0 0"><a href="${site.url}"><img src="${asset("purvi-logo-tagline-email.png")}" width="240" height="35" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td></tr>
 ${aogBar}
 <tr><td style="padding:12px 0 0;font-size:10px;line-height:14px;color:#7d87ad">${site.legalName} · ${site.address.country}<br>Aviation consumables · chemicals · spares</td></tr>
 <tr><td style="padding:10px 0 0;font-size:9px;line-height:12px;color:#a7acc2">This email and any attachments are confidential and intended solely for the addressee. If you received it in error, please notify the sender and delete it. Quotations are subject to our terms of sale.</td></tr>
