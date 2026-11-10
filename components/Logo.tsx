@@ -73,7 +73,7 @@ export function Monogram({ className, tone = "color" }: { className?: string; to
   let svg = M.monogram.svg.replaceAll("__P__", id);
   if (tone === "mono") svg = svg.replace(/fill="url\(#[^)]+\)"/g, 'fill="currentColor"');
   return (
-    <svg viewBox={M.monogram.viewBox} className={className} aria-hidden>
+    <svg viewBox={M.monogram.viewBox} className={`shrink-0 ${className ?? ""}`} style={{ aspectRatio: M.ratio.monogram }} aria-hidden>
       <g dangerouslySetInnerHTML={{ __html: svg }} />
     </svg>
   );

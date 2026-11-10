@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, X as XIcon, Check, FileText, CircleDashed, CircleCheck } from "lucide-react";
-import { Logo, Mark, Roundel } from "@/components/Logo";
+import { Logo, Mark, Monogram } from "@/components/Logo";
 import { SignatureBuilder } from "@/components/brand/SignatureBuilder";
-import { SectionHead } from "@/components/ui";
+import { GoldArc, SectionHead } from "@/components/ui";
 import { site } from "@/lib/site";
 import { brandAsset } from "@/lib/brand-asset";
-import L from "@/lib/logo-paths.json";
+import M from "@/lib/logo-mini.json";
 
 export const metadata: Metadata = {
   title: "Brand Guidelines & Press Kit",
@@ -15,30 +15,30 @@ export const metadata: Metadata = {
 };
 
 const colours = [
-  { name: "Royal Navy", hex: "#020748", rgb: "2 7 72", cmyk: "97 90 0 72", role: "Primary. Backgrounds, text, the globe.", cls: "bg-ink text-ink border border-line" },
-  { name: "Royal Blue", hex: "#1474DC", rgb: "20 116 220", cmyk: "91 47 0 14", role: "Signature accent: calls to action, links, the upper wing.", cls: "bg-azure text-white" },
-  { name: "Crest Teal", hex: "#00868B", rgb: "0 134 139", cmyk: "100 4 0 45", role: "Second accent: eyebrows, the tagline, the lower wing.", cls: "bg-azure text-white" },
-  { name: "Crest Gold", hex: "#C9A13B", rgb: "201 161 59", cmyk: "0 20 71 21", role: "Trim only: the crest's rim and fine rules. Never a fill.", cls: "bg-gold text-ink" },
-  { name: "Cloud", hex: "#F6F8FD", rgb: "246 248 253", cmyk: "3 2 0 1", role: "Light surfaces and documents.", cls: "bg-cloud text-ink" },
-  { name: "Altitude Steel", hex: "#A9B4D8", rgb: "169 180 216", cmyk: "22 17 0 15", role: "Secondary text and data on navy.", cls: "bg-steel text-ink" },
-  { name: "Signal Green", hex: "#34D27B", rgb: "52 210 123", cmyk: "75 0 41 18", role: "Status only: in stock, verified, CoC.", cls: "bg-signal text-ink" },
-  { name: "AOG Red", hex: "#FF3B3B", rgb: "255 59 59", cmyk: "0 77 77 0", role: "Reserved for AOG and critical alerts.", cls: "bg-aog text-white" },
+  { name: "White", hex: "#FFFFFF", rgb: "255 255 255", cmyk: "0 0 0 0", role: "The ground for everything. The logo always sits on white.", cls: "bg-white text-ink border-b border-line" },
+  { name: "Logo Navy", hex: "#04165A", rgb: "4 22 90", cmyk: "96 76 0 65", role: "Headings, text and AEROSPACE LLC in the logo.", cls: "bg-ink text-white" },
+  { name: "Logo Blue", hex: "#0E4DB5", rgb: "14 77 181", cmyk: "92 57 0 29", role: "The monogram's metal, links and calls to action.", cls: "bg-azure text-white" },
+  { name: "Dark Gold", hex: "#9C6F1A", rgb: "156 111 26", cmyk: "0 29 83 39", role: "Trim: the globe, orbit, rules and base arc. Never a large fill.", cls: "bg-gold-metal text-white" },
+  { name: "Gold Highlight", hex: "#D2A84A", rgb: "210 168 74", cmyk: "0 20 65 18", role: "The light end of the gold gradient. Never text on white.", cls: "bg-gold-2 text-ink" },
+  { name: "Cloud", hex: "#F6F8FC", rgb: "246 248 252", cmyk: "2 2 0 1", role: "Alternate sections and panels. Cool, never cream.", cls: "bg-cloud text-ink border-b border-line" },
+  { name: "Slate", hex: "#4A5578", rgb: "74 85 120", cmyk: "38 29 0 53", role: "Secondary text and captions.", cls: "bg-steel text-white" },
+  { name: "Signal Green", hex: "#178049", rgb: "23 128 73", cmyk: "82 0 43 50", role: "Status only: in stock, verified, CoC.", cls: "bg-signal text-white" },
+  { name: "AOG Red", hex: "#D92D2D", rgb: "217 45 45", cmyk: "0 79 79 15", role: "Reserved for AOG and critical alerts.", cls: "bg-aog text-white" },
 ];
 
-// [label, svg, png, preview on navy?] — reverse/white artwork is previewed on navy, the rest on white
+// [label, svg, png]
 const downloads = [
-  ["Primary logo", "purvi-logo.svg", "png/purvi-logo-1200.png", false],
-  ["Logo + tagline", "purvi-logo-tagline.svg", "png/purvi-logo-tagline-1200.png", false],
-  ["Logo + tagline — reverse", "purvi-logo-tagline-reverse.svg", null, true],
-  ["Reverse logo", "purvi-logo-reverse.svg", "png/purvi-logo-reverse-1200.png", true],
-  ["Stacked logo", "purvi-logo-stacked.svg", "png/purvi-logo-stacked-800.png", false],
-  ["Stacked logo — reverse", "purvi-logo-stacked-reverse.svg", null, true],
-  ["Mark", "purvi-mark.svg", "png/purvi-mark-512.png", false],
-  ["Mark — reverse", "purvi-mark-reverse.svg", "png/purvi-mark-reverse-512.png", true],
-  ["App icon", "purvi-app-icon.svg", "png/purvi-app-icon-512.png", false],
-  ["Mono — ink", "purvi-logo-mono-ink.svg", null, false],
-  ["Mono — white", "purvi-logo-mono-white.svg", null, true],
-  ["Wordmark", "purvi-wordmark.svg", null, false],
+  ["Primary logo: stacked, with tagline", "purvi-logo-stacked.svg", "png/purvi-logo-stacked-1200.png"],
+  ["Master artwork, white background", "purvi-aerospace-llc-logo.svg", "png/purvi-aerospace-llc-logo-3000.png"],
+  ["Master artwork, transparent", "purvi-aerospace-llc-logo-transparent.svg", "png/purvi-aerospace-llc-logo-transparent-3000.png"],
+  ["Stacked, no tagline", "purvi-logo-stacked-no-tagline.svg", "png/purvi-logo-stacked-no-tagline-1200.png"],
+  ["Horizontal logo", "purvi-logo.svg", "png/purvi-logo-1200.png"],
+  ["Mark: PA, globe and orbit", "purvi-mark.svg", "png/purvi-mark-512.png"],
+  ["Monogram: PA", "purvi-monogram.svg", "png/purvi-monogram-512.png"],
+  ["App icon", "purvi-app-icon.svg", "png/purvi-app-icon-512.png"],
+  ["One colour, navy: horizontal", "purvi-logo-mono-ink.svg", null],
+  ["One colour, navy: stacked", "purvi-logo-stacked-mono-ink.svg", null],
+  ["Wordmark", "purvi-wordmark.svg", null],
 ] as const;
 
 const fileName = (path: string) => path.split("/").pop()!;
@@ -66,17 +66,17 @@ export default function BrandPage() {
         <div className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
           <p className="eyebrow flex items-center gap-3 text-azure">
-            <span className="h-px w-8 bg-current" /> Brand guidelines · v2.0
+            <span className="bg-gold-metal h-0.5 w-8" /> Brand guidelines · v3.0
           </p>
-          <div className="mt-14 flex justify-center">
-            <Logo tagline className="h-[3.6rem] sm:h-36 lg:h-44" />
+          <div className="mt-12 flex justify-center">
+            <Logo layout="stacked" className="h-56 w-auto sm:h-80" priority />
           </div>
-          <p className="mx-auto mt-14 max-w-2xl text-center text-lg text-steel">
-            The identity system for {site.legalName}: clear, dependable and unmistakably aviation.
+          <p className="mx-auto mt-12 max-w-2xl text-center text-lg text-steel">
+            The identity system for {site.legalName}: the PA monogram and gold globe, always on white.
           </p>
           <nav className="mt-12 flex flex-wrap justify-center gap-2 text-sm">
             {["Logo", "Colour", "Type", "Voice", "Applications", "Signatures", "Downloads", "Pending"].map((s) => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="rounded-full border border-line px-4 py-2 text-steel hover:border-azure hover:text-ink">
+              <a key={s} href={`#${s.toLowerCase()}`} className="rounded-full border border-line bg-white px-4 py-2 text-steel hover:border-azure hover:text-ink">
                 {s}
               </a>
             ))}
@@ -85,107 +85,87 @@ export default function BrandPage() {
       </section>
 
       {/* Logo story */}
-      <section id="logo" className="scroll-mt-24 bg-cloud py-24 text-ink">
+      <section id="logo" className="scroll-mt-24 border-t border-line bg-cloud py-24 text-ink">
         <div className="container-x grid gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHead
-              tone="light"
               eyebrow="01 — The mark"
-              title="Wings, globe and airliner."
-              lead="An aviator's crest. The globe is the reach of a UAE supply hub, the airliner on it is the customer's fleet, nose to camera, and the wings carry it: five blades shading from royal blue into teal. A gold rim holds it together."
+              title="PA, the globe and the orbit."
+              lead="The monogram carries the company's initials in metallic blue, the A rising over a gold delta like a tail fin. Behind it, a gold globe held in a single orbit: worldwide reach from a UAE hub. Below sit PURVI, extra wide, and AEROSPACE LLC between gold rules."
             />
-            <ul className="mt-8 space-y-3 text-ink/70">
+            <ul className="mt-8 space-y-3 text-steel">
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 rounded-full border border-ink/30 bg-white" /> <span><b className="text-ink">Airliner, white on the globe:</b> the customer's fleet, always the hero.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full bg-azure" /> <span><b className="text-ink">PA monogram, metallic blue:</b> the initials of {site.legalName}.</span>
               </li>
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 rounded-full bg-gradient-to-b from-azure to-azure" /> <span><b className="text-ink">Wings, Royal Blue into Teal:</b> the supply chain that keeps it flying.</span>
+                <span className="bg-gold-metal mt-2 size-2 shrink-0 rounded-full" /> <span><b className="text-ink">Gold globe, orbit and base arc:</b> reach, and the line that ties it together.</span>
               </li>
               <li className="flex gap-3">
-                <span className="mt-2 size-2 shrink-0 rounded-full bg-gold" /> <span><b className="text-ink">Rim, Crest Gold:</b> the one place gold is a solid. Everywhere else it stays a hairline.</span>
+                <span className="mt-2 size-2 shrink-0 rounded-full bg-ink" /> <span><b className="text-ink">AEROSPACE LLC:</b> the full legal name. LLC is never dropped.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-2 size-2 shrink-0 rounded-full border border-ink/30 bg-white" /> <span><b className="text-ink">Always on white.</b> Never on colour, navy or a photograph.</span>
               </li>
             </ul>
           </div>
-          {/* construction drawing */}
-          <div className="relative rounded-3xl bg-white p-6 shadow-xl shadow-ink/5 sm:p-10">
-            <div className="relative">
-              <svg viewBox="-128 -64 256 112" className="absolute inset-0 size-full" aria-hidden>
-                {Array.from({ length: 17 }, (_, i) => (
-                  <g key={i} stroke="#020748" strokeOpacity=".07" strokeWidth=".4">
-                    <line x1={-128 + i * 16} y1="-64" x2={-128 + i * 16} y2="48" />
-                    {i < 8 && <line x1="-128" y1={-64 + i * 16} x2="128" y2={-64 + i * 16} />}
-                  </g>
-                ))}
-                <g stroke="#1474dc" strokeWidth=".6" strokeDasharray="2.4 1.8" fill="none" strokeOpacity=".55">
-                  <circle r="46" />
-                  <circle r="39.5" />
-                  <line x1="-128" y1="0" x2="128" y2="0" />
-                  <line x1="0" y1="-64" x2="0" y2="48" />
-                </g>
-                <g fontFamily="monospace" fontSize="5" fill="#6f7cae">
-                  <text x="48" y="44">r 46</text>
-                  <text x="-124" y="-4">wingspan 5.5 r</text>
-                </g>
-              </svg>
-              <Mark tone="light" className="relative w-full" />
-            </div>
-            <p className="mt-4 text-center font-mono text-xs text-ink/50">Rim r = 46 · globe r = 39.5 · five blades at 12.6 pitch · wingspan 5.5 × rim</p>
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-8 shadow-card sm:p-12">
+            <div className="bg-grid-light absolute inset-0" aria-hidden />
+            <Mark className="relative h-auto w-full" />
+            <p className="relative mt-6 text-center font-mono text-xs text-steel-2">Monogram, globe and orbit are one drawing. Never separate or rearrange them.</p>
           </div>
         </div>
 
         <div className="container-x mt-24">
-          <p className="eyebrow text-ink/50">Lockups</p>
+          <p className="eyebrow text-steel-2">Lockups</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-white p-8 sm:p-12">
-              <Logo tone="light" className="h-auto w-full max-w-md" />
-            </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-ink p-8 sm:p-12">
-              <Logo className="h-auto w-full max-w-md" />
-            </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl bg-azure p-8 text-white sm:p-12">
-              <Logo tone="mono" className="h-auto w-full max-w-md" />
-            </div>
-            <div className="grid min-h-64 place-items-center rounded-3xl border border-ink/10 bg-cloud-2 p-8 sm:p-12">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={brandAsset("purvi-logo-stacked.svg")} alt="Purvi Aerospace LLC stacked logo" className="h-auto w-full max-w-[17rem]" />
-            </div>
+            {[
+              ["Primary · stacked with tagline", <Logo key="s" layout="stacked" className="h-56 w-auto" />],
+              ["Horizontal · headers and documents", <Logo key="h" className="h-auto w-full max-w-md" />],
+              ["Stacked · no tagline", <Logo key="n" layout="stackedNoTagline" className="h-44 w-auto" />],
+              ["One colour · navy, for single-ink print", <img key="m" src={brandAsset("purvi-logo-stacked-mono-ink.svg")} alt="Purvi Aerospace LLC one-colour logo" className="h-52 w-auto" />],
+            ].map(([label, el]) => (
+              <figure key={label as string} className="flex min-h-80 flex-col rounded-3xl border border-line bg-white p-8 sm:p-10">
+                <div className="grid flex-1 place-items-center">{el}</div>
+                <figcaption className="mt-6 font-mono text-xs text-steel-2">{label}</figcaption>
+              </figure>
+            ))}
           </div>
 
           <div className="mt-16 grid gap-10 lg:grid-cols-3">
             <div>
               <h3 className="font-display text-xl font-bold">Clear space</h3>
-              <p className="mt-2 text-ink/65">Keep a margin equal to the globe&apos;s radius (⅖ of the crest height) clear on all sides.</p>
-              <div className="mt-6 grid place-items-center rounded-2xl border border-dashed border-azure/60 bg-white p-8">
-                <div className="outline-1 outline-offset-[16px] outline-dashed outline-ink/20">
-                  <Logo tone="light" className="h-10" />
+              <p className="mt-2 text-steel">Keep a margin equal to the height of the PURVI letters clear on all sides.</p>
+              <div className="mt-6 grid place-items-center rounded-2xl border border-dashed border-azure/50 bg-white p-10">
+                <div className="outline-1 outline-offset-[14px] outline-dashed outline-ink/20">
+                  <Logo className="h-10 w-auto" />
                 </div>
               </div>
             </div>
             <div>
               <h3 className="font-display text-xl font-bold">Minimum size</h3>
-              <p className="mt-2 text-ink/65">Logo: 28 px / 9 mm tall. Crest alone: 24 px / 8 mm. Below that, use the globe roundel on its own.</p>
+              <p className="mt-2 text-steel">Stacked: 80 px / 25 mm tall. Horizontal: 32 px / 10 mm. Smaller than that, use the PA monogram on its own.</p>
               <div className="mt-6 flex items-end gap-6 rounded-2xl bg-white p-8">
-                <Logo tone="light" className="h-7" />
-                <Mark tone="light" className="h-6" />
-                <Roundel className="h-5" />
+                <Logo layout="stacked" className="h-20 w-auto" />
+                <Logo className="h-8 w-auto" />
+                <Monogram className="h-6 w-auto" />
               </div>
             </div>
             <div>
               <h3 className="font-display text-xl font-bold">Don&apos;t</h3>
-              <p className="mt-2 text-ink/65">Don&apos;t rotate, recolour, stretch, outline or add effects. Never split the wings from the globe.</p>
+              <p className="mt-2 text-steel">Don&apos;t rotate, stretch, recolour, add effects or place the logo on colour. Never drop LLC.</p>
               <div className="mt-6 grid grid-cols-4 gap-2">
                 {[
-                  { s: { transform: "rotate(180deg)" }, l: "Rotate" },
-                  { s: { transform: "scaleX(1.6)" }, l: "Stretch" },
-                  { s: { filter: "hue-rotate(140deg)" }, l: "Recolour" },
-                  { s: { filter: "drop-shadow(3px 3px 2px rgba(0,0,0,.6))" }, l: "Effects" },
+                  { s: { transform: "rotate(180deg)" }, l: "Rotate", bg: "bg-white" },
+                  { s: { transform: "scaleX(1.6)" }, l: "Stretch", bg: "bg-white" },
+                  { s: { filter: "hue-rotate(140deg)" }, l: "Recolour", bg: "bg-white" },
+                  { s: {}, l: "On colour", bg: "bg-ink" },
                 ].map((x) => (
-                  <div key={x.l} className="relative grid aspect-square place-items-center rounded-xl bg-white">
+                  <div key={x.l} className={`relative grid aspect-square place-items-center rounded-xl ${x.bg}`}>
                     <span className="inline-block" style={x.s}>
-                      <Mark tone="light" className="h-8" />
+                      <Mark className="h-8 w-auto" />
                     </span>
                     <XIcon className="absolute right-1.5 top-1.5 size-4 rounded-full bg-aog p-0.5 text-white" />
-                    <span className="absolute bottom-1 font-mono text-[9px] text-ink/50">{x.l}</span>
+                    <span className={`absolute bottom-1 font-mono text-[9px] ${x.bg === "bg-ink" ? "text-white/70" : "text-steel-2"}`}>{x.l}</span>
                   </div>
                 ))}
               </div>
@@ -197,21 +177,25 @@ export default function BrandPage() {
       {/* Colour */}
       <section id="colour" className="scroll-mt-24 py-24">
         <div className="container-x">
-          <SectionHead eyebrow="02 — Colour" title="Navy and royal blue, trimmed in gold." lead="Royal Navy carries the brand and Royal Blue lifts it. Teal is the second voice; gold is trim, never a fill. Keep the accents purposeful: the action you want people to take. Green and red are status colours only, never decoration." />
-          <div className="mt-10 flex h-4 overflow-hidden rounded-full">
-            <span className="w-[55%] bg-ink-3" />
-            <span className="w-[21%] bg-cloud" />
-            <span className="w-[10%] bg-steel" />
-            <span className="w-[7%] bg-azure" />
-            <span className="w-[3%] bg-azure" />
-            <span className="w-[1%] bg-gold" />
-            <span className="w-[2%] bg-signal" />
+          <SectionHead
+            eyebrow="02 — Colour"
+            title="Navy, logo blue and gold, on white."
+            lead="White is the ground for everything. Navy carries the words, logo blue marks the action to take, and gold is trim: rules, arcs and fine accents, never large fills. Green and red are status colours only, never decoration."
+          />
+          <div className="mt-10 flex h-4 overflow-hidden rounded-full border border-line">
+            <span className="w-[60%] bg-white" />
+            <span className="w-[15%] bg-cloud-2" />
+            <span className="w-[12%] bg-ink" />
+            <span className="w-[6%] bg-azure" />
+            <span className="w-[3%] bg-steel" />
+            <span className="bg-gold-metal w-[2%]" />
+            <span className="w-[1%] bg-signal" />
             <span className="w-[1%] bg-aog" />
           </div>
-          <p className="mt-2 font-mono text-xs text-steel-2">Usage ratio: 55 / 21 / 10 / 7 / 3 / 1 / 2 / 1</p>
+          <p className="mt-2 font-mono text-xs text-steel-2">Usage ratio: white 60 / cloud 15 / navy 12 / blue 6 / slate 3 / gold 2 / status 2</p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {colours.map((c) => (
-              <div key={c.hex} className="overflow-hidden rounded-2xl border border-line bg-cloud">
+              <div key={c.hex} className="overflow-hidden rounded-2xl border border-line bg-white">
                 <div className={`flex h-40 items-end p-5 ${c.cls}`}>
                   <p className="font-display text-xl font-bold">{c.name}</p>
                 </div>
@@ -233,40 +217,41 @@ export default function BrandPage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 font-mono text-xs text-steel-2">*CMYK values are approximate. Confirm a Pantone match with your printer before first print run.</p>
+          <p className="mt-4 font-mono text-xs text-steel-2">*CMYK values are approximate. Confirm a Pantone match with your printer before first print run. The logo&apos;s blue and gold are gradients; for one-colour print use navy.</p>
         </div>
       </section>
 
       {/* Type */}
       <section id="type" className="scroll-mt-24 border-t border-line bg-cloud py-24">
         <div className="container-x">
-          <SectionHead eyebrow="03 — Typography" title="Two families and a mono." lead="The wordmark is cut from Outfit ExtraBold and supplied as outlines. Never retype it." />
+          <SectionHead eyebrow="03 — Typography" title="The logo's face, a workhorse and a mono." lead="PURVI is cut from Archivo Expanded ExtraBold and the tagline from Manrope Bold Italic, supplied as outlines. Never retype the logo." />
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl border border-line bg-ink p-8 lg:col-span-2">
-              <p className="font-mono text-xs text-azure">Display · Sora 600–700</p>
-              <p className="font-display mt-6 text-5xl font-semibold leading-none sm:text-7xl">Aa Bb 23699</p>
-              <p className="font-display mt-6 text-2xl font-bold">Keeping fleets flying.</p>
+            <div className="rounded-2xl border border-line bg-white p-8 shadow-card lg:col-span-2">
+              <p className="font-mono text-xs text-azure">Display · Archivo 700–800, semi-expanded</p>
+              <p className="font-display mt-6 text-5xl font-bold leading-none text-ink sm:text-7xl">Aa Bb 23699</p>
+              <p className="font-display mt-6 text-2xl font-bold text-ink">Keeping Fleets Flying.</p>
             </div>
-            <div className="rounded-2xl border border-line bg-ink p-8">
+            <div className="rounded-2xl border border-line bg-white p-8 shadow-card">
               <p className="font-mono text-xs text-azure">Body · Inter 400–600</p>
-              <p className="mt-6 text-4xl">Aa Bb Cc</p>
+              <p className="mt-6 text-4xl text-ink">Aa Bb Cc</p>
               <p className="mt-6 text-steel">Every lot is recorded against its manufacturer CoC, batch number and our receiving record.</p>
             </div>
-            <div className="rounded-2xl border border-line bg-ink p-8 lg:col-span-3">
+            <div className="rounded-2xl border border-line bg-white p-8 shadow-card lg:col-span-3">
               <p className="font-mono text-xs text-azure">Data · JetBrains Mono: part numbers, specs, codes</p>
-              <p className="mt-6 font-mono text-2xl sm:text-3xl">MIL-PRF-23699 · AMS-S-8802 · LOT 26-0917 · DXB→LHR</p>
+              <p className="mt-6 font-mono text-2xl text-ink sm:text-3xl">MIL-PRF-23699 · AMS-S-8802 · LOT 26-0917 · DXB→LHR</p>
             </div>
           </div>
           <p className="mt-6 text-sm text-steel">
-            Both families are free (SIL Open Font License) on Google Fonts. In Word, Outlook and email signatures use <b className="text-ink">Arial</b> as the fallback.
+            All four families are free (SIL Open Font License) on Google Fonts. In Word, Outlook and email signatures use <b className="text-ink">Arial</b> as the fallback.
           </p>
+          <GoldArc className="mx-auto mt-16 h-5 w-full max-w-3xl" />
         </div>
       </section>
 
       {/* Voice */}
       <section id="voice" className="scroll-mt-24 bg-cloud py-24 text-ink">
         <div className="container-x">
-          <SectionHead tone="light" eyebrow="04 — Voice" title="Talk like an engineer who answers the phone." lead="Specific, calm, direct. Use part numbers and specs instead of adjectives. Never overpromise. Never claim OEM authorisation you don't hold." />
+          <SectionHead eyebrow="04 — Voice" title="Talk like an engineer who answers the phone." lead="Specific, calm, direct. Use part numbers and specs instead of adjectives. Never overpromise. Never claim OEM authorisation you don't hold." />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {[
               ["We'll confirm remaining shelf life on the quote.", "World-class premium solutions for all your aviation needs!"],
@@ -274,11 +259,11 @@ export default function BrandPage() {
               ["Sourced through authorised distribution, with manufacturer CoC.", "Authorised distributor of PPG, Shell, 3M… (unless contracted)"],
               ["Not in stock. Earliest is 10 days from the manufacturer.", "We'll get back to you ASAP!"],
             ].map(([d, n]) => (
-              <div key={d} className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 rounded-2xl bg-white p-6">
-                <Check className="size-5 text-[#139a52]" />
+              <div key={d} className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 rounded-2xl border border-line bg-white p-6">
+                <Check className="size-5 text-signal" />
                 <p className="font-medium">{d}</p>
                 <XIcon className="size-5 text-aog" />
-                <p className="text-ink/45 line-through decoration-aog/40">{n}</p>
+                <p className="text-steel-2 line-through decoration-aog/40">{n}</p>
               </div>
             ))}
           </div>
@@ -302,11 +287,11 @@ export default function BrandPage() {
             </figure>
             <figure className="lg:col-span-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/opengraph-image.png?v=${L.version}`} alt="Social share image" className="w-full rounded-xl border border-line" />
+              <img src={`/opengraph-image.png?v=${M.version}`} alt="Social share image" className="w-full rounded-xl border border-line" />
               <figcaption className="mt-3 font-mono text-xs text-steel-2">Social / link-preview image · 1200 × 630</figcaption>
             </figure>
           </div>
-          <Link href="/brand/letterhead" className="group mt-10 flex items-center justify-between rounded-2xl border border-line bg-cloud p-8 transition hover:border-azure">
+          <Link href="/brand/letterhead" className="group mt-10 flex items-center justify-between rounded-2xl border border-line bg-white p-8 shadow-card transition hover:border-azure">
             <span className="flex items-center gap-5">
               <FileText className="size-8 text-azure" strokeWidth={1.4} />
               <span>
@@ -320,10 +305,9 @@ export default function BrandPage() {
       </section>
 
       {/* Signatures */}
-      <section id="signatures" className="scroll-mt-24 bg-cloud py-24 text-ink">
+      <section id="signatures" className="scroll-mt-24 border-t border-line bg-cloud py-24 text-ink">
         <div className="container-x">
           <SectionHead
-            tone="light"
             eyebrow="06 — Email signatures"
             title="Signature generator."
             lead="Fill in your details, then copy and paste into Gmail (Settings → Signature) or Outlook (Settings → Mail → Compose → Signatures). Table-based HTML that works across email clients."
@@ -338,10 +322,10 @@ export default function BrandPage() {
       <section id="downloads" className="scroll-mt-24 py-24">
         <div className="container-x">
           <SectionHead eyebrow="07 — Downloads" title="Asset library." lead="Use SVG wherever possible: websites, print, signage. Use PNG for Office documents and email." />
-          <div className="mt-12 divide-y divide-line rounded-2xl border border-line bg-cloud">
-            {downloads.map(([label, svg, png, onNavy]) => (
+          <div className="mt-12 divide-y divide-line rounded-2xl border border-line bg-white">
+            {downloads.map(([label, svg, png]) => (
               <div key={svg} className="flex flex-wrap items-center gap-4 px-4 py-4 sm:px-6">
-                <span className={`flex h-16 w-36 shrink-0 items-center justify-center rounded-xl px-3 py-2.5 sm:w-48 ${onNavy ? "border border-line bg-ink" : "bg-white"}`}>
+                <span className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-line bg-white px-3 py-2.5 sm:w-48">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={brandAsset(svg)} alt="" className="size-full object-contain" />
                 </span>
@@ -377,7 +361,7 @@ export default function BrandPage() {
           </div>
           <ul className="grid gap-2 sm:grid-cols-2 lg:col-span-7">
             {pending.map(([k, v]) => (
-              <li key={k} className="flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-sm">
+              <li key={k} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm">
                 {v ? <CircleCheck className="size-4 text-signal" /> : <CircleDashed className="size-4 text-amber" />}
                 <span className="flex-1">{k}</span>
                 <span className={`font-mono text-xs ${v ? "text-signal" : "text-amber"}`}>{v ? "Set" : "Pending"}</span>
