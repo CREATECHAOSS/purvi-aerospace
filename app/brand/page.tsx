@@ -144,7 +144,7 @@ export default function BrandPage() {
             <div>
               <h3 className="font-display text-xl font-bold">Minimum size</h3>
               <p className="mt-2 text-steel">Stacked: 80 px / 25 mm tall. Horizontal: 32 px / 10 mm. Smaller than that, use the PA monogram on its own.</p>
-              <div className="mt-6 flex items-end gap-6 rounded-2xl bg-white p-8">
+              <div className="mt-6 flex flex-wrap items-end gap-6 rounded-2xl bg-white p-8">
                 <Logo layout="stacked" className="h-20 w-auto" />
                 <Logo className="h-8 w-auto" />
                 <Monogram className="h-6 w-auto" />
