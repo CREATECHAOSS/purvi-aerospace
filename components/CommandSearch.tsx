@@ -82,15 +82,15 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-ink/70 p-4 pt-[12vh] backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-ink/35 p-4 pt-[12vh] backdrop-blur-sm" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Search catalogue"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-ink-2 text-cloud shadow-2xl shadow-black/50"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-cloud text-ink shadow-2xl shadow-ink/15"
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-5">
+        <div className="flex items-center gap-3 border-b border-line px-5">
           <Search className="size-5 text-azure" />
           <input
             ref={inputRef}
@@ -120,17 +120,17 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
             className="h-16 flex-1 bg-transparent text-lg outline-none placeholder:text-steel-2"
             aria-label="Search"
           />
-          <kbd className="hidden rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-steel sm:block">ESC</kbd>
+          <kbd className="hidden rounded border border-line-2 px-1.5 py-0.5 font-mono text-[10px] text-steel sm:block">ESC</kbd>
         </div>
         <ul className="max-h-[55vh] overflow-y-auto p-2">
           {results.map((r, i) => (
             <li key={r.href}>
               <div
                 onMouseEnter={() => setActive(i)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-3 ${i === active ? "bg-white/[0.06]" : ""}`}
+                className={`flex items-center gap-3 rounded-xl px-3 py-3 ${i === active ? "bg-cloud-2" : ""}`}
               >
                 <button onClick={() => go(r.href)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/5 text-steel">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-cloud text-steel">
                     {r.kind === "product" ? <Package className="size-4" /> : <FileText className="size-4" />}
                   </span>
                   {r.kind === "product" ? (
@@ -164,7 +164,7 @@ export function CommandSearch({ open, onClose }: { open: boolean; onClose: () =>
             <li>
               <button
                 onClick={() => go(`/contact?pn=${encodeURIComponent(q)}#rfq`)}
-                className="mt-1 w-full rounded-xl border border-dashed border-white/15 px-4 py-3 text-left text-sm text-steel hover:border-azure hover:text-cloud"
+                className="mt-1 w-full rounded-xl border border-dashed border-line-2 px-4 py-3 text-left text-sm text-steel hover:border-azure hover:text-ink"
               >
                 Can&apos;t see it? <span className="font-semibold text-azure">Quote “{q}” directly →</span> We source beyond the
                 catalogue.

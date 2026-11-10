@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <>
       <section className="relative overflow-hidden pb-16 pt-36 sm:pt-44">
-        <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" aria-hidden />
+        <div className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
           <p className="eyebrow flex items-center gap-3 text-azure">
             <span className="h-px w-8 bg-current" /> RFQ desk
@@ -59,7 +59,7 @@ export default function ContactPage() {
               },
             ].map((x) => (
               <div key={x.k} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-cloud">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-azure-soft text-azure">
                   <x.icon className="size-4" />
                 </span>
                 <div>
@@ -68,7 +68,7 @@ export default function ContactPage() {
                 </div>
               </div>
             ))}
-            <div className="rounded-2xl bg-ink p-6 text-cloud">
+            <div className="rounded-2xl border border-line bg-cloud p-6 text-ink">
               <p className="font-display text-lg font-bold">What you get back</p>
               <ul className="mt-3 space-y-1.5 text-sm text-steel">
                 <li>— Availability & lead time per line</li>

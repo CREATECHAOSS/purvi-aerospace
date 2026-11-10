@@ -19,7 +19,7 @@ export function PackPicker({ product }: { product: Product }) {
             key={p}
             onClick={() => setPack(p)}
             className={`rounded-full border px-4 py-2 text-sm transition ${
-              pack === p ? "border-azure bg-azure/10 text-cloud" : "border-white/15 text-steel hover:border-white/40"
+              pack === p ? "border-azure bg-azure/10 text-ink" : "border-line-2 text-steel hover:border-ink/30"
             }`}
             aria-pressed={pack === p}
           >
@@ -28,7 +28,7 @@ export function PackPicker({ product }: { product: Product }) {
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <div className="flex h-12 items-center rounded-full border border-white/15">
+        <div className="flex h-12 items-center rounded-full border border-line-2">
           <button className="grid size-12 place-items-center hover:text-azure" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease">
             <Minus className="size-4" />
           </button>

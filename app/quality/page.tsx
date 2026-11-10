@@ -40,7 +40,7 @@ export default function QualityPage() {
             { icon: Scale, t: "Export & sanctions", b: "Customers and destinations are screened against applicable sanctions and export-control lists before we ship." },
           ].map((x, i) => (
             <Reveal key={x.t} delay={(i % 3) * 80}>
-              <div className="brackets h-full rounded-sm border border-white/10 bg-ink-2 p-8">
+              <div className="brackets h-full rounded-sm border border-line bg-cloud p-8">
                 <x.icon className="size-7 text-azure" strokeWidth={1.5} />
                 <h2 className="font-display mt-6 text-xl font-bold">{x.t}</h2>
                 <p className="mt-3 text-steel">{x.b}</p>
@@ -65,7 +65,7 @@ export default function QualityPage() {
                 <p className="font-display mt-6 text-xl font-bold">{c.name}</p>
                 <p className="mt-1 text-sm text-ink/60">{c.scope}</p>
                 <div className="mt-auto flex items-center justify-between border-t border-ink/10 pt-4 text-xs">
-                  <span className={`rounded-full px-2.5 py-1 font-semibold ${c.status === "active" ? "bg-signal/15 text-[#137a42]" : "bg-amber/20 text-[#8a5a00]"}`}>
+                  <span className={`rounded-full px-2.5 py-1 font-semibold ${c.status === "active" ? "bg-signal/10 text-signal" : "bg-amber/10 text-amber"}`}>
                     {statusLabel[c.status] ?? c.status}
                   </span>
                   <span className="font-mono text-ink/60">
@@ -102,7 +102,7 @@ export default function QualityPage() {
             title="What arrives with your order."
             lead="If a document is missing, the shipment isn't ready. Ask for samples before your first order."
           />
-          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-ink-2">
+          <div className="divide-y divide-line rounded-2xl border border-line bg-cloud">
             {[
               ["CoC", "Manufacturer Certificate of Conformance", "Every consumable lot"],
               ["SDS", "Safety Data Sheet (GHS)", "Every chemical"],

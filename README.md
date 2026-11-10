@@ -43,7 +43,8 @@ Without a key the form still works: it opens the visitor's email client with the
 All logos are vector outlines generated from code. No font files are needed to display them.
 
 ```bash
-python scripts/make_logo.py   # SVG logos, mark, OG image, business cards → public/brand  (needs: pip install fonttools)
+node scripts/globe_land.mjs   # gold globe land outline (from world-atlas) → brand-src/concepts/v5
+py scripts/make_logo.py       # SVG logos, mark, monogram, OG image, business cards → public/brand, lib/logo*.json  (needs: pip install fonttools)
 npm run brand                 # rasterise to PNG (email logos, app icons, OG image)
 node scripts/build-land-dots.mjs  # regenerate hero-globe land dots (rarely needed)
 ```
@@ -53,11 +54,13 @@ node scripts/build-land-dots.mjs  # regenerate hero-globe land dots (rarely need
 - Email signatures (copy into Gmail/Outlook): `/brand#signatures`
 - Files: `public/brand/` (SVG), `public/brand/png/`, `public/brand/email/`
 
-Fonts: Sora (display), Inter (body) and JetBrains Mono (data), all SIL OFL via Google Fonts.
+The logo is the PA monogram with the gold globe (approved 2026-11-10; master artwork in `brand-src/logo-final/`, built by `scripts/logo_final.py`). It always sits on white, so the whole site is white.
+
+Fonts: Archivo (display, and the logo's PURVI), Inter (body), JetBrains Mono (data) and Manrope (the logo's tagline), all SIL OFL via Google Fonts.
 
 ## Landing intro (Remotion)
 
-First-time visitors get a ~5 s "Wheels up" film: night takeoff from Dubai with a cockpit HUD, a climb through the clouds, the aircraft flying the logo's ring, then a fly-through of the ring onto the page. It plays once per browser session, can be skipped (button or Esc) and is never shown to people with reduced motion turned on.
+First-time visitors get a ~5 s "Wheels up" film: night takeoff from Dubai with a cockpit HUD, a climb through the clouds into white, the logo building piece by piece, then a fly-through of the logo's orbit onto the page. It plays once per browser session, can be skipped (button or Esc) and is never shown to people with reduced motion turned on.
 
 - The film: `remotion/PurviIntro.tsx` (one composition; lays itself out for any screen size)
 - On the site: `components/Splash.tsx` → `components/intro/IntroPlayer.tsx` (`@remotion/player`, loaded only when the intro plays)

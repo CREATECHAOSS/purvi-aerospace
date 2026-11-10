@@ -45,14 +45,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="relative overflow-hidden pb-20 pt-32 sm:pt-36">
-        <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden />
+        <div className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden />
         <div className="container-x relative">
           <nav className="flex items-center gap-2 font-mono text-xs text-steel-2" aria-label="Breadcrumb">
-            <Link href="/consumables" className="inline-flex items-center gap-1.5 hover:text-cloud">
+            <Link href="/consumables" className="inline-flex items-center gap-1.5 hover:text-ink">
               <ArrowLeft className="size-3.5" /> Catalogue
             </Link>
             <span>/</span>
-            <Link href={`/consumables#${cat.id}`} className="hover:text-cloud">
+            <Link href={`/consumables#${cat.id}`} className="hover:text-ink">
               {cat.short}
             </Link>
           </nav>
@@ -67,9 +67,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <SpecChip key={s}>{s}</SpecChip>
                 ))}
               </div>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-cloud/85">{p.summary}</p>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink/85">{p.summary}</p>
 
-              <div className="mt-10 rounded-2xl border border-white/10 bg-ink-2 p-6 sm:p-8">
+              <div className="mt-10 rounded-2xl border border-line bg-cloud p-6 sm:p-8">
                 <PackPicker product={p} />
                 <p className="mt-5 text-xs text-steel-2">
                   Not the pack you need? Add it anyway and note the size. We&apos;ll quote what&apos;s available.
@@ -79,9 +79,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* Technical label */}
             <div className="lg:col-span-5">
-              <div className="brackets relative overflow-hidden rounded-sm border border-white/15 bg-cloud p-7 text-ink shadow-2xl shadow-black/40">
+              <div className="brackets relative overflow-hidden rounded-sm border border-line-2 bg-cloud p-7 text-ink shadow-2xl shadow-ink/15">
                 <div className="flex items-start justify-between">
-                  <Mark tone="light" className="h-9 w-auto" />
+                  <Mark className="h-9 w-auto" />
                   <span className="font-mono text-[10px] tracking-[0.2em] text-ink/50">{cat.code}</span>
                 </div>
                 <p className="mt-8 font-mono text-[10px] tracking-[0.2em] text-ink/50">PRODUCT</p>

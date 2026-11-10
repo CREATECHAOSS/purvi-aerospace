@@ -99,8 +99,8 @@ export function BatchPassport() {
       </ol>
 
       {/* The passport */}
-      <div className="brackets relative self-start rounded-sm bg-ink p-6 text-cloud shadow-2xl shadow-ink/30 sm:p-8">
-        <div className="flex items-start justify-between gap-6 border-b border-white/10 pb-6">
+      <div className="brackets relative self-start rounded-sm border border-line bg-white p-6 text-ink shadow-lift sm:p-8">
+        <div className="flex items-start justify-between gap-6 border-b border-line pb-6">
           <div>
             <p className="eyebrow text-azure">Lot passport</p>
             <p className="font-display mt-2 text-2xl font-bold">PR-1440 B-2</p>
@@ -108,13 +108,13 @@ export function BatchPassport() {
           </div>
           <div className="relative size-28 shrink-0">
             <svg viewBox="0 0 120 120" className="size-full -rotate-90">
-              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="8" />
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(4,22,90,.08)" strokeWidth="8" />
               <circle
                 cx="60"
                 cy="60"
                 r="52"
                 fill="none"
-                stroke="#34d27b"
+                stroke="#178049"
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray={C}
@@ -150,7 +150,7 @@ export function BatchPassport() {
           </div>
           <div className={row("storage")}>
             <dt className="text-[10px] tracking-[0.2em] text-steel-2">STORAGE</dt>
-            <dd className="text-sky-300">Cold bay · per TDS</dd>
+            <dd className="text-azure">Cold bay · per TDS</dd>
           </div>
           <div className={row("storage")}>
             <dt className="text-[10px] tracking-[0.2em] text-steel-2">ROTATION</dt>
@@ -166,11 +166,11 @@ export function BatchPassport() {
           </div>
         </dl>
 
-        <div className={`mt-6 border-t border-white/10 pt-5 ${row("docs")}`}>
+        <div className={`mt-6 border-t border-line pt-5 ${row("docs")}`}>
           <p className="text-[10px] tracking-[0.2em] text-steel-2 font-mono">DOCUMENT PACK</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {["CoC", "SDS", "TDS", "Packing list", "DGD*"].map((d) => (
-              <span key={d} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs">
+              <span key={d} className="inline-flex items-center gap-1.5 rounded-full border border-line-2 px-3 py-1 text-xs">
                 <FileCheck2 className="size-3.5 text-signal" /> {d}
               </span>
             ))}

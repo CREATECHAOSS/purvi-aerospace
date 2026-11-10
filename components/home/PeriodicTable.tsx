@@ -7,12 +7,12 @@ import { AddToRfq } from "@/components/rfq/AddToRfq";
 
 /** Family colours, used only inside this table. */
 export const FAMILY: Record<CategoryId, { color: string; label: string }> = {
-  lubricants: { color: "#f2c14e", label: "Oils & hydraulics" },
-  adhesives: { color: "#a99bff", label: "Adhesives & sealants" },
-  cleaning: { color: "#4fd1c5", label: "Cleaners & solvents" },
-  paints: { color: "#ff8fa8", label: "Paints & coatings" },
-  general: { color: "#7cb9ff", label: "MRO chemicals" },
-  shop: { color: "#c3c8de", label: "Shop consumables" },
+  lubricants: { color: "#9c6f1a", label: "Oils & hydraulics" },
+  adhesives: { color: "#5b47c2", label: "Adhesives & sealants" },
+  cleaning: { color: "#0f7c80", label: "Cleaners & solvents" },
+  paints: { color: "#b8325f", label: "Paints & coatings" },
+  general: { color: "#0e4db5", label: "MRO chemicals" },
+  shop: { color: "#5b6584", label: "Shop consumables" },
 };
 
 type Brand = { id: string; name: string; sym: string; logo?: string; h?: string; match: string[]; exclude?: string[] };
@@ -60,7 +60,7 @@ function BrandMark({ b, big = false }: { b: Brand; big?: boolean }) {
   if (b.logo)
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={`/brand/oem/${b.logo}.svg`} alt={b.name} className={`${big ? "h-14 max-w-[85%]" : `${b.h} max-w-[78%]`} w-auto object-contain`} draggable={false} />;
-  return <span className={`font-display font-semibold tracking-tight text-white ${big ? "text-4xl" : "text-[15px] sm:text-base"}`}>{b.name}</span>;
+  return <span className={`font-display font-semibold tracking-tight text-ink ${big ? "text-4xl" : "text-[15px] sm:text-base"}`}>{b.name}</span>;
 }
 
 export function PeriodicTable() {
@@ -107,10 +107,10 @@ export function PeriodicTable() {
               onFocus={() => setFam(c.id)}
               onClick={() => setFam(on ? null : c.id)}
               className={`group flex shrink-0 items-center gap-2.5 rounded-full border px-3.5 py-2 text-sm transition ${
-                on ? "border-white/40 bg-white/10 text-white" : "border-white/10 text-steel hover:text-white"
+                on ? "border-ink/25 bg-cloud-2 text-ink" : "border-line bg-white text-steel hover:text-ink"
               }`}
             >
-              <span className="size-2.5 rounded-full" style={{ background: FAMILY[c.id].color, boxShadow: `0 0 12px ${FAMILY[c.id].color}` }} />
+              <span className="size-2.5 rounded-full" style={{ background: FAMILY[c.id].color, boxShadow: `0 0 0 3px ${FAMILY[c.id].color}22` }} />
               {FAMILY[c.id].label}
               <span className="font-mono text-[11px] text-steel-2">{count}</span>
             </button>
@@ -120,10 +120,10 @@ export function PeriodicTable() {
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
         {/* Featured element */}
-        <div key={cur.id} className="zone-panel relative order-2 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0c1155] p-6 lg:order-1 lg:sticky lg:top-28 lg:min-h-[34rem] lg:self-start">
-          <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full opacity-25 blur-3xl" style={{ background: FAMILY[cur.fams[0] ?? "general"].color }} />
+        <div key={cur.id} className="zone-panel relative order-2 flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card lg:order-1 lg:sticky lg:top-28 lg:min-h-[34rem] lg:self-start">
+          <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full opacity-[0.08] blur-3xl" style={{ background: FAMILY[cur.fams[0] ?? "general"].color }} />
           <div className="flex items-start justify-between font-mono">
-            <span className="text-2xl text-white">{cur.n}</span>
+            <span className="text-2xl text-ink">{cur.n}</span>
             <span className="text-right text-xs leading-5 text-steel">
               {cur.lines.length} line{cur.lines.length === 1 ? "" : "s"}
               <br />
@@ -134,11 +134,11 @@ export function PeriodicTable() {
             <BrandMark b={cur} big />
           </div>
           <div className="flex items-baseline justify-between">
-            <p className="font-display text-xl font-semibold">{cur.name}</p>
-            <p className="font-display text-3xl font-semibold text-white/30">{cur.sym}</p>
+            <p className="font-display text-xl font-semibold text-ink">{cur.name}</p>
+            <p className="font-display text-3xl font-semibold text-ink/20">{cur.sym}</p>
           </div>
           <FamilyBars fams={cur.fams} className="mt-3" />
-          <ul className="mt-5 divide-y divide-white/10 border-t border-white/10">
+          <ul className="mt-5 divide-y divide-line border-t border-line">
             {cur.lines.slice(0, 5).map((p) => (
               <li key={p.slug} className="flex items-center gap-3 py-2.5">
                 <span className="size-1.5 shrink-0 rounded-full" style={{ background: FAMILY[p.category].color }} />
@@ -148,7 +148,7 @@ export function PeriodicTable() {
                   </span>
                   <span className="block truncate font-mono text-[10px] text-steel-2">{p.specs.join(" · ")}</span>
                 </Link>
-                <AddToRfq product={p} variant="icon" className="size-8 text-cloud" />
+                <AddToRfq product={p} variant="icon" className="size-8 text-ink" />
               </li>
             ))}
           </ul>
@@ -169,14 +169,14 @@ export function PeriodicTable() {
                 onClick={() => pick(i)}
                 aria-label={`${b.name}: ${b.lines.length} lines`}
                 aria-pressed={on}
-                className={`group relative flex aspect-[4/5] flex-col rounded-xl border bg-[#0c1155] p-2.5 text-left transition duration-300 ${
-                  on ? "-translate-y-1 border-white/50" : "border-white/10 hover:-translate-y-1 hover:border-white/30"
-                } ${dim ? "opacity-20" : "opacity-100"}`}
-                style={on ? { boxShadow: `0 18px 40px -18px ${glow}, inset 0 0 0 1px ${glow}55` } : undefined}
+                className={`group relative flex aspect-[4/5] flex-col rounded-xl border bg-white p-2.5 text-left transition duration-300 ${
+                  on ? "-translate-y-1 border-ink/25" : "border-line hover:-translate-y-1 hover:border-line-2 hover:shadow-card"
+                } ${dim ? "opacity-25" : "opacity-100"}`}
+                style={on ? { boxShadow: `0 18px 36px -20px ${glow}aa, inset 0 0 0 1px ${glow}66` } : undefined}
               >
                 <span className="flex justify-between font-mono text-[10px] leading-none text-steel">
                   <span>{b.n}</span>
-                  <span className="text-white/45">{b.sym}</span>
+                  <span className="text-ink/40">{b.sym}</span>
                 </span>
                 <span className="grid flex-1 place-items-center">
                   <BrandMark b={b} />
@@ -187,10 +187,10 @@ export function PeriodicTable() {
           })}
           <Link
             href="/consumables"
-            className="col-span-full flex items-center justify-between rounded-xl border border-dashed border-white/15 px-5 py-4 text-sm text-steel transition hover:border-azure hover:text-white"
+            className="col-span-full flex items-center justify-between rounded-xl border border-dashed border-line-2 px-5 py-4 text-sm text-steel transition hover:border-azure hover:text-ink"
           >
             <span>
-              <span className="font-display text-base font-semibold text-white">{products.length} listed lines</span> · many more brands and part numbers on request
+              <span className="font-display text-base font-semibold text-ink">{products.length} listed lines</span> · many more brands and part numbers on request
             </span>
             <ArrowUpRight className="size-4" />
           </Link>

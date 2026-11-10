@@ -9,7 +9,7 @@ export function HeroSearch() {
     <div>
       <button
         onClick={() => openSearch()}
-        className="group flex w-full max-w-xl items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pl-5 pr-2 text-left backdrop-blur transition hover:border-azure/60 hover:bg-white/[0.07]"
+        className="group flex w-full max-w-xl items-center gap-3 rounded-full border border-line-2 bg-cloud py-2 pl-5 pr-2 text-left backdrop-blur transition hover:border-azure/60 hover:bg-cloud-2"
       >
         <Search className="size-5 text-azure" />
         <span className="flex-1 truncate text-steel">Search P/N, spec or product…</span>
@@ -18,7 +18,7 @@ export function HeroSearch() {
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-steel-2">
         Try
         {tries.map((t) => (
-          <button key={t} onClick={() => openSearch(t)} className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-steel transition hover:border-azure hover:text-cloud">
+          <button key={t} onClick={() => openSearch(t)} className="rounded-full border border-line px-2.5 py-1 font-mono text-steel transition hover:border-azure hover:text-ink">
             {t}
           </button>
         ))}

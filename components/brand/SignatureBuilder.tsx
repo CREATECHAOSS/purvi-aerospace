@@ -58,7 +58,7 @@ export function SignatureBuilder() {
             <button
               key={v}
               onClick={() => setD((x) => ({ ...x, variant: v }))}
-              className={`flex-1 rounded-full px-4 py-2 text-sm font-medium capitalize transition ${d.variant === v ? "bg-ink text-cloud" : "text-ink/60 hover:text-ink"}`}
+              className={`flex-1 rounded-full px-4 py-2 text-sm font-medium capitalize transition ${d.variant === v ? "bg-ink text-white" : "text-ink/60 hover:text-ink"}`}
             >
               {v === "aog" ? "AOG desk" : v}
             </button>
@@ -96,7 +96,7 @@ export function SignatureBuilder() {
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button onClick={copyRich} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-cloud hover:bg-ink-3">
+          <button onClick={copyRich} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink-2">
             {copied === "rich" ? <Check className="size-4" /> : <Copy className="size-4" />} Copy signature
           </button>
           <button

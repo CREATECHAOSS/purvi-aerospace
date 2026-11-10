@@ -1,41 +1,35 @@
-import L from "@/lib/logo-paths.json";
+import { Monogram } from "./Logo";
 
 /**
- * The brand loader: the logo's aircraft flying laps around its flight-path ring,
- * trailing a contrail. Pure SVG + CSS, so it works before JS hydrates.
+ * The brand loader: the logo's PA monogram with a gold orbit sweeping round it.
+ * Pure SVG + CSS, so it works before JS hydrates.
  */
 export function OrbitLoader({
   className = "size-40",
-  plane = "#ffffff",
-  ring = "#3b92f5",
   speed = 1.6,
   label = "Loading",
 }: {
   className?: string;
-  plane?: string;
-  ring?: string;
   speed?: number;
   label?: string;
 }) {
-  const gid = `orbit-trail-${ring.replace(/[^a-z0-9]/gi, "")}`;
   return (
-    <svg viewBox="0 0 120 120" className={className} role="img" aria-label={label}>
-      <defs>
-        <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="38" y1="96" x2="60" y2="18">
-          <stop offset="0" stopColor={ring} stopOpacity="0" />
-          <stop offset="1" stopColor={ring} />
-        </linearGradient>
-      </defs>
-      {/* track */}
-      <circle cx="60" cy="60" r="42" fill="none" stroke={ring} strokeOpacity=".16" strokeWidth="4" />
-      <g className="orbit-spin" style={{ animationDuration: `${speed}s` }}>
-        {/* contrail: 150° arc ending at the aircraft (top of the circle) */}
-        <path d="M39 96.37A42 42 0 0 1 60 18" fill="none" stroke={`url(#${gid})`} strokeWidth="6" strokeLinecap="round" />
-        {/* aircraft at 12 o'clock, heading clockwise */}
-        <g transform="translate(60 18) rotate(90) scale(.5) translate(-32 -31)">
-          <path d={L.plane} fill={plane} stroke={plane} strokeWidth="2" strokeLinejoin="round" />
+    <div className={`relative ${className}`} role="img" aria-label={label}>
+      <svg viewBox="0 0 120 120" className="absolute inset-0 size-full" aria-hidden>
+        <defs>
+          <linearGradient id="orbit-gold" gradientUnits="userSpaceOnUse" x1="20" y1="100" x2="60" y2="8">
+            <stop offset="0" stopColor="#D2A84A" stopOpacity="0" />
+            <stop offset=".6" stopColor="#9C6F1A" />
+            <stop offset="1" stopColor="#D2A84A" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#04165A" strokeOpacity=".08" strokeWidth="2.5" />
+        <g className="orbit-spin" style={{ animationDuration: `${speed}s` }}>
+          <path d="M23.23 96.77A52 52 0 0 1 60 8" fill="none" stroke="url(#orbit-gold)" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="60" cy="8" r="3.6" fill="#9C6F1A" />
         </g>
-      </g>
-    </svg>
+      </svg>
+      <Monogram className="absolute left-1/2 top-1/2 w-[56%] -translate-x-1/2 -translate-y-1/2" />
+    </div>
   );
 }

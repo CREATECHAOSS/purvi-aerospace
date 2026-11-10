@@ -29,7 +29,7 @@ export function AddToRfq({
         onClick={onClick}
         aria-label={`Add ${product.name} to RFQ`}
         className={`grid size-9 shrink-0 place-items-center rounded-full border transition ${
-          inBasket ? "border-signal bg-signal text-ink" : "border-current/20 hover:border-azure hover:bg-azure hover:text-white"
+          inBasket ? "border-signal bg-signal text-white" : "border-current/20 hover:border-azure hover:bg-azure hover:text-white"
         } ${className}`}
       >
         {inBasket ? <Check className="size-4" strokeWidth={3} /> : <Plus className="size-4" />}

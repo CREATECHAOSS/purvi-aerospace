@@ -30,7 +30,7 @@ export function RfqDrawer() {
         {toast && (
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-3 rounded-full border border-white/10 bg-ink-3/95 py-2 pl-2 pr-5 text-sm text-cloud shadow-2xl shadow-black/40 backdrop-blur"
+            className="flex items-center gap-3 rounded-full border border-line bg-white py-2 pl-2 pr-5 text-sm text-ink shadow-2xl shadow-ink/15 backdrop-blur"
           >
             <span className="grid size-7 place-items-center rounded-full bg-signal text-ink">
               <Check className="size-4" strokeWidth={3} />
@@ -42,7 +42,7 @@ export function RfqDrawer() {
       </div>
 
       <div
-        className={`fixed inset-0 z-[80] bg-ink/60 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[80] bg-ink/35 backdrop-blur-sm transition-opacity duration-300 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setOpen(false)}
@@ -52,18 +52,18 @@ export function RfqDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Request for quote basket"
-        className={`fixed inset-y-0 right-0 z-[90] flex w-full max-w-md flex-col border-l border-white/10 bg-ink-2 text-cloud shadow-2xl transition-transform duration-500 ease-out-expo ${
+        className={`fixed inset-y-0 right-0 z-[90] flex w-full max-w-md flex-col border-l border-line bg-cloud text-ink shadow-2xl transition-transform duration-500 ease-out-expo ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <header className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <header className="flex items-center justify-between border-b border-line px-6 py-5">
           <div>
             <p className="eyebrow text-azure">RFQ basket</p>
             <h2 className="font-display mt-1 text-xl font-bold">
               {lines.length} line{lines.length === 1 ? "" : "s"}
             </h2>
           </div>
-          <button onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-white/5" aria-label="Close">
+          <button onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-cloud" aria-label="Close">
             <X className="size-5" />
           </button>
         </header>
@@ -85,7 +85,7 @@ export function RfqDrawer() {
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-white/10">
+            <ul className="divide-y divide-line">
               {lines.map((l) => (
                 <li key={l.id} className="py-4">
                   <div className="flex items-start justify-between gap-3">
@@ -98,7 +98,7 @@ export function RfqDrawer() {
                     </button>
                   </div>
                   <div className="mt-3 flex items-center gap-3">
-                    <div className="flex items-center rounded-full border border-white/15">
+                    <div className="flex items-center rounded-full border border-line-2">
                       <button
                         className="grid size-8 place-items-center hover:text-azure"
                         onClick={() => update(l.id, { qty: Math.max(1, l.qty - 1) })}
@@ -124,7 +124,7 @@ export function RfqDrawer() {
                     <input
                       value={l.unit}
                       onChange={(e) => update(l.id, { unit: e.target.value })}
-                      className="min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-3 py-1.5 text-xs outline-none focus:border-azure"
+                      className="min-w-0 flex-1 rounded-full border border-line-2 bg-transparent px-3 py-1.5 text-xs outline-none focus:border-azure"
                       aria-label="Unit / pack size"
                       placeholder="Unit / pack size"
                     />
@@ -136,7 +136,7 @@ export function RfqDrawer() {
         </div>
 
         {lines.length > 0 && (
-          <footer className="border-t border-white/10 p-6">
+          <footer className="border-t border-line p-6">
             <Link
               href="/contact#rfq"
               onClick={() => setOpen(false)}
@@ -145,7 +145,7 @@ export function RfqDrawer() {
               Continue to request
               <ArrowRight className="size-5 transition group-hover:translate-x-1" />
             </Link>
-            <button onClick={clear} className="mt-3 w-full text-center text-xs text-steel hover:text-cloud">
+            <button onClick={clear} className="mt-3 w-full text-center text-xs text-steel hover:text-ink">
               Clear basket
             </button>
           </footer>

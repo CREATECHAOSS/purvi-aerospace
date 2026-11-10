@@ -10,12 +10,12 @@ function Flags({ p }: { p: Product }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {p.dg && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#ffe9e0] px-2 py-0.5 text-[11px] font-medium text-azure-3" title="Typically shipped as dangerous goods">
+        <span className="inline-flex items-center gap-1 rounded-full bg-aog/[0.08] px-2 py-0.5 text-[11px] font-medium text-aog-ink" title="Typically shipped as dangerous goods">
           <Flame className="size-3" /> DG
         </span>
       )}
       {p.shelfLife && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#fff4d9] px-2 py-0.5 text-[11px] font-medium text-[#9a6400]" title="Shelf-life controlled">
+        <span className="inline-flex items-center gap-1 rounded-full bg-cloud-2 px-2 py-0.5 text-[11px] font-medium text-gold-ink" title="Shelf-life controlled">
           <Hourglass className="size-3" /> Shelf-life
         </span>
       )}
@@ -109,7 +109,7 @@ export function Catalog() {
                 key={c.id}
                 onClick={() => setCat(c.id)}
                 className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
-                  cat === c.id ? "bg-ink text-cloud" : "text-ink/65 hover:bg-ink/5 hover:text-ink"
+                  cat === c.id ? "bg-ink text-white" : "text-ink/65 hover:bg-ink/5 hover:text-ink"
                 }`}
               >
                 {c.short}
@@ -158,7 +158,7 @@ export function Catalog() {
                 </p>
                 <Link
                   href={`/contact?pn=${encodeURIComponent(q)}#rfq`}
-                  className="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cloud hover:bg-ink-3"
+                  className="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-ink-2"
                 >
                   Quote “{q || "my part"}” →
                 </Link>
