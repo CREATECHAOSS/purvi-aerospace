@@ -80,14 +80,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="relative overflow-hidden bg-[linear-gradient(160deg,#0e4db5_0%,#0a3a8c_45%,#04165a_100%)] py-20 text-white sm:py-24">
         <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow text-azure">{site.legalName}</p>
-            <h2 className="font-display mt-4 text-3xl font-bold sm:text-5xl">Let&apos;s talk consumables.</h2>
+            <p className="eyebrow text-gold-2">{site.legalName}</p>
+            <h2 className="font-display mt-4 text-3xl font-bold text-white sm:text-5xl">Let&apos;s talk consumables.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Cta href="/contact">Request a quote</Cta>
+            <Cta href="/contact" variant="white" className="text-azure">Request a quote</Cta>
             <Cta href={`mailto:${site.email.info}`} variant="ghost">
               {site.email.info}
             </Cta>

@@ -26,38 +26,38 @@ export default function AogPage() {
   );
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-white pb-24 pt-36 sm:pt-44">
-        <div className="hazard-stripes absolute inset-x-0 top-[4.5rem] h-1.5 opacity-70" aria-hidden />
-        <div className="absolute -right-32 top-20 size-[40rem] rounded-full bg-aog/[0.05] blur-[160px]" aria-hidden />
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#d92d2d_0%,#b42222_55%,#8f1a1a_100%)] pb-24 pt-36 text-white sm:pt-44">
+        <div className="hazard-stripes-white absolute inset-x-0 top-[4.5rem] h-1.5 opacity-50" aria-hidden />
+        <div className="absolute -right-32 top-20 size-[40rem] rounded-full bg-white/10 blur-[160px]" aria-hidden />
         <div className="container-x relative grid gap-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-3 text-aog-ink">
-              <span className="size-2 animate-pulse-dot rounded-full bg-aog text-aog" />
+            <p className="eyebrow flex items-center gap-3 text-white/85">
+              <span className="size-2 animate-pulse-dot rounded-full bg-white text-white" />
               AOG desk · 24/7
             </p>
-            <h1 className="font-display mt-6 text-5xl font-bold leading-[0.92] tracking-tight text-ink sm:text-7xl lg:text-8xl">
+            <h1 className="font-display mt-6 text-5xl font-bold leading-[0.92] tracking-tight text-white sm:text-7xl lg:text-8xl">
               Aircraft
               <br />
               on ground?
               <br />
-              <span className="text-aog">We move now.</span>
+              <span className="text-white/75">We move now.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg text-steel">
+            <p className="mt-8 max-w-xl text-lg text-white/85">
               Every hour on the ground costs money. AOG requests skip the queue and get priority sourcing, trace review and next-flight-out logistics,
               for chemicals, consumables and spares alike.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Cta href={`mailto:${site.email.aog}?subject=${subject}&body=${body}`} variant="aog">
+              <Cta href={`mailto:${site.email.aog}?subject=${subject}&body=${body}`} variant="white" className="text-aog-ink">
                 Email the AOG desk
               </Cta>
-              <Cta href="/contact?aog=1#rfq" variant="ghost" className="text-aog-ink">
+              <Cta href="/contact?aog=1#rfq" variant="ghost" className="text-white">
                 AOG RFQ form
               </Cta>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-aog/20 bg-white p-7 shadow-card">
+            <div className="rounded-2xl bg-white p-7 text-ink shadow-[0_24px_48px_-24px_rgb(60_0_0/0.6)]">
               <div className="flex items-center gap-2 text-aog-ink">
                 <Siren className="size-4" />
                 <p className="eyebrow">Duty desk</p>

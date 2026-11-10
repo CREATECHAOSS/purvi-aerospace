@@ -70,13 +70,13 @@ export default function Home() {
       </section>
 
       {/* ───────── SPEC MARQUEE ───────── */}
-      <section className="border-y border-line bg-cloud py-5" aria-label="Specifications we supply against">
+      <section className="bg-ink py-5" aria-label="Specifications we supply against">
         <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex shrink-0 animate-marquee gap-10 pr-10 font-mono text-sm text-steel">
+          <div className="flex shrink-0 animate-marquee gap-10 pr-10 font-mono text-sm text-white/75">
             {[...allSpecs, ...allSpecs].map((s, i) => (
               <span key={i} className="flex items-center gap-10 whitespace-nowrap">
                 {s}
-                <span className="text-azure">✦</span>
+                <span className="text-gold-2">✦</span>
               </span>
             ))}
           </div>
@@ -105,8 +105,8 @@ export default function Home() {
       </section>
 
       {/* ───────── AIRCRAFT EXPLORER ───────── */}
-      <section className="relative overflow-hidden py-24 sm:py-32">
-        <div className="absolute left-1/4 top-1/3 size-[36rem] rounded-full bg-azure/[0.05] blur-[140px]" aria-hidden />
+      <section className="relative overflow-hidden bg-azure-soft py-24 sm:py-32">
+        <div className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden />
         <div className="container-x relative">
           <SectionHead
             eyebrow="Nose to tail"
@@ -120,7 +120,7 @@ export default function Home() {
       </section>
 
       {/* ───────── BATCH PASSPORT ───────── */}
-      <section className="relative overflow-hidden bg-cloud py-24 text-ink sm:py-32">
+      <section className="relative overflow-hidden bg-white py-24 text-ink sm:py-32">
         <div className="bg-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
         <div className="container-x relative">
           <SectionHead
@@ -167,16 +167,19 @@ export default function Home() {
       </section>
 
       {/* ───────── SPARES ───────── */}
-      <section className="relative overflow-hidden border-t border-line bg-cloud py-24 sm:py-32">
-        <div className="container-x grid gap-16 lg:grid-cols-2 lg:items-center">
+      <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+        <div className="bg-gold-metal absolute inset-x-0 top-0 h-[3px]" aria-hidden />
+        <div className="absolute -right-40 -top-40 size-[36rem] rounded-full bg-azure/30 blur-[140px]" aria-hidden />
+        <div className="container-x relative grid gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHead
+              tone="dark"
               eyebrow="Also from the desk"
               title={<>Spares, rotables & expendables.</>}
               lead="When consumables customers need hardware too, we source it through vetted supplier pools: rotables, LRUs, standard parts and kitted expendables, with airworthiness documentation."
             />
             <div className="mt-10">
-              <Cta href="/spares" variant="ghost">
+              <Cta href="/spares" variant="white">
                 Spares capability
               </Cta>
             </div>
@@ -189,9 +192,9 @@ export default function Home() {
               ["Engines", "CFM56 · LEAP · V2500 · PW100"],
             ].map(([a, b], i) => (
               <Reveal key={a} delay={i * 80}>
-                <div className="group h-full rounded-2xl border border-line bg-white p-6 shadow-card transition hover:border-azure/40 hover:shadow-lift">
-                  <p className="font-display text-xl font-bold">{a}</p>
-                  <p className="mt-2 font-mono text-xs leading-relaxed text-steel">{b}</p>
+                <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.06] p-6 transition hover:border-gold-2/60 hover:bg-white/10">
+                  <p className="font-display text-xl font-bold text-white">{a}</p>
+                  <p className="mt-2 font-mono text-xs leading-relaxed text-white/65">{b}</p>
                 </div>
               </Reveal>
             ))}
@@ -200,33 +203,33 @@ export default function Home() {
       </section>
 
       {/* ───────── AOG ───────── */}
-      <section className="relative overflow-hidden border-t border-line bg-white py-24 sm:py-28">
-        <div className="hazard-stripes absolute inset-x-0 top-0 h-2 opacity-80" aria-hidden />
-        <div className="absolute -left-20 top-1/2 size-[30rem] -translate-y-1/2 rounded-full bg-aog/[0.05] blur-[140px]" aria-hidden />
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#d92d2d_0%,#b42222_55%,#8f1a1a_100%)] py-24 text-white sm:py-28">
+        <div className="hazard-stripes-white absolute inset-x-0 top-0 h-2 opacity-60" aria-hidden />
+        <div className="absolute -left-20 top-1/2 size-[30rem] -translate-y-1/2 rounded-full bg-white/10 blur-[140px]" aria-hidden />
         <div className="container-x relative grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-3 text-aog-ink">
+            <p className="eyebrow flex items-center gap-3 text-white/85">
               <Siren className="size-4" /> Aircraft on ground
             </p>
-            <h2 className="font-display mt-5 text-4xl font-bold leading-[0.98] text-ink sm:text-6xl">
+            <h2 className="font-display mt-5 text-4xl font-bold leading-[0.98] text-white sm:text-6xl">
               Grounded? <br />
-              <span className="text-aog">We move now.</span>
+              <span className="text-white/80">We move now.</span>
             </h2>
-            <p className="mt-6 max-w-xl text-lg text-steel">
+            <p className="mt-6 max-w-xl text-lg text-white/85">
               Mark any request AOG and it goes to the front of the queue: stock checks across our network, trace review, and next-flight-out routing.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Cta href="/aog" variant="aog">
+              <Cta href="/aog" variant="white" className="text-aog-ink">
                 Open the AOG desk
               </Cta>
-              <Cta href={`mailto:${site.email.aog}?subject=AOG%20—%20`} variant="ghost" className="text-aog-ink">
+              <Cta href={`mailto:${site.email.aog}?subject=AOG%20—%20`} variant="ghost" className="text-white">
                 {site.email.aog}
               </Cta>
             </div>
           </div>
           <div className="lg:col-span-5">
-            <AogRadar className="mx-auto mb-8 w-full max-w-sm" />
-            <div className="rounded-2xl border border-aog/20 bg-white p-7 shadow-card">
+            <AogRadar tone="red" className="mx-auto mb-8 w-full max-w-sm" />
+            <div className="rounded-2xl bg-white p-7 shadow-[0_24px_48px_-24px_rgb(60_0_0/0.6)]">
               <div className="flex items-center justify-between">
                 <p className="eyebrow text-aog-ink">Desk time</p>
                 <Timer className="size-4 text-aog-ink" />
@@ -244,19 +247,20 @@ export default function Home() {
       </section>
 
       {/* ───────── FINAL CTA ───────── */}
-      <section className="relative overflow-hidden border-t border-line bg-cloud pb-28 pt-24 text-ink sm:pb-36 sm:pt-32">
+      <section className="relative overflow-hidden bg-[linear-gradient(160deg,#0e4db5_0%,#0a3a8c_45%,#04165a_100%)] pb-28 pt-24 text-white sm:pb-36 sm:pt-32">
+        <div className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden />
         <GoldArc className="absolute inset-x-0 bottom-8 mx-auto h-6 w-[min(72rem,92%)]" />
         <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:items-end">
           <h2 className="font-display text-4xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:col-span-8">
             Send us the list. <br />
-            <span className="text-azure">We&apos;ll send back answers.</span>
+            <span className="text-gold-2">We&apos;ll send back answers.</span>
           </h2>
           <div className="lg:col-span-4">
-            <p className="text-lg text-steel">
+            <p className="text-lg text-white/80">
               Part numbers, specs or product names, in any format. You get availability, remaining shelf life, documentation and pricing back, usually within a day.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Cta href="/contact">
+              <Cta href="/contact" variant="white" className="text-azure">
                 Start an RFQ
               </Cta>
               <Cta href={`mailto:${site.email.rfq}`} variant="ghost">

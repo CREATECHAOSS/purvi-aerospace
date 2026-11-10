@@ -152,6 +152,9 @@
     linear-gradient(to bottom, rgb(4 22 90 / 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
+@utility hazard-stripes-white {
+  background-image: repeating-linear-gradient(-45deg, #ffffff 0 10px, transparent 10px 20px);
+}
 @utility hazard-stripes {
   background-image: repeating-linear-gradient(-45deg, var(--color-aog) 0 10px, transparent 10px 20px);
 }

@@ -10,7 +10,7 @@ export function Cta({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "ghost" | "dark" | "aog";
+  variant?: "primary" | "ghost" | "dark" | "aog" | "white";
   className?: string;
 }) {
   const styles = {
@@ -18,6 +18,8 @@ export function Cta({
     ghost: "border border-current/25 hover:border-current/60",
     dark: "bg-ink text-white hover:bg-ink-2",
     aog: "bg-aog text-white hover:bg-aog-ink",
+    // on a coloured band: a white pill; set the text colour to the band's with className
+    white: "bg-white text-ink shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)] hover:bg-cloud",
   }[variant];
   const external = href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("http");
   const Icon = external ? ArrowUpRight : ArrowRight;
@@ -37,26 +39,27 @@ export function SectionHead({
   title,
   lead,
   align = "left",
+  tone = "light",
   className = "",
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
-  /** @deprecated the site is all white now; kept so existing call sites compile */
+  /** "light" on white (default); "dark" on a navy, blue or red band */
   tone?: "dark" | "light";
   align?: "left" | "center";
   className?: string;
 }) {
   return (
     <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
-      <p className={`eyebrow flex items-center gap-3 ${align === "center" ? "justify-center" : ""} text-azure`}>
+      <p className={`eyebrow flex items-center gap-3 ${align === "center" ? "justify-center" : ""} ${tone === "dark" ? "text-gold-2" : "text-azure"}`}>
         <span className="bg-gold-metal h-0.5 w-8" />
         {eyebrow}
       </p>
-      <h2 className={`font-display mt-5 text-3xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl`}>
+      <h2 className={`font-display mt-5 text-3xl font-bold leading-[1.05] tracking-tight ${tone === "dark" ? "text-white" : "text-ink"} sm:text-5xl`}>
         {title}
       </h2>
-      {lead && <p className={`mt-5 text-lg leading-relaxed text-steel`}>{lead}</p>}
+      {lead && <p className={`mt-5 text-lg leading-relaxed ${tone === "dark" ? "text-white/75" : "text-steel"}`}>{lead}</p>}
     </div>
   );
 }

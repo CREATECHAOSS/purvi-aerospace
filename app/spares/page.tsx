@@ -84,18 +84,19 @@ export default function SparesPage() {
         </div>
       </section>
 
-      <section className="bg-cloud py-24 text-ink">
+      <section className="relative bg-ink py-24 text-white">
+        <div className="bg-gold-metal absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead tone="light" eyebrow="Condition codes" title="Know what you're buying." lead="Every quote states condition and certification up front." />
+            <SectionHead tone="dark" eyebrow="Condition codes" title="Know what you're buying." lead="Every quote states condition and certification up front." />
           </div>
           <div className="lg:col-span-8">
-            <div className="border-t-2 border-ink">
+            <div className="border-t-2 border-gold-2">
               {conditions.map(([code, name, desc]) => (
-                <div key={code} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 border-b border-ink/10 py-5 sm:grid-cols-[5rem_12rem_1fr]">
-                  <span className="font-display text-3xl font-bold text-azure-3">{code}</span>
+                <div key={code} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 border-b border-white/10 py-5 sm:grid-cols-[5rem_12rem_1fr]">
+                  <span className="font-display text-3xl font-bold text-gold-2">{code}</span>
                   <span className="font-semibold">{name}</span>
-                  <span className="col-span-2 text-ink/60 sm:col-span-1">{desc}</span>
+                  <span className="col-span-2 text-white/65 sm:col-span-1">{desc}</span>
                 </div>
               ))}
             </div>
@@ -140,14 +141,14 @@ export default function SparesPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-cloud py-20">
+      <section className="relative overflow-hidden bg-[linear-gradient(160deg,#0e4db5_0%,#0a3a8c_45%,#04165a_100%)] py-20 text-white">
         <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <h2 className="font-display text-3xl font-bold sm:text-4xl">Need a part sourced?</h2>
-            <p className="mt-3 max-w-xl text-steel">Send the P/N, alternate P/N, condition and certification you need. Every line is checked for accuracy and trace.</p>
+            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">Need a part sourced?</h2>
+            <p className="mt-3 max-w-xl text-white/80">Send the P/N, alternate P/N, condition and certification you need. Every line is checked for accuracy and trace.</p>
           </div>
           <div className="flex gap-3">
-            <Cta href="/contact">Submit RFQ</Cta>
+            <Cta href="/contact" variant="white" className="text-azure">Submit RFQ</Cta>
             <Cta href="/contact" variant="ghost">
               <Wrench className="size-4" /> Kitting enquiry
             </Cta>
