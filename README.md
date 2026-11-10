@@ -60,7 +60,7 @@ Fonts: Archivo (display, and the logo's PURVI), Inter (body), JetBrains Mono (da
 
 ## Landing intro (Remotion)
 
-First-time visitors get a ~5 s "Wheels up" film: night takeoff from Dubai with a cockpit HUD, a climb through the clouds into white, the logo building piece by piece, then a fly-through of the logo's orbit onto the page. It plays once per browser session, can be skipped (button or Esc) and is never shown to people with reduced motion turned on.
+First-time visitors get a ~5 s "From the hub" film on white: a gold dotted globe turns to the UAE and flights launch to cities across Europe, Africa and Asia, then the globe settles into the logo, the logo builds piece by piece and the view flies through its orbit onto the page. It plays once per browser session, can be skipped (button or Esc) and is never shown to people with reduced motion turned on.
 
 - The film: `remotion/PurviIntro.tsx` (one composition; lays itself out for any screen size)
 - On the site: `components/Splash.tsx` → `components/intro/IntroPlayer.tsx` (`@remotion/player`, loaded only when the intro plays)

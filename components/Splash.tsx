@@ -8,8 +8,8 @@ const KEY = "purvi.intro.v3";
 type Phase = "cover" | "playing" | "portal" | "leaving" | "done";
 
 /**
- * First-visit intro: the "Wheels up" Remotion film (remotion/PurviIntro.tsx), which ends by flying
- * through the logo's ring onto the page.
+ * First-visit intro: the "From the hub" Remotion film (remotion/PurviIntro.tsx): a gold globe with
+ * flights out of the UAE settles into the logo, which then flies through its orbit onto the page.
  *
  * The cover is server-rendered so it hides the page from the first paint. The Remotion runtime is
  * fetched only when the intro actually plays. Fallbacks:
