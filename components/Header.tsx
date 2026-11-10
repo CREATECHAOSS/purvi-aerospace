@@ -28,7 +28,8 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled || menu ? "border-b border-line bg-white/90 shadow-[0_8px_24px_-18px_rgb(4_22_90/0.35)] backdrop-blur-xl" : "border-b border-transparent bg-white/0"
+          // Always solid white: the logo only ever sits on white, even over the red AOG hero.
+          scrolled || menu ? "border-b border-line bg-white shadow-[0_8px_24px_-18px_rgb(4_22_90/0.35)]" : "border-b border-line/60 bg-white"
         }`}
       >
         <div className="container-x flex h-[4.5rem] items-center gap-3 sm:gap-6">

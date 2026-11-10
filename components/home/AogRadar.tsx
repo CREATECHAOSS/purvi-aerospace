@@ -12,10 +12,15 @@ const BLIPS = [
 ];
 const PERIOD = 4; // seconds per revolution
 
-export function AogRadar({ className = "" }: { className?: string }) {
+/** `navy` for white pages; `red` sits on the red AOG band (a deep crimson scope). */
+export function AogRadar({ className = "", tone = "navy" }: { className?: string; tone?: "navy" | "red" }) {
+  const scope =
+    tone === "red"
+      ? "border-white/30 bg-[radial-gradient(circle,#6a1010_0%,#2e0505_74%)] shadow-[0_24px_60px_-20px_rgba(40,0,0,.7),inset_0_0_40px_rgba(0,0,0,.7)]"
+      : "border-aog/40 bg-[radial-gradient(circle,#0a2370_0%,#03114a_72%)] shadow-[0_0_60px_rgba(255,59,59,.15),inset_0_0_40px_rgba(0,0,0,.8)]";
   return (
     <div className={`relative aspect-square ${className}`} aria-hidden>
-      <div className="absolute inset-0 overflow-hidden rounded-full border border-aog/40 bg-[radial-gradient(circle,#0a2370_0%,#03114a_72%)] shadow-[0_0_60px_rgba(255,59,59,.15),inset_0_0_40px_rgba(0,0,0,.8)]">
+      <div className={`absolute inset-0 overflow-hidden rounded-full border ${scope}`}>
         {/* range rings + crosshair */}
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
           {[16, 32, 48].map((r) => (

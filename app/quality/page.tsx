@@ -95,14 +95,16 @@ export default function QualityPage() {
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="relative bg-ink py-24 text-white">
+        <div className="bg-gold-metal absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <SectionHead
+            tone="dark"
             eyebrow="Documentation"
             title="What arrives with your order."
             lead="If a document is missing, the shipment isn't ready. Ask for samples before your first order."
           />
-          <div className="divide-y divide-line rounded-2xl border border-line bg-cloud">
+          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.05]">
             {[
               ["CoC", "Manufacturer Certificate of Conformance", "Every consumable lot"],
               ["SDS", "Safety Data Sheet (GHS)", "Every chemical"],
@@ -112,9 +114,9 @@ export default function QualityPage() {
               ["C/O", "Certificate of Origin", "On request"],
             ].map(([code, name, when]) => (
               <div key={code} className="grid grid-cols-[6.5rem_1fr] gap-4 px-6 py-4 sm:grid-cols-[7rem_1fr_auto]">
-                <span className="font-mono text-sm text-azure">{code}</span>
-                <span>{name}</span>
-                <span className="col-start-2 text-sm text-steel-2 sm:col-start-auto">{when}</span>
+                <span className="font-mono text-sm text-gold-2">{code}</span>
+                <span className="text-white">{name}</span>
+                <span className="col-start-2 text-sm text-white/55 sm:col-start-auto">{when}</span>
               </div>
             ))}
           </div>
