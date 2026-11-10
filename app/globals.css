@@ -2,32 +2,43 @@
 
 /* ───────────────────────── Purvi Aerospace LLC design tokens ───────────────────────── */
 @theme {
-  /* Deep indigo navy */
-  --color-ink: #020748;
-  --color-ink-2: #080f5a;
-  --color-ink-3: #10196c;
-  --color-ink-4: #1d2a86;
-  /* Cloud — light surfaces */
-  --color-cloud: #f6f8fd;
-  --color-cloud-2: #eaeef9;
-  --color-cloud-3: #d5dcf0;
-  /* Royal blue accent */
-  --color-azure: #1474dc;
-  --color-azure-2: #3a8ff0;
-  --color-azure-3: #0062b8;
-  /* Teal and gold, as in the crest */
-  --color-teal: #00868b;
-  --color-teal-2: #2cc4c4;
-  --color-gold: #c9a13b;
-  --color-gold-2: #e9c66a;
-  --color-steel: #a9b4d8;
-  --color-steel-2: #6f7cae;
-  --color-signal: #34d27b;
-  --color-amber: #ffb020;
-  --color-aog: #ff3b3b;
+  /* All white: the logo always sits on white (boss's rule). Colours from the logo itself. */
+  /* Navy: the logo's deep blue. Text, headings, and the few navy "hardware" panels. */
+  --color-ink: #04165a;
+  --color-ink-2: #0a2370;
+  --color-ink-3: #03114a;
+  --color-ink-4: #1d3590;
+  --color-fg: #0b1433;
+  /* Paper: white and cool off-whites (never cream) */
+  --color-paper: #ffffff;
+  --color-cloud: #f6f8fc;
+  --color-cloud-2: #edf1f8;
+  --color-cloud-3: #e1e6f0;
+  --color-line: #e1e6f0;
+  --color-line-2: #c8d0e0;
+  /* Logo blue: links and calls to action */
+  --color-azure: #0e4db5;
+  --color-azure-2: #125bc4;
+  --color-azure-3: #0a3a8c;
+  --color-azure-soft: #e8effb;
+  /* Logo gold: rules and accents only. Small gold text uses gold-ink (6.8:1 on white). */
+  --color-gold: #9c6f1a;
+  --color-gold-2: #d2a84a;
+  --color-gold-ink: #7a5410;
+  /* Secondary text */
+  --color-steel: #4a5578;
+  --color-steel-2: #5b6584;
+  /* Status */
+  --color-signal: #178049;
+  --color-amber: #8f6408;
+  --color-aog: #d92d2d;
+  --color-aog-ink: #c42b2b;
+
+  --shadow-card: 0 1px 2px rgb(4 22 90 / 0.05), 0 12px 32px -16px rgb(4 22 90 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(4 22 90 / 0.06), 0 24px 48px -20px rgb(4 22 90 / 0.3);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -57,8 +68,8 @@
     scroll-padding-top: 6rem;
   }
   body {
-    background: var(--color-ink);
-    color: var(--color-cloud);
+    background: var(--color-paper);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
@@ -88,10 +99,28 @@
   }
 }
 
-/* Display type — Sora */
+/* Display type: Archivo, semi-expanded, echoing the logo's wide PURVI */
 @utility font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+/* The logo's metals, for display numerals and rules only */
+@utility text-gold-metal {
+  background-image: linear-gradient(90deg, #d2a84a 0%, #9c6f1a 45%, #7a5410 60%, #b88a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gold-metal {
+  background-image: linear-gradient(90deg, #d2a84a 0%, #9c6f1a 45%, #7a5410 60%, #b88a2e 100%);
+}
+@utility text-blue-metal {
+  background-image: linear-gradient(180deg, #072581 0%, #0d47ac 45%, #03124f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility eyebrow {
@@ -119,8 +148,8 @@
 }
 @utility bg-grid-light {
   background-image:
-    linear-gradient(to right, rgb(2 7 72 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(2 7 72 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(4 22 90 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(4 22 90 / 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 @utility hazard-stripes {
@@ -192,7 +221,7 @@
 
 /* ── First-visit intro (components/Splash.tsx + remotion/PurviIntro.tsx) ── */
 .intro-cover {
-  background: var(--color-ink);
+  background: var(--color-paper);
   /* Failsafe without JS: the cover leaves by itself. Cancelled by .is-live once React takes over. */
   animation: intro-failsafe 0.5s ease 6s forwards;
 }
@@ -223,7 +252,7 @@ html.intro-active.intro-open #main { transform: none; transition: transform 1.1s
 }
 
 /* ── Aircraft explorer ── */
-.zone-glow { animation: zone-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; filter: drop-shadow(0 0 1.2px rgba(58, 143, 240, 0.9)); }
+.zone-glow { animation: zone-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; filter: drop-shadow(0 0 1.2px rgba(14, 77, 181, 0.6)); }
 @keyframes zone-in { from { opacity: 0; } to { opacity: 1; } }
 .hotspot-ping { transform-box: fill-box; transform-origin: center; animation: hotspot-ping 1.6s ease-out infinite; }
 @keyframes hotspot-ping { from { transform: scale(1); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
@@ -241,6 +270,5 @@ html.intro-active.intro-open #main { transform: none; transition: transform 1.1s
 
 /* ── Runway-lights scroll progress ── */
 .runway-progress {
-  background-image: repeating-linear-gradient(90deg, var(--color-azure) 0 10px, transparent 10px 22px);
-  filter: drop-shadow(0 0 4px rgba(58, 143, 240, 0.8));
+  background-image: repeating-linear-gradient(90deg, var(--color-gold) 0 10px, transparent 10px 22px);
 }

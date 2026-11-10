@@ -278,7 +278,7 @@ export function RfqForm() {
         </div>
       </fieldset>
 
-      {error && <p className="rounded-xl bg-aog/10 px-4 py-3 text-sm text-[#b42222]">{error}</p>}
+      {error && <p className="rounded-xl bg-aog/10 px-4 py-3 text-sm text-aog-ink">{error}</p>}
 
       <div className="flex flex-col gap-4 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-xs text-ink/50">
@@ -292,10 +292,10 @@ export function RfqForm() {
           type="submit"
           disabled={state === "sending"}
           className={`inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold transition disabled:opacity-60 ${
-            aog ? "bg-aog text-white hover:bg-[#ff5c5c]" : "bg-ink text-cloud hover:bg-ink-3"
+            aog ? "bg-aog text-white hover:bg-aog-ink" : "bg-ink text-white hover:bg-ink-2"
           }`}
         >
-          {state === "sending" && <OrbitLoader className="size-6" plane="currentColor" ring={aog ? "#ffffff" : "#3b92f5"} speed={1} label="Sending" />}
+          {state === "sending" && <OrbitLoader className="size-7 rounded-full bg-white" speed={1} label="Sending" />}
           {aog ? "Send AOG request" : "Submit RFQ"} →
         </button>
       </div>

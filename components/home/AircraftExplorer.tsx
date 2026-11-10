@@ -79,7 +79,7 @@ const ZONES: Zone[] = [
 
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p])) as Record<string, Product>;
 
-const hl = { className: "zone-glow", fill: "rgba(59,146,245,.3)", stroke: "#8fc3ff", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
+const hl = { className: "zone-glow", fill: "rgba(14,77,181,.12)", stroke: "#0e4db5", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
 
 function ZoneShape({ id }: { id: string }) {
   switch (id) {
@@ -104,7 +104,7 @@ function ZoneShape({ id }: { id: string }) {
       );
     case "hydraulics":
       return (
-        <g className="zone-glow" fill="none" stroke="#8fc3ff" strokeWidth={1.2} strokeDasharray="3 2.4" vectorEffect="non-scaling-stroke">
+        <g className="zone-glow" fill="none" stroke="#0e4db5" strokeWidth={1.2} strokeDasharray="3 2.4" vectorEffect="non-scaling-stroke">
           <path d="M100 142L140 108M100 142L60 108M100 142V196M100 142L116 113M100 142L84 113" vectorEffect="non-scaling-stroke" />
         </g>
       );
@@ -132,15 +132,15 @@ function ZoneShape({ id }: { id: string }) {
 }
 
 function Airframe() {
-  const skin = { fill: "url(#ax-body)", stroke: "#6cadf8", strokeOpacity: 0.75, strokeWidth: 1, strokeLinejoin: "round" as const, vectorEffect: "non-scaling-stroke" as const };
-  const line = { fill: "none", stroke: "#9da6cc", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
+  const skin = { fill: "url(#ax-body)", stroke: "#0e4db5", strokeOpacity: 0.55, strokeWidth: 1, strokeLinejoin: "round" as const, vectorEffect: "non-scaling-stroke" as const };
+  const line = { fill: "none", stroke: "#4a5578", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
   return (
     <g>
       {/* engines sit under the wing; the inlet shows ahead of the leading edge */}
       {ENGINES.map((x) => (
         <g key={x}>
-          <rect x={x - 6.5} y="78" width="13" height="32" rx="6" fill="#0c1155" stroke="#6cadf8" strokeOpacity=".75" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          <ellipse cx={x} cy="80.5" rx="4.6" ry="1.6" fill="#070a34" stroke="#6cadf8" strokeOpacity=".5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <rect x={x - 6.5} y="78" width="13" height="32" rx="6" fill="#f6f8fc" stroke="#0e4db5" strokeOpacity=".75" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <ellipse cx={x} cy="80.5" rx="4.6" ry="1.6" fill="#e1e6f0" stroke="#0e4db5" strokeOpacity=".5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </g>
       ))}
       <path d={WING_L} {...skin} />
@@ -152,25 +152,25 @@ function Airframe() {
       <path d={STAB_R} {...skin} />
       <path d={FUSELAGE} {...skin} />
       {/* fin (seen edge-on from above) */}
-      <rect x="98.8" y="168" width="2.4" height="38" rx="1.2" fill="#131a83" stroke="#6cadf8" strokeOpacity=".6" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      <rect x="98.8" y="168" width="2.4" height="38" rx="1.2" fill="#edf1f8" stroke="#0e4db5" strokeOpacity=".6" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       {/* cockpit glazing */}
-      <path d="M95 27.5Q100 21.5 105 27.5L103.5 29.5Q100 26.6 96.5 29.5Z" fill="#070a34" stroke="#6cadf8" strokeOpacity=".6" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      <path d="M95 27.5Q100 21.5 105 27.5L103.5 29.5Q100 26.6 96.5 29.5Z" fill="#e1e6f0" stroke="#0e4db5" strokeOpacity=".6" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       {/* cabin windows */}
       {Array.from({ length: 30 }, (_, i) => (
-        <g key={i} fill="#9da6cc" fillOpacity=".4">
+        <g key={i} fill="#4a5578" fillOpacity=".35">
           <rect x="93.4" y={44 + i * 4.1} width="1.3" height="2" rx=".6" />
           <rect x="105.3" y={44 + i * 4.1} width="1.3" height="2" rx=".6" />
         </g>
       ))}
       {/* doors */}
       {[38, 168].map((y) => (
-        <g key={y} fill="none" stroke="#9da6cc" strokeOpacity=".35" strokeWidth="1" vectorEffect="non-scaling-stroke">
+        <g key={y} fill="none" stroke="#4a5578" strokeOpacity=".3" strokeWidth="1" vectorEffect="non-scaling-stroke">
           <rect x="92.6" y={y} width="2.2" height="5" rx=".8" />
           <rect x="105.2" y={y} width="2.2" height="5" rx=".8" />
         </g>
       ))}
       {/* wing-to-body fairing + centreline */}
-      <ellipse cx="100" cy="107" rx="9.5" ry="20" fill="none" stroke="#6cadf8" strokeOpacity=".22" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      <ellipse cx="100" cy="107" rx="9.5" ry="20" fill="none" stroke="#0e4db5" strokeOpacity=".18" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       <path d="M100 32V166" {...line} strokeOpacity=".12" strokeDasharray="2 3" />
     </g>
   );
@@ -195,16 +195,16 @@ export function AircraftExplorer() {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
       <div className="relative mx-auto w-full max-w-[38rem]">
-        <div className="bg-grid-dark absolute inset-0 rounded-[2rem] [mask-image:radial-gradient(closest-side,black,transparent)]" aria-hidden />
+        <div className="bg-grid-light absolute inset-0 rounded-[2rem] [mask-image:radial-gradient(closest-side,black,transparent)]" aria-hidden />
         <svg viewBox="0 2 200 214" className="relative w-full" role="img" aria-label="Top view of a narrow-body airliner with selectable maintenance zones">
           <defs>
             <linearGradient id="ax-body" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#141b89" />
-              <stop offset="1" stopColor="#0e135e" />
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#e8eef8" />
             </linearGradient>
           </defs>
           {[34, 66, 96].map((r) => (
-            <circle key={r} cx="100" cy="112" r={r} fill="none" stroke="#9da6cc" strokeOpacity=".08" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />
+            <circle key={r} cx="100" cy="112" r={r} fill="none" stroke="#04165a" strokeOpacity=".08" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />
           ))}
 
           <Airframe />
@@ -226,18 +226,18 @@ export function AircraftExplorer() {
                 {z.spots.map(([x, y]) => (
                   <g key={`${x}-${y}`}>
                     <circle cx={x} cy={y} r="9" fill="transparent" />
-                    {on && <circle cx={x} cy={y} r="4.6" fill="none" stroke="#3b92f5" strokeWidth="1" vectorEffect="non-scaling-stroke" className="hotspot-ping" />}
+                    {on && <circle cx={x} cy={y} r="4.6" fill="none" stroke="#0e4db5" strokeWidth="1" vectorEffect="non-scaling-stroke" className="hotspot-ping" />}
                     <circle
                       cx={x}
                       cy={y}
                       r={on ? 4.8 : 4}
-                      fill={on ? "#3b92f5" : "#0a0e46"}
-                      stroke="#8fc3ff"
+                      fill={on ? "#0e4db5" : "#ffffff"}
+                      stroke="#0e4db5"
                       strokeWidth="1.2"
                       vectorEffect="non-scaling-stroke"
                       className="transition-all duration-300"
                     />
-                    <text x={x} y={y + 1.75} textAnchor="middle" fontSize="5" fontWeight="700" fill={on ? "#0a0e46" : "#e3effc"} className="pointer-events-none select-none font-mono">
+                    <text x={x} y={y + 1.75} textAnchor="middle" fontSize="5" fontWeight="700" fill={on ? "#ffffff" : "#04165a"} className="pointer-events-none select-none font-mono">
                       {i + 1}
                     </text>
                   </g>
@@ -256,7 +256,7 @@ export function AircraftExplorer() {
               key={z.id}
               onClick={() => pick(i)}
               className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                i === active ? "border-azure bg-azure text-white" : "border-white/15 text-steel hover:border-white/40 hover:text-cloud"
+                i === active ? "border-azure bg-azure text-white" : "border-line-2 bg-white text-steel hover:border-ink/30 hover:text-ink"
               }`}
             >
               <span className="font-mono">{i + 1}</span> · {z.name}
@@ -264,11 +264,11 @@ export function AircraftExplorer() {
           ))}
         </div>
 
-        <div key={zone.id} className="zone-panel mt-8 rounded-2xl border border-white/10 bg-ink-2/80 p-7 backdrop-blur">
+        <div key={zone.id} className="zone-panel mt-8 rounded-2xl border border-line bg-white p-7 shadow-card">
           <p className="font-mono text-xs text-azure">ZONE {String(active + 1).padStart(2, "0")}</p>
-          <h3 className="font-display mt-2 text-3xl font-semibold">{zone.name}</h3>
+          <h3 className="font-display mt-2 text-3xl font-semibold text-ink">{zone.name}</h3>
           <p className="mt-3 text-steel">{zone.blurb}</p>
-          <ul className="mt-6 divide-y divide-white/10 border-t border-white/10">
+          <ul className="mt-6 divide-y divide-line border-t border-line">
             {zone.slugs
               .map((s) => bySlug[s])
               .filter(Boolean)
@@ -281,7 +281,7 @@ export function AircraftExplorer() {
                     </Link>
                     <p className="truncate font-mono text-[11px] text-steel-2">{p.specs.join(" · ")}</p>
                   </div>
-                  <AddToRfq product={p} variant="icon" className="text-cloud" />
+                  <AddToRfq product={p} variant="icon" className="text-ink" />
                 </li>
               ))}
           </ul>

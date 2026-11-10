@@ -65,17 +65,17 @@ export function DepartureBoard() {
   const visible = Array.from({ length: 4 }, (_, i) => ROWS[(offset + i) % ROWS.length]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#04051b] shadow-2xl shadow-black/40">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-3 shadow-2xl shadow-ink/25">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-        <p className="eyebrow flex items-center gap-2 text-amber">
-          <span className="size-1.5 animate-blink rounded-full bg-amber" /> Outbound lots
+        <p className="eyebrow flex items-center gap-2 text-gold-2">
+          <span className="size-1.5 animate-blink rounded-full bg-gold-2" /> Outbound lots
         </p>
-        <p className="eyebrow text-steel-2">Illustrative</p>
+        <p className="eyebrow text-[#9da6cc]">Illustrative</p>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full font-mono text-[11.5px] text-amber sm:min-w-[640px] sm:text-[13px]">
+        <table className="w-full font-mono text-[11.5px] text-gold-2 sm:min-w-[640px] sm:text-[13px]">
           <thead>
-            <tr className="text-left text-[10px] tracking-[0.2em] text-steel-2">
+            <tr className="text-left text-[10px] tracking-[0.2em] text-[#9da6cc]">
               <th className="hidden px-4 pb-1 pt-3 font-normal sm:table-cell">LOT</th>
               <th className="py-1 pl-3 pr-1 pt-3 font-normal sm:px-2">PRODUCT</th>
               <th className="hidden px-2 pb-1 pt-3 font-normal sm:table-cell">SPEC</th>
@@ -86,11 +86,11 @@ export function DepartureBoard() {
           <tbody>
             {visible.map((r, i) => (
               <tr key={i} className="border-t border-white/[0.04]">
-                <td className="hidden px-4 py-2 text-steel sm:table-cell"><Flap text={r[0]} width={7} /></td>
-                <td className="py-2 pl-3 pr-1 text-cloud sm:px-2"><Flap text={r[1]} width={13} /></td>
+                <td className="hidden px-4 py-2 text-[#c3cbe6] sm:table-cell"><Flap text={r[0]} width={7} /></td>
+                <td className="py-2 pl-3 pr-1 text-[#f5f8fc] sm:px-2"><Flap text={r[1]} width={13} /></td>
                 <td className="hidden px-2 py-2 sm:table-cell"><Flap text={r[2]} width={13} /></td>
-                <td className="px-1 py-2 text-cloud sm:px-2"><Flap text={r[3]} width={3} /></td>
-                <td className={`py-2 pl-1 pr-3 sm:px-4 ${r[5] === "aog" ? "text-aog" : r[5] === "cold" ? "text-sky-300" : "text-signal"}`}>
+                <td className="px-1 py-2 text-[#f5f8fc] sm:px-2"><Flap text={r[3]} width={3} /></td>
+                <td className={`py-2 pl-1 pr-3 sm:px-4 ${r[5] === "aog" ? "text-aog" : r[5] === "cold" ? "text-[#8fc3ff]" : "text-signal"}`}>
                   <Flap text={r[4]} width={12} />
                 </td>
               </tr>

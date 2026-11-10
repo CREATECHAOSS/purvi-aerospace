@@ -6,7 +6,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
       <div className="container-x max-w-3xl">
         <p className="eyebrow text-azure">Legal · updated {updated}</p>
         <h1 className="font-display mt-5 text-4xl font-bold sm:text-5xl">{title}</h1>
-        <div className="mt-10 space-y-5 leading-relaxed text-steel [&_a]:text-azure [&_a]:underline [&_h2]:font-display [&_h2]:pt-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-cloud">
+        <div className="mt-10 space-y-5 leading-relaxed text-steel [&_a]:text-azure [&_a]:underline [&_h2]:font-display [&_h2]:pt-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink">
           {children}
         </div>
       </div>

@@ -67,7 +67,7 @@ export default function SparesPage() {
             },
           ].map((b, i) => (
             <Reveal key={b.tag} delay={i * 100}>
-              <article className="brackets h-full rounded-sm border border-white/10 bg-ink-2 p-8 sm:p-10">
+              <article className="brackets h-full rounded-sm border border-line bg-cloud p-8 sm:p-10">
                 <b.icon className="size-8 text-azure" strokeWidth={1.4} />
                 <p className="eyebrow mt-8 text-steel-2">{b.tag}</p>
                 <h2 className="font-display mt-3 text-2xl font-bold sm:text-3xl">{b.title}</h2>
@@ -106,14 +106,14 @@ export default function SparesPage() {
       <section className="py-24">
         <div className="container-x">
           <SectionHead eyebrow="Fleet coverage" title="Sourcing support for the world's most-flown types." />
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-cloud-2 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["Airbus", ["A320ceo / neo family", "A330", "A350"]],
               ["Boeing", ["737 Classic / NG / MAX", "777", "787"]],
               ["Regional", ["ATR 42 / 72", "De Havilland Dash 8", "Embraer E-Jets"]],
               ["Powerplants", ["CFM56 / LEAP", "IAE V2500", "PW100 / PW150", "APS3200 / GTCP131"]],
             ].map(([t, list]) => (
-              <div key={t as string} className="bg-ink p-8">
+              <div key={t as string} className="bg-white p-8">
                 <p className="font-display text-2xl font-bold">{t}</p>
                 <ul className="mt-5 space-y-1.5 font-mono text-sm text-steel">
                   {(list as string[]).map((l) => (
@@ -140,7 +140,7 @@ export default function SparesPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-ink-2 py-20">
+      <section className="border-t border-line bg-cloud py-20">
         <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
             <h2 className="font-display text-3xl font-bold sm:text-4xl">Need a part sourced?</h2>

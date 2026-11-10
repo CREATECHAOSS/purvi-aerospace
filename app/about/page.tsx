@@ -25,8 +25,8 @@ export default function AboutPage() {
         aside={
           <div className="relative mx-auto aspect-square w-full max-w-xs">
             <div className="absolute inset-0 rounded-full bg-azure/20 blur-3xl" aria-hidden />
-            <div className="relative grid size-full place-items-center rounded-full border border-white/10">
-              <div className="grid size-3/4 place-items-center rounded-full border border-white/10">
+            <div className="relative grid size-full place-items-center rounded-full border border-line">
+              <div className="grid size-3/4 place-items-center rounded-full border border-line">
                 <Mark className="h-auto w-[88%]" />
               </div>
             </div>
@@ -44,13 +44,13 @@ export default function AboutPage() {
             />
           </Reveal>
           <Reveal delay={100}>
-            <div className="space-y-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
+            <div className="space-y-px overflow-hidden rounded-2xl border border-line bg-cloud-2">
               {[
                 ["Technical procurement desk", "We start from your spec, not our stock list. Every line is checked against your maintenance data and approved alternates before we quote."],
                 ["Consumables first", "Chemicals, lubricants, sealants and coatings are the core business. Spares and expendables are a supporting desk for the same customers."],
                 ["Built for the region", "Operators, MROs and CAMOs across the GCC, Africa, South Asia and beyond, served from a Gulf hub."],
               ].map(([t, b]) => (
-                <div key={t} className="bg-ink-2 p-7">
+                <div key={t} className="bg-cloud p-7">
                   <h3 className="font-display text-lg font-bold">{t}</h3>
                   <p className="mt-2 text-steel">{b}</p>
                 </div>

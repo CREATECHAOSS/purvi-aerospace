@@ -35,8 +35,8 @@ export function ContrailCursor() {
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1], b = pts[i];
         const k = 1 - (now - b.t) / LIFE;
-        ctx.strokeStyle = `rgba(108,173,248,${k * 0.45})`;
-        ctx.lineWidth = 1 + k * 4;
+        ctx.strokeStyle = `rgba(156,111,26,${k * 0.32})`;
+        ctx.lineWidth = 0.8 + k * 2.6;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -54,7 +54,7 @@ export function ContrailCursor() {
     };
   }, []);
 
-  return <canvas ref={ref} className="pointer-events-none fixed inset-0 z-[45] size-full mix-blend-screen" aria-hidden />;
+  return <canvas ref={ref} className="pointer-events-none fixed inset-0 z-[45] size-full mix-blend-multiply" aria-hidden />;
 }
 
 /** Runway centre-line lights under the header that fill as you scroll. */

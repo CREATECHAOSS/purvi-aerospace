@@ -23,13 +23,13 @@ export default function ConsumablesPage() {
         }
         lead="Common lines are listed below. Anything else is a part number away: we source to specification across OEM and authorised distribution channels."
         aside={
-          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-center">
+          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-cloud-2 text-center">
             {[
               [String(products.length), "Listed lines"],
               [String(allSpecs.length), "Specs"],
               ["CoC", "Every lot"],
             ].map(([n, l]) => (
-              <div key={l} className="bg-ink-2 px-3 py-5">
+              <div key={l} className="bg-cloud px-3 py-5">
                 <dt className="sr-only">{l}</dt>
                 <dd className="font-display text-2xl font-bold">{n}</dd>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-steel-2">{l}</p>

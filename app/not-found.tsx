@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mx-auto mt-4 max-w-md text-steel">The page may have moved. The catalogue and RFQ desk are still here.</p>
         <div className="mt-8 flex justify-center gap-3">
           <Link href="/" className="rounded-full bg-azure px-6 py-3 text-sm font-semibold text-white">Home</Link>
-          <Link href="/consumables" className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold">Catalogue</Link>
+          <Link href="/consumables" className="rounded-full border border-line-2 px-6 py-3 text-sm font-semibold">Catalogue</Link>
         </div>
       </div>
     </section>

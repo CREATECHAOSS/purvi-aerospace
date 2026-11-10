@@ -54,21 +54,27 @@ def rule(p, x0, x1, y, thick=8):
     return f'<path d="{tapered_bezier((x0, y), ((2*x0+x1)/3, y), ((x0+2*x1)/3, y), (x1, y), 0.8, thick)}" fill="url(#{p}g)"/>'
 
 
-def logo(p, tagline=True):
-    parts = [defs(p), c5.orbit(p), c5.globe(p), c5.monogram(p)]
-    parts.append(c5.fit_text(c5.WIDE_XB, "PURVI", 200, 1336, 730, 135, f"url(#{p}w)", track=0.07))
+def logo_parts(p, tagline=True):
+    """The full logo as named pieces, in drawing order (the site's intro animates them one by one)."""
+    parts = {"defs": defs(p), "orbit": c5.orbit(p), "globe": c5.globe(p), "monogram": c5.monogram(p)}
+    parts["purvi"] = c5.fit_text(c5.WIDE_XB, "PURVI", 200, 1336, 730, 135, f"url(#{p}w)", track=0.07)
     capH = 58
     base = 730 + 34 + capH
     t, x0, x1 = aerospace_llc(768, base, capH, NAVY)
     mid = base - capH / 2
-    parts += [t, rule(p, x0 - 30, 40, mid), rule(p, x1 + 30, 1496, mid)]
+    parts.update(aerospace=t, ruleL=rule(p, x0 - 30, 40, mid), ruleR=rule(p, x1 + 30, 1496, mid))
     h = base + 40
     if tagline:
         tb = base + 88
-        parts.append(c5.fit_text(TAG, c5.TAGLINE, 200, 1336, tb, 46, NAVY, justify=False, skew=-12))
-        parts.append(c5.base_arc(p, top=tb + 38))
+        parts["tagline"] = c5.fit_text(TAG, c5.TAGLINE, 200, 1336, tb, 46, NAVY, justify=False, skew=-12)
+        parts["baseArc"] = c5.base_arc(p, top=tb + 38)
         h = tb + 38 + 90
-    return "".join(parts), (0, 0, 1536, h)
+    return parts, (0, 0, 1536, h)
+
+
+def logo(p, tagline=True):
+    parts, box = logo_parts(p, tagline)
+    return "".join(parts.values()), box
 
 
 def header(p):

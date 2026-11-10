@@ -119,7 +119,7 @@ export function Splash() {
       <button
         type="button"
         onClick={leave}
-        className="intro-skip absolute right-4 rounded-full border border-white/20 bg-ink/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-steel backdrop-blur transition hover:border-white/40 hover:text-cloud sm:right-6"
+        className="intro-skip absolute right-4 rounded-full border border-line-2 bg-white/85 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-steel backdrop-blur transition hover:border-ink/30 hover:text-ink sm:right-6"
       >
         Skip intro
       </button>

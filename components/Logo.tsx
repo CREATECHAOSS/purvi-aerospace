@@ -1,86 +1,80 @@
-import { useId } from "react";
-import L from "@/lib/logo-paths.json";
+import { useId, type CSSProperties } from "react";
+import M from "@/lib/logo-mini.json";
+import { brandAsset } from "@/lib/brand-asset";
 
-type Tone = "dark" | "light" | "mono";
-const NAVY = "#020748";
+/**
+ * The Purvi Aerospace LLC logo: metallic-blue PA monogram, gold globe and orbit, PURVI /
+ * AEROSPACE LLC, "Keeping Fleets Flying." (scripts/make_logo.py). It always sits on white.
+ *
+ * Full-colour logos render as <img> of the generated SVG: one cached file instead of ~20 KB of
+ * paths repeated in every page's HTML. Height comes from className; width follows the ratio.
+ */
+export type LogoLayout = "horizontal" | "stacked" | "stackedNoTagline" | "mark" | "monogram" | "wordmark";
 
-/** Crest markup from scripts/make_logo.py, with gradient/clip ids made unique to this instance. */
-function markup(src: string, id: string) {
-  return src.replaceAll("__P__", id);
-}
+const FILE: Record<LogoLayout, string> = {
+  horizontal: "purvi-logo.svg",
+  stacked: "purvi-logo-stacked.svg",
+  stackedNoTagline: "purvi-logo-stacked-no-tagline.svg",
+  mark: "purvi-mark.svg",
+  monogram: "purvi-monogram.svg",
+  wordmark: "purvi-wordmark.svg",
+};
+const MONO: Partial<Record<LogoLayout, string>> = {
+  horizontal: "purvi-logo-mono-ink.svg",
+  stacked: "purvi-logo-stacked-mono-ink.svg",
+  mark: "purvi-mark-mono-ink.svg",
+};
 
-/** Winged globe: gold-rimmed globe carrying a front-view airliner, flanked by blue-to-teal aviator wings.
- *  `dark` is for navy backgrounds, `light` for white, `mono` draws in currentColor. */
-export function Mark({ className, tone = "dark", title }: { className?: string; tone?: Tone; title?: string }) {
-  const id = "c" + useId().replace(/[^a-zA-Z0-9]/g, "");
+export function Logo({
+  layout = "horizontal",
+  className = "h-10 w-auto",
+  alt = "Purvi Aerospace LLC",
+  priority = false,
+}: {
+  layout?: LogoLayout;
+  className?: string;
+  alt?: string;
+  priority?: boolean;
+}) {
+  const r = M.ratio[layout];
   return (
-    <svg
-      viewBox={L.viewBox}
+    // eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed
+    <img
+      src={brandAsset(FILE[layout])}
+      alt={alt}
+      width={Math.round(120 * r)}
+      height={120}
       className={className}
-      fill={tone === "mono" ? "currentColor" : undefined}
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-    >
-      {title && <title>{title}</title>}
-      <g dangerouslySetInnerHTML={{ __html: markup(L.crest[tone], id) }} />
-    </svg>
+      decoding={priority ? "sync" : "async"}
+      fetchPriority={priority ? "high" : undefined}
+      draggable={false}
+    />
   );
 }
 
-/** The globe roundel on its own, for square spaces (icons, avatars). */
-export function Roundel({ className, tone = "light" }: { className?: string; tone?: "light" | "mono" }) {
-  const id = "r" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  return (
-    <svg viewBox={L.roundelViewBox} className={className} fill={tone === "mono" ? "currentColor" : undefined} aria-hidden>
-      <g dangerouslySetInnerHTML={{ __html: markup(L.roundel[tone], id) }} />
-    </svg>
-  );
+/** PA monogram with the gold globe and orbit. */
+export function Mark(props: Omit<Parameters<typeof Logo>[0], "layout">) {
+  return <Logo layout="mark" {...props} />;
 }
 
-function PathGroup({ markup, color }: { markup: string; color: string }) {
-  return <g fill={color} dangerouslySetInnerHTML={{ __html: markup }} />;
+/**
+ * One-colour logo painted in currentColor (watermarks, tints). Drawn through a CSS mask of the
+ * mono SVG, so it is still a single cached file. Decorative: hidden from assistive tech.
+ */
+export function LogoTint({ layout = "mark", className, style }: { layout?: "horizontal" | "stacked" | "mark"; className?: string; style?: CSSProperties }) {
+  const url = `url("${brandAsset(MONO[layout]!)}")`;
+  const mask: CSSProperties = { maskImage: url, WebkitMaskImage: url, maskSize: "contain", WebkitMaskSize: "contain", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat", maskPosition: "center", WebkitMaskPosition: "center" };
+  return <span aria-hidden className={`block bg-current ${className ?? ""}`} style={{ aspectRatio: M.ratio[layout], ...mask, ...style }} />;
 }
 
-export function Wordmark({ className, color = "currentColor" }: { className?: string; color?: string }) {
-  const h = L.wordmarkCap * 1.3;
+/** PA monogram inline (small, so it can live in client components and animate). For icons and loaders. */
+export function Monogram({ className, tone = "color" }: { className?: string; tone?: "color" | "mono" }) {
+  const id = "m" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  let svg = M.monogram.svg.replaceAll("__P__", id);
+  if (tone === "mono") svg = svg.replace(/fill="url\(#[^)]+\)"/g, 'fill="currentColor"');
   return (
-    <svg viewBox={`0 ${-L.wordmarkCap} ${L.wordmarkWidth} ${h}`} className={className} aria-hidden>
-      <PathGroup markup={L.wordmark} color={color} />
-    </svg>
-  );
-}
-
-/** Horizontal lockup. Height drives size. `tagline` sets "KEEPING FLEETS FLYING" under the name, justified to its width. */
-export function Logo({ className = "h-9", tone = "dark", tagline = false }: { className?: string; tone?: Tone; tagline?: boolean }) {
-  const text = tone === "light" ? NAVY : tone === "mono" ? "currentColor" : "#ffffff";
-  const sub = tone === "light" ? "#00868b" : tone === "mono" ? "currentColor" : "#2cc4c4";
-  // One SVG in crest units (crest height M) so the whole lockup scales from the height class.
-  const id = "l" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const [vx, vy, cw, M] = L.viewBox.split(" ").map(Number);
-  const s = (M * (tagline ? 0.27 : 0.3)) / L.wordmarkCap;
-  const textH = (tagline ? L.wordmarkCap + L.taglineGap + L.taglineCap : L.wordmarkCap) * s;
-  const base = (M - textH) / 2 + L.wordmarkCap * s;
-  const x = cw + M * 0.16;
-  return (
-    <svg
-      viewBox={`0 0 ${x + L.wordmarkWidth * s} ${M}`}
-      className={className}
-      role="img"
-      aria-label="Purvi Aerospace LLC"
-    >
-      <g
-        transform={`translate(${-vx} ${-vy})`}
-        fill={tone === "mono" ? "currentColor" : undefined}
-        dangerouslySetInnerHTML={{ __html: markup(L.crest[tone], id) }}
-      />
-      <g transform={`translate(${x} ${base}) scale(${s})`}>
-        <PathGroup markup={L.wordmark} color={text} />
-        {tagline && (
-          <g transform={`translate(0 ${L.taglineGap + L.taglineCap})`}>
-            <PathGroup markup={L.tagline} color={sub} />
-          </g>
-        )}
-      </g>
+    <svg viewBox={M.monogram.viewBox} className={className} aria-hidden>
+      <g dangerouslySetInnerHTML={{ __html: svg }} />
     </svg>
   );
 }

@@ -8,8 +8,8 @@ const f = (n: number) => Math.round(n * 1000) / 1000;
 function Bezel({ children, label, value }: { children: ReactNode; label: string; value: string }) {
   return (
     <figure className="flex flex-col items-center">
-      <div className="relative aspect-square w-full max-w-[15rem] rounded-full bg-gradient-to-b from-[#151e95] to-[#070a34] p-[6%] shadow-[inset_0_2px_0_rgba(255,255,255,.12),0_20px_40px_-20px_rgba(0,0,0,.8)]">
-        <div className="relative size-full overflow-hidden rounded-full bg-[#06082b] shadow-[inset_0_0_30px_rgba(0,0,0,.8)]">
+      <div className="relative aspect-square w-full max-w-[15rem] rounded-full bg-gradient-to-b from-[#d2a84a] via-[#9c6f1a] to-[#7a5410] p-[6%] shadow-[inset_0_2px_0_rgba(255,255,255,.12),0_20px_40px_-20px_rgba(4,22,90,.45)]">
+        <div className="relative size-full overflow-hidden rounded-full bg-ink-3 shadow-[inset_0_0_30px_rgba(0,0,0,.8)]">
           {children}
           <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,.14),transparent_45%)]" />
         </div>
@@ -23,7 +23,7 @@ function Bezel({ children, label, value }: { children: ReactNode; label: string;
       </div>
       <figcaption className="mt-5 text-center">
         <p className="font-display text-3xl font-semibold text-white">{value}</p>
-        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-steel-2">{label}</p>
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9da6cc]">{label}</p>
       </figcaption>
     </figure>
   );
@@ -127,8 +127,8 @@ function Attitude({ on }: { on: boolean }) {
         return <line key={a} x1={f(50 + 40 * Math.cos(r))} y1={f(50 + 40 * Math.sin(r))} x2={f(50 + (a % 30 === 0 ? 46 : 44) * Math.cos(r))} y2={f(50 + (a % 30 === 0 ? 46 : 44) * Math.sin(r))} stroke="#fff" strokeWidth="1" />;
       })}
       {/* fixed aircraft symbol */}
-      <path d="M24 50 H40 L43 54 M76 50 H60 L57 54" fill="none" stroke="#ffb020" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="50" cy="50" r="1.8" fill="#ffb020" />
+      <path d="M24 50 H40 L43 54 M76 50 H60 L57 54" fill="none" stroke="#D2A84A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="50" cy="50" r="1.8" fill="#D2A84A" />
     </svg>
   );
 }
@@ -169,9 +169,9 @@ export function InstrumentPanel({ specs }: { specs: number }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0b104f] to-[#070a30] px-6 py-12 shadow-2xl shadow-black/40 sm:px-12">
+    <div ref={ref} className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-ink-2 to-ink-3 px-6 py-12 shadow-2xl shadow-ink/25 sm:px-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-steel-2">Primary flight display · Purvi Aerospace LLC</p>
+      <p className="mb-10 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-[#9da6cc]">Primary flight display · Purvi Aerospace LLC</p>
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
         <Bezel value="< 24 h" label="Quote turnaround target">
           <Dial max={48} value={22} on={on} ticks={24} unit="HOURS" labels={[0, 12, 24, 36, 48]} />
