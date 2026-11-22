@@ -58,7 +58,7 @@ export default function QualityPage() {
             title="Credentials."
             lead="Status is shown as it stands today. Certificate numbers are published here once they are issued."
           />
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {site.certifications.map((c) => (
               <div key={c.id} className="flex flex-col rounded-2xl border border-ink/10 bg-white p-7">
                 <Award className="size-8 text-azure-3" strokeWidth={1.4} />

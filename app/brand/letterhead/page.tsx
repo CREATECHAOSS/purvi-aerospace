@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/Logo";
 import { PrintButton } from "@/components/brand/PrintButton";
-import { site } from "@/lib/site";
+import { site, streetAddress } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Letterhead",
@@ -63,7 +63,7 @@ export default function LetterheadPage() {
             <p>
               <b className="text-ink">{site.legalName}</b>
               <br />
-              {site.address.lines?.join(", ") ?? "[Warehouse address]"}, {site.address.country}
+              {streetAddress ?? "[Warehouse address]"}, {site.address.country}{site.address.poBox && ` · PO Box ${site.address.poBox}`}
             </p>
             <p className="text-right">
               Trade Licence {ph(site.registration.tradeLicence, "XXXXXX")} · {ph(site.registration.issuingAuthority, "Issuing authority")}

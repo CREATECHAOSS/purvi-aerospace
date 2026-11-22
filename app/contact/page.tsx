@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, Siren, MapPin, Clock, Phone } from "lucide-react";
+import { Mail, Siren, MapPin, Clock, Phone, Award } from "lucide-react";
 import { RfqForm } from "@/components/rfq/RfqForm";
 import { Pending } from "@/components/Pending";
-import { site } from "@/lib/site";
+import { site, streetAddress, isoLine, telHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
@@ -30,15 +30,29 @@ export default function ContactPage() {
           <aside className="space-y-8 lg:col-span-4">
             {[
               { icon: Mail, k: "RFQ desk", v: <a className="hover:underline" href={`mailto:${site.email.rfq}`}>{site.email.rfq}</a> },
-              { icon: Siren, k: "AOG · 24/7", v: <a className="hover:underline" href={`mailto:${site.email.aog}`}>{site.email.aog}</a> },
+              {
+                icon: Siren,
+                k: "AOG · 24/7",
+                v: (
+                  <>
+                    {site.phone.aog && (
+                      <a className="block hover:underline" href={telHref(site.phone.aog)}>
+                        {site.phone.aog}
+                      </a>
+                    )}
+                    <a className="block hover:underline" href={`mailto:${site.email.aog}`}>{site.email.aog}</a>
+                  </>
+                ),
+              },
               { icon: Mail, k: "General", v: <a className="hover:underline" href={`mailto:${site.email.info}`}>{site.email.info}</a> },
+              { icon: Mail, k: "Director", v: <a className="hover:underline" href={`mailto:${site.email.director}`}>{site.email.director}</a> },
               {
                 icon: Phone,
                 k: "Phone",
                 v: (
                   <>
                     {[site.phone.main, site.phone.alt].filter(Boolean).map((n) => (
-                      <a key={n} href={`tel:${n!.replace(/\s/g, "")}`} className="block hover:underline">
+                      <a key={n} href={telHref(n!)} className="block hover:underline">
                         {n}
                       </a>
                     ))}
@@ -51,12 +65,19 @@ export default function ContactPage() {
                 k: "Location",
                 v: (
                   <>
-                    {site.address.lines ? site.address.lines.join(", ") : <Pending value={null} label="address" fallback="Warehouse address to be announced" />}
+                    <Pending value={streetAddress} label="address" fallback="Warehouse address to be announced" />
                     <br />
                     {site.address.country}
+                    {site.address.poBox && (
+                      <>
+                        <br />
+                        PO Box {site.address.poBox}, Dubai
+                      </>
+                    )}
                   </>
                 ),
               },
+              ...(isoLine ? [{ icon: Award, k: "Certified", v: isoLine }] : []),
             ].map((x) => (
               <div key={x.k} className="flex gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-azure-soft text-azure">

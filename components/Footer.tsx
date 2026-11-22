@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo, LogoTint } from "./Logo";
 import { Pending } from "./Pending";
-import { site } from "@/lib/site";
+import { site, streetAddress, isoLine, telHref } from "@/lib/site";
 import { categories } from "@/lib/catalog";
 
 export function Footer() {
@@ -20,10 +20,15 @@ export function Footer() {
             <a href={`mailto:${site.email.rfq}`} className="block text-white hover:text-gold-2">{site.email.rfq}</a>
             <a href={`mailto:${site.email.info}`} className="block text-white/70 hover:text-gold-2">{site.email.info}</a>
             {[site.phone.main, site.phone.alt].filter(Boolean).map((n) => (
-              <a key={n} href={`tel:${n!.replace(/\s/g, "")}`} className="block text-white/70 hover:text-gold-2">
+              <a key={n} href={telHref(n!)} className="block text-white/70 hover:text-gold-2">
                 {n}
               </a>
             ))}
+            {site.phone.aog && (
+              <a href={telHref(site.phone.aog)} className="block text-white/70 hover:text-gold-2">
+                <span className="text-aog">AOG</span> {site.phone.aog}
+              </a>
+            )}
           </div>
         </div>
 
@@ -70,11 +75,23 @@ export function Footer() {
             <div>
               <dt className="text-white/50">Address</dt>
               <dd>
-                {site.address.lines ? site.address.lines.join(", ") : <Pending value={null} label="address" fallback="Warehouse address to be announced" />}
+                <Pending value={streetAddress} label="address" fallback="Warehouse address to be announced" />
                 <br />
                 {site.address.country}
               </dd>
             </div>
+            {site.address.poBox && (
+              <div>
+                <dt className="text-white/50">PO Box</dt>
+                <dd className="font-mono">{site.address.poBox}, Dubai</dd>
+              </div>
+            )}
+            {isoLine && (
+              <div>
+                <dt className="text-white/50">Certified</dt>
+                <dd>{isoLine}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-white/50">Trade licence</dt>
               <dd className="font-mono">

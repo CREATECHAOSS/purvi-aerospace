@@ -3,7 +3,7 @@ import { Siren, Mail, Phone, MessageCircle } from "lucide-react";
 import { Cta } from "@/components/ui";
 import { DeskClock } from "@/components/home/DeskClock";
 import { Pending } from "@/components/Pending";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AOG Support Desk — 24/7 Aircraft On Ground",
@@ -72,9 +72,15 @@ export default function AogPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="size-4 text-aog" />
-                  <span className="font-mono text-ink">
-                    <Pending value={site.phone.aog} label="phone aog" fallback="Hotline opening soon" />
-                  </span>
+                  {site.phone.aog ? (
+                    <a href={telHref(site.phone.aog)} className="font-mono text-ink hover:underline">
+                      {site.phone.aog}
+                    </a>
+                  ) : (
+                    <span className="font-mono text-ink">
+                      <Pending value={null} label="phone aog" fallback="Hotline opening soon" />
+                    </span>
+                  )}
                 </li>
                 <li className="flex items-center gap-3">
                   <MessageCircle className="size-4 text-aog" />
