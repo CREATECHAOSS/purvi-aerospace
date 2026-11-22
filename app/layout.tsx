@@ -55,10 +55,21 @@ const orgJsonLd = {
   url: site.url,
   logo: `${site.url}/brand/png/purvi-logo-1200.png`,
   email: site.email.info,
-  address: { "@type": "PostalAddress", addressCountry: "AE" },
+  telephone: site.phone.main ?? undefined,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.lines?.join(", "),
+    addressLocality: site.address.city ?? undefined,
+    addressRegion: "Dubai",
+    postOfficeBoxNumber: site.address.poBox ?? undefined,
+    addressCountry: "AE",
+  },
+  hasCredential: site.certifications
+    .filter((c) => c.status === "active")
+    .map((c) => ({ "@type": "EducationalOccupationalCredential", credentialCategory: "certification", name: c.name })),
   contactPoint: [
-    { "@type": "ContactPoint", contactType: "sales", email: site.email.rfq, areaServed: "Worldwide" },
-    { "@type": "ContactPoint", contactType: "customer support", email: site.email.aog, name: "AOG desk", hoursAvailable: "24/7" },
+    { "@type": "ContactPoint", contactType: "sales", email: site.email.rfq, telephone: site.phone.main ?? undefined, areaServed: "Worldwide" },
+    { "@type": "ContactPoint", contactType: "customer support", email: site.email.aog, telephone: site.phone.aog ?? undefined, name: "AOG desk", hoursAvailable: "24/7" },
   ],
 };
 

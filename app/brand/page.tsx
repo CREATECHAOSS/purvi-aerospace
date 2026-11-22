@@ -4,7 +4,7 @@ import { Download, X as XIcon, Check, FileText, CircleDashed, CircleCheck } from
 import { Logo, Mark, Monogram } from "@/components/Logo";
 import { SignatureBuilder } from "@/components/brand/SignatureBuilder";
 import { GoldArc, SectionHead } from "@/components/ui";
-import { site } from "@/lib/site";
+import { site, streetAddress } from "@/lib/site";
 import { brandAsset } from "@/lib/brand-asset";
 import M from "@/lib/logo-mini.json";
 
@@ -50,7 +50,8 @@ export default function BrandPage() {
     ["UAE VAT TRN", site.registration.vatTrn],
     ["NCAGE code", site.registration.cage],
     ["DUNS number", site.registration.duns],
-    ["Warehouse address", site.address.lines?.join(", ") ?? null],
+    ["Warehouse address", streetAddress],
+    ["PO Box", site.address.poBox],
     ["Main phone", site.phone.main],
     ["Second phone", site.phone.alt],
     ["AOG hotline", site.phone.aog],

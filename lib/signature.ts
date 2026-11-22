@@ -53,7 +53,7 @@ ${label}W</span>&nbsp;&nbsp;<a href="${site.url}" style="color:#04165A;text-deco
 </td></tr>
 <tr><td style="padding:16px 0 0"><a href="${site.url}"><img src="${asset("purvi-logo-tagline-email.png")}" width="${LOGO_W}" height="${LOGO_H}" alt="Purvi Aerospace LLC" style="display:block;border:0"></a></td></tr>
 ${aogBar}
-<tr><td style="padding:12px 0 0;font-size:10px;line-height:14px;color:#5B6584">${site.legalName} · ${site.address.country}<br>Aviation consumables · chemicals · spares</td></tr>
+<tr><td style="padding:12px 0 0;font-size:10px;line-height:14px;color:#5B6584">${site.legalName} · ${site.address.city ? `${site.address.city}, ` : ""}${site.address.country}<br>Aviation consumables · chemicals · spares</td></tr>
 <tr><td style="padding:10px 0 0;font-size:9px;line-height:12px;color:#8A93B0">This email and any attachments are confidential and intended solely for the addressee. If you received it in error, please notify the sender and delete it. Quotations are subject to our terms of sale.</td></tr>
 </table>`;
 }

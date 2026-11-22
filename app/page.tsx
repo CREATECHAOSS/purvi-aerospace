@@ -13,7 +13,7 @@ import { Reveal } from "@/components/Reveal";
 import { Cta, GoldArc, SectionHead } from "@/components/ui";
 import { Pending } from "@/components/Pending";
 import { allSpecs } from "@/lib/catalog";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 
 
 export default function Home() {
@@ -237,9 +237,15 @@ export default function Home() {
               <DeskClock className="mt-4 text-ink" />
               <div className="mt-6 border-t border-line pt-5 text-sm text-steel">
                 AOG hotline:{" "}
-                <span className="font-mono text-ink">
-                  <Pending value={site.phone.aog} label="phone aog" fallback="via email, monitored 24/7" />
-                </span>
+                {site.phone.aog ? (
+                  <a href={telHref(site.phone.aog)} className="font-mono text-ink hover:underline">
+                    {site.phone.aog}
+                  </a>
+                ) : (
+                  <span className="font-mono text-ink">
+                    <Pending value={null} label="phone aog" fallback="via email, monitored 24/7" />
+                  </span>
+                )}
               </div>
             </div>
           </div>
